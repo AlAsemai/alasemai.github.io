@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://alasemai.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#0f1c2e; --ink-soft:#4b5a6e;
@@ -268,6 +268,124 @@
   footer a{display:block;text-decoration:none;margin-bottom:6px}
   footer a:hover{color:var(--teal)}
   footer .copy{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px;margin-top:6px;font-size:.84rem}
+  /* ===================== v3 theme (blue, corporate) ===================== */
+  :root{--ink:#0f1c2e;--ink-soft:#4a5a70;--sand:#f3f6fb;--paper:#ffffff;--teal:#0b2a5b;--teal-deep:#06193a;--frank:#2f80ed;--leaf:#1f5fbf;--sky:#5fb4ff;--line:rgba(15,28,46,.10)}
+  .serif,html[lang="ar"] .serif{font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:800;letter-spacing:-.015em}
+  html[lang="ar"] .serif{font-family:"IBM Plex Sans Arabic","Inter",sans-serif;letter-spacing:0}
+  h1,h2{font-weight:800}
+  .hero{background:linear-gradient(180deg,#f3f7fd,#eaf1fb)!important}
+  .band{background:linear-gradient(135deg,#06193a,#12407f)!important}
+  .band.leaf{background:linear-gradient(135deg,#0b2a5b,#2f80ed)!important}
+  .contact{background:linear-gradient(135deg,#06193a,#12407f)!important}
+  .band .btn,.contact form button{background:#fff!important;color:#0b2a5b!important}
+  .btn-leaf{background:#1f5fbf} .btn-leaf:hover{background:#0b2a5b}
+  .svc .num,.pr .n{font-family:"Inter",sans-serif;color:#2f80ed}
+  .eyebrow{background:rgba(47,128,237,.10);color:#0b2a5b}
+  .shopcard .price{color:#1f5fbf}
+  .c-rta{border-color:rgba(47,128,237,.45);box-shadow:0 0 0 3px rgba(47,128,237,.08)}
+  .c-rta .icon{background:rgba(47,128,237,.12);color:#1f5fbf}
+  .badge{background:#1f5fbf}
+  .step::before{background:rgba(47,128,237,.12);color:#1f5fbf}
+  .chip.on{background:#1f5fbf;border-color:#1f5fbf}
+  .opt.hl{background:rgba(47,128,237,.07)} .opt.hl label{color:#1f5fbf}
+  .drop{border-color:rgba(47,128,237,.45);background:rgba(47,128,237,.04)}
+  .pill.p{background:rgba(47,128,237,.12);color:#1f5fbf}
+  .callout{border-inline-start-color:#2f80ed;background:rgba(47,128,237,.07)}
+  ul.flags li::before{background-color:rgba(47,128,237,.12)}
+  .art{box-shadow:0 30px 60px -34px rgba(6,25,58,.55)}
+
+  /* header */
+  header.nav{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+  .nav .wrap{height:76px}
+  .brand svg{width:46px;height:38px;flex:0 0 46px}
+  .brand{font-size:1.25rem;font-weight:800;color:#0f1c2e;line-height:1.1}
+  .brand small{font-size:.92rem;font-weight:700;color:#0f1c2e;letter-spacing:0;margin-top:3px}
+  .links{gap:30px}
+  .links a,.ddb{color:#1b2a40;font-size:.98rem;font-weight:500;text-decoration:none}
+  .links a.on,.ddb.on{color:#0b2a5b;border-bottom-color:#2f80ed;font-weight:600}
+  .dd{position:relative}
+  .ddb{background:none;border:0;font-family:inherit;cursor:pointer;padding:6px 0;border-bottom:2px solid transparent;display:inline-flex;align-items:center;gap:6px}
+  .ddb::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.75}
+  .ddm{display:none;position:absolute;top:calc(100% + 10px);inset-inline-start:-14px;min-width:220px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 40px -18px rgba(6,25,58,.35);padding:8px;z-index:40}
+  .dd.open .ddm{display:block}
+  .ddm a,.ddm button{display:block;width:100%;text-align:start;padding:10px 12px;border-radius:10px;border:0;background:none;font:inherit;font-size:.94rem;color:#1b2a40;cursor:pointer;text-decoration:none}
+  .ddm a:hover,.ddm button:hover{background:#f1f5fc}
+  .ddm a.on{border:0;background:#eef4ff;color:#0b2a5b}
+  .dd.lang .ddm{inset-inline-start:auto;inset-inline-end:0;min-width:150px}
+  .langs{border:0;padding:8px;border-radius:14px;background:#fff}
+  .langs button{font-size:.94rem;font-weight:500;padding:10px 12px;border-radius:10px;color:#1b2a40}
+  .langs button.on{background:#eef4ff;color:#0b2a5b}
+  .dd.lang .ddb{font-weight:600;font-size:.95rem;padding:8px 4px}
+  .right{gap:18px}
+  .btn-navy{background:#0b2a5b;color:#fff;padding:12px 22px;border-radius:10px}
+  .btn-navy:hover{background:#06193a}
+  .m-only{display:none!important}
+  @media (max-width:1100px){
+    .links{top:76px;gap:0}
+    .links .dd{position:static}
+    .links .ddb{display:none}
+    .links .ddm{display:block;position:static;box-shadow:none;border:0;padding:0;min-width:0}
+    .links .ddm a{padding:12px 0;border-radius:0;border-bottom:1px solid var(--line)}
+    .m-only{display:block!important}
+    .cta-top{display:none}
+  }
+
+  /* hero */
+  .hx{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 480px at 78% 45%,rgba(47,128,237,.35),transparent 60%),linear-gradient(120deg,#071a3d 0%,#0b2a5b 55%,#0d3778 100%)}
+  .hx-dots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .hx-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding-top:70px;padding-bottom:70px}
+  .hx-eye{font-size:.86rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#cfe0f7;margin-bottom:18px}
+  html[lang="ar"] .hx-eye{letter-spacing:0;font-size:.95rem}
+  .hx h1{color:#fff;font-family:"Inter","IBM Plex Sans Arabic",sans-serif;font-weight:800;font-size:clamp(2.2rem,4.6vw,3.7rem);line-height:1.08;letter-spacing:-.02em;max-width:13em}
+  html[lang="ar"] .hx h1{font-family:"IBM Plex Sans Arabic",sans-serif;line-height:1.3;letter-spacing:0}
+  .hx-lead{color:#dbe7f7;font-size:1.18rem;max-width:32em;margin-bottom:32px}
+  .btn-light{background:#dbe7fb;color:#0b2a5b;font-weight:700;padding:14px 26px}
+  .btn-light:hover{background:#fff}
+  .btn-outline{border:1.5px solid rgba(255,255,255,.75);color:#fff;padding:14px 26px}
+  .btn-outline:hover{background:rgba(255,255,255,.08)}
+  .btn-light::after{content:"→"} html[dir="rtl"] .btn-light::after{content:"←"}
+  .hx-art{width:100%;height:auto;max-width:620px;justify-self:end;filter:drop-shadow(0 30px 40px rgba(0,0,0,.25))}
+  html[dir="rtl"] .hx-art{justify-self:start}
+  @media (max-width:900px){.hx-grid{grid-template-columns:1fr;padding-top:48px;padding-bottom:40px}.hx-art{justify-self:center;max-width:440px}}
+
+  /* products row */
+  .px{padding:56px 0 46px}
+  .px-head{text-align:center;max-width:760px;margin:0 auto 30px}
+  .px-head h2{font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:6px}
+  .px-head p{color:#33445c;font-size:1.06rem}
+  .px-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+  @media (max-width:1100px){.px-grid{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:760px){.px-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.px-grid{grid-template-columns:1fr}}
+  .pc{position:relative;border-radius:16px;padding:22px 22px 48px;text-decoration:none;color:#0f1c2e;border:1px solid rgba(15,28,46,.06);box-shadow:0 10px 26px -18px rgba(6,25,58,.35);transition:transform .2s,box-shadow .2s}
+  .pc:hover{transform:translateY(-3px);box-shadow:0 18px 36px -20px rgba(6,25,58,.45)}
+  .pc-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .pc-h svg{width:34px;height:34px;flex:0 0 34px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .pc-h b{font-size:1.12rem;font-weight:800;line-height:1.25}
+  .pc p{font-size:.95rem;color:#2d3d53;line-height:1.5}
+  .pc i{position:absolute;bottom:16px;inset-inline-end:20px;font-style:normal;font-size:1.25rem;font-weight:700}
+  html[dir="rtl"] .pc i{transform:scaleX(-1)}
+  .t-blue{background:#f0f5ff}.t-blue svg,.t-blue i{stroke:#2f6fe4;color:#2f6fe4}
+  .t-violet{background:#f5f2ff}.t-violet svg,.t-violet i{stroke:#6c5ad6;color:#6c5ad6}
+  .t-rose{background:#fff2f0}.t-rose svg,.t-rose i{stroke:#df4b3c;color:#df4b3c}
+  .t-green{background:#effaf3}.t-green svg,.t-green i{stroke:#26a356;color:#26a356}
+  .t-teal{background:#ecfaf8}.t-teal svg,.t-teal i{stroke:#16a394;color:#16a394}
+
+  /* stats */
+  .sx{background:#f3f6fb;padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  @media (max-width:900px){.sx-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.sx-grid{grid-template-columns:1fr}}
+  .st{display:flex;gap:14px;align-items:center;justify-content:center}
+  .st svg{width:40px;height:40px;flex:0 0 40px;fill:none;stroke:#0f1c2e;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .st b{display:block;font-size:1.45rem;font-weight:800;line-height:1.1}
+  .st span{color:#2d3d53;font-size:.95rem}
+  @media (max-width:900px){.st{justify-content:flex-start}}
+
+  footer{background:#06193a;color:#b9c8de;border-top:0}
+  footer b{color:#fff} footer a:hover{color:#fff}
+  footer .copy{border-top-color:rgba(255,255,255,.12)}
+
 </style>
 </head>
 <body>
@@ -275,26 +393,34 @@
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#home" aria-label="Al Asem">
-      <!-- Replace this SVG with the new Al Asem logo -->
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#13315c"/><path d="M20 8 L31 30 H25.5 L20 18.5 L14.5 30 H9 Z" fill="#fffdf8"/><circle cx="20" cy="27" r="2.6" fill="#a0703d"/></svg>
-      <span><span data-i="brand"></span><small data-i="brandsub"></small></span>
+      <svg viewBox="0 0 48 40" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f80ed"/><stop offset="1" stop-color="#0b2a5b"/></linearGradient></defs><path d="M20 2 L28 2 L46 38 L36 38 L24 13 L12 38 L2 38 Z" fill="url(#lgA)"/><path d="M15 38 L24 21 L28 29 L24 29 L21 38 Z" fill="#2f80ed" opacity=".85"/></svg>
+      <span><span data-i="brand"></span><small data-i="nv_sub"></small></span>
     </a>
     <nav class="links" id="links">
       <a href="#home" data-v="home" data-i="n_home"></a>
-      <a href="#services" data-v="services" data-i="n_services"></a>
-      <a href="#languages" data-v="languages" data-i="n_langs"></a>
-      <a href="#sample" data-v="sample" data-i="n_sample"></a>
-      <a href="#partnerships" data-v="partnerships" data-i="n_partners"></a>
-      <a href="#education" data-v="education" data-i="n_edu"></a>
+      <a href="#education" data-v="education" data-i="nv_products"></a>
+      <div class="dd">
+        <button type="button" class="ddb" data-i="nv_solutions"></button>
+        <div class="ddm">
+          <a href="#services" data-v="services" data-i="n_services"></a>
+          <a href="#languages" data-v="languages" data-i="n_langs"></a>
+          <a href="#sample" data-v="sample" data-i="n_sample"></a>
+          <a href="#partnerships" data-v="partnerships" data-i="n_partners"></a>
+        </div>
+      </div>
       <a href="#about" data-v="about" data-i="n_about"></a>
-      <a href="#contact" data-v="contact" data-i="n_contact"></a>
+      <a href="#contact" data-v="contact" class="m-only" data-i="n_contact"></a>
     </nav>
     <div class="right">
-      <div class="langs" role="group" aria-label="Language">
-        <button type="button" data-lang="en">EN</button>
-        <button type="button" data-lang="ar">ع</button>
-        <button type="button" data-lang="es">ES</button>
+      <div class="dd lang">
+        <button type="button" class="ddb" id="langNow" aria-label="Language">EN</button>
+        <div class="ddm langs" role="group" aria-label="Language">
+          <button type="button" data-lang="en">English</button>
+          <button type="button" data-lang="ar">العربية</button>
+          <button type="button" data-lang="es">Español</button>
+        </div>
       </div>
+      <a class="btn btn-navy cta-top" href="#contact" data-i="nv_cta"></a>
       <button class="burger" id="burger" type="button" aria-label="Menu">☰</button>
     </div>
   </div>
@@ -304,60 +430,80 @@
 
 <!-- ================= HOME ================= -->
 <div class="view" id="v-home">
-  <div class="hero">
-    <div class="wrap">
-      <div class="hero-grid"><div>
-      <span class="eyebrow"><i></i><span data-i="h_eye"></span></span>
-      <h1 class="serif" data-i="h_h1"></h1>
-      <p class="lead" data-i="h_lead"></p>
-      </div><svg class="art" viewBox="0 0 520 440" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<defs>
- <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1f3a"/><stop offset=".6" stop-color="#1d4a7a"/><stop offset="1" stop-color="#c49a6c"/></linearGradient>
- <linearGradient id="hd1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a0703d"/><stop offset="1" stop-color="#6b4423"/></linearGradient>
- <linearGradient id="hd2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9b48a"/><stop offset="1" stop-color="#b8875a"/></linearGradient>
- <clipPath id="hclip"><rect x="0" y="0" width="520" height="440" rx="36"/></clipPath>
-</defs>
-<g clip-path="url(#hclip)">
- <rect width="520" height="440" fill="url(#hsky)"/>
- <circle cx="372" cy="250" r="62" fill="#f3d9b1" opacity=".9"/>
- <circle cx="372" cy="250" r="92" fill="#f3d9b1" opacity=".12"/>
- <g stroke="#9ec3ea" stroke-opacity=".55" stroke-width="1.4" fill="none">
-  <path d="M60 90 L150 60 L240 105 L330 70 L430 110"/><path d="M150 60 L170 150 L240 105"/><path d="M330 70 L350 160 L430 110"/><path d="M170 150 L260 175 L350 160"/>
- </g>
- <g fill="#e8f1fb"><circle cx="60" cy="90" r="4"/><circle cx="150" cy="60" r="5"/><circle cx="240" cy="105" r="6"/><circle cx="330" cy="70" r="5"/><circle cx="430" cy="110" r="4"/><circle cx="170" cy="150" r="3.5"/><circle cx="350" cy="160" r="3.5"/><circle cx="260" cy="175" r="4.5"/></g>
- <circle cx="240" cy="105" r="12" fill="none" stroke="#d9b48a" stroke-width="1.5" opacity=".8"/>
- <path d="M0 300 C90 262 170 268 250 292 C330 316 420 296 520 270 L520 440 L0 440Z" fill="url(#hd2)"/>
- <path d="M0 340 C110 300 210 318 300 342 C380 362 450 352 520 330 L520 440 L0 440Z" fill="url(#hd1)"/>
- <path d="M0 395 C120 370 260 380 520 398 L520 440 L0 440Z" fill="#4a2e18"/>
- <!-- frankincense tree -->
- <g fill="#2a1a0e">
-  <path d="M118 352 C121 330 117 312 122 292 L127 292 C124 312 129 330 127 352Z"/>
-  <path d="M122 300 C108 288 96 287 84 280 C98 283 110 284 123 292Z"/><path d="M125 296 C140 282 152 280 166 272 C152 279 140 287 127 300Z"/>
-  <path d="M123 310 C112 304 104 305 94 300 C106 302 114 302 124 306Z"/>
-  <ellipse cx="82" cy="276" rx="20" ry="9"/><ellipse cx="104" cy="283" rx="14" ry="7"/><ellipse cx="168" cy="268" rx="22" ry="9"/><ellipse cx="146" cy="278" rx="14" ry="7"/><ellipse cx="92" cy="298" rx="11" ry="5"/>
- </g>
- <!-- speech bubble with check -->
- <g transform="translate(300 185)">
-  <rect x="0" y="0" width="150" height="58" rx="16" fill="#fffaf3" opacity=".96"/>
-  <path d="M28 58 L22 74 L44 58Z" fill="#fffaf3" opacity=".96"/>
-  <rect x="16" y="16" width="70" height="7" rx="3.5" fill="#1d4a7a"/><rect x="16" y="31" width="96" height="7" rx="3.5" fill="#c49a6c"/>
-  <circle cx="126" cy="29" r="13" fill="#1d4a7a"/><path d="M120 29 l5 5 l9 -10" stroke="#fffaf3" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
- </g>
-</g>
-</svg></div>
-      <div class="divs">
-        <a class="div qa" href="#services">
-          <span class="k" data-i="d1_k"></span><h3>Al Asem AI Quality Lab</h3>
-          <p data-i="d1_p"></p><span class="go" data-i="d1_b"></span>
-        </a>
-        <a class="div ed" href="#education">
-          <span class="k" data-i="d2_k"></span><h3 data-i="d2_t"></h3>
-          <p data-i="d2_p"></p><span class="go" data-i="d2_b"></span>
-        </a>
+  <div class="hx">
+    <svg class="hx-dots" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="dp" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#5fb4ff"/></pattern><linearGradient id="dm" x1="0" y1="0" x2="1" y2="0"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient><mask id="dmk"><rect width="1440" height="520" fill="url(#dm)"/></mask></defs><path d="M0 470 C300 380 560 520 860 430 C1100 360 1260 330 1440 250 L1440 520 L0 520Z" fill="url(#dp)" mask="url(#dmk)" opacity=".55"/><path d="M0 500 C320 420 600 540 900 460 C1140 400 1300 380 1440 320" stroke="#3aa0ff" stroke-opacity=".35" stroke-width="2" fill="none"/></svg>
+    <div class="wrap hx-grid">
+      <div class="hx-copy">
+        <div class="hx-eye" data-i="hx_eye"></div>
+        <h1 data-i="hx_h1"></h1>
+        <p class="hx-lead" data-i="hx_lead"></p>
+        <div class="cta">
+          <a class="btn btn-light" href="#products" data-i="hx_b1"></a>
+          <a class="btn btn-outline" href="#contact" data-i="hx_b2"></a>
+        </div>
       </div>
+      <svg class="hx-art" viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="pTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b4f9c"/><stop offset="1" stop-color="#0a2350"/></linearGradient>
+          <linearGradient id="pSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2e66"/><stop offset="1" stop-color="#061634"/></linearGradient>
+          <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f4f93" stop-opacity=".95"/><stop offset="1" stop-color="#0c2652" stop-opacity=".95"/></linearGradient>
+          <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3aa0ff" stop-opacity=".55"/><stop offset="1" stop-color="#3aa0ff" stop-opacity="0"/></radialGradient>
+          <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+        </defs>
+        <ellipse cx="320" cy="270" rx="230" ry="110" fill="url(#glow)"/>
+        <g stroke="#3aa0ff" stroke-opacity=".35" stroke-width="1.5" fill="none">
+          <path d="M320 240 L210 120 M320 240 L330 70 M320 240 L470 115 M320 240 L150 250 M320 240 L520 250"/>
+        </g>
+        <!-- platform -->
+        <path d="M320 200 L470 262 L320 324 L170 262 Z" fill="none" stroke="#5fc3ff" stroke-width="6" opacity=".6" filter="url(#blur)"/>
+        <path d="M170 262 L320 324 L320 350 L170 288 Z" fill="url(#pSide)"/>
+        <path d="M470 262 L320 324 L320 350 L470 288 Z" fill="#081d42"/>
+        <path d="M170 288 L320 350 L470 288" fill="none" stroke="#3aa0ff" stroke-width="2" opacity=".8"/>
+        <path d="M320 200 L470 262 L320 324 L170 262 Z" fill="url(#pTop)" stroke="#7fd0ff" stroke-width="2"/>
+        <path d="M320 214 L446 262 L320 310 L194 262 Z" fill="none" stroke="#7fd0ff" stroke-opacity=".35"/>
+        <!-- A mark on platform (isometric) -->
+        <g transform="translate(320 262) scale(1 .5) rotate(0)">
+          <path d="M-14 -58 L14 -58 L66 42 L36 42 L0 -26 L-36 42 L-66 42 Z" fill="#e9f4ff"/>
+          <path d="M-20 42 L0 4 L12 26 L2 26 L-6 42 Z" fill="#9fd4ff"/>
+        </g>
+        <!-- tiles -->
+        <g>
+          <g transform="translate(160 84)"><rect width="100" height="90" rx="16" fill="url(#tile)" stroke="#5fc3ff" stroke-opacity=".7"/>
+            <g fill="none" stroke="#7fd0ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="20" width="40" height="52" rx="6"/><path d="M40 20 v-4 h20 v4"/><path d="M38 38 l4 4 l8 -8 M38 56 l4 4 l8 -8"/><path d="M56 40 h8 M56 58 h8"/></g></g>
+          <g transform="translate(280 22)"><rect width="96" height="86" rx="16" fill="url(#tile)" stroke="#5fc3ff" stroke-opacity=".7"/>
+            <g fill="#3fd6c6"><rect x="24" y="50" width="10" height="18" rx="2"/><rect x="40" y="40" width="10" height="28" rx="2"/><rect x="56" y="30" width="10" height="38" rx="2"/><rect x="72" y="20" width="0" height="0"/></g></g>
+          <g transform="translate(440 70)"><rect width="100" height="92" rx="16" fill="url(#tile)" stroke="#5fc3ff" stroke-opacity=".7"/>
+            <path d="M50 20 L72 28 V48 C72 62 62 70 50 76 C38 70 28 62 28 48 V28 Z" fill="none" stroke="#7fd0ff" stroke-width="5" stroke-linejoin="round"/><path d="M40 47 l7 7 l13 -14" fill="none" stroke="#7fd0ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g transform="translate(70 214)"><rect width="96" height="88" rx="16" fill="url(#tile)" stroke="#5fc3ff" stroke-opacity=".7"/>
+            <g fill="none" stroke="#3fd6c6" stroke-width="5"><circle cx="40" cy="48" r="12"/><circle cx="64" cy="34" r="8"/></g>
+            <g stroke="#3fd6c6" stroke-width="5" stroke-linecap="round"><path d="M40 30 v-4 M40 70 v-4 M22 48 h-4 M62 48 h-4 M64 20 v-2 M64 50 v-2 M78 34 h2 M50 34 h-2"/></g></g>
+          <g transform="translate(478 206)"><rect width="100" height="92" rx="16" fill="url(#tile)" stroke="#5fc3ff" stroke-opacity=".7"/>
+            <circle cx="46" cy="42" r="18" fill="none" stroke="#7fd0ff" stroke-width="5"/><path d="M59 55 l14 14" stroke="#7fd0ff" stroke-width="6" stroke-linecap="round"/>
+            <g fill="#7fd0ff"><rect x="37" y="42" width="4" height="8" rx="1"/><rect x="44" y="36" width="4" height="14" rx="1"/><rect x="51" y="40" width="4" height="10" rx="1"/></g></g>
+          <!-- Arabic letter tile -->
+          <g transform="translate(560 120) scale(.62)"><rect width="100" height="92" rx="16" fill="url(#tile)" stroke="#5fc3ff" stroke-opacity=".7"/><text x="50" y="64" text-anchor="middle" font-family="IBM Plex Sans Arabic,Arial" font-size="46" font-weight="700" fill="#e9f4ff">ض</text></g>
+        </g>
+      </svg>
     </div>
   </div>
 
+  <section class="px" id="products"><div class="wrap">
+    <div class="px-head"><h2 data-i="px_h"></h2><p data-i="px_p"></p></div>
+    <div class="px-grid">
+      <a class="pc t-blue" href="#services"><div class="pc-h"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8M8 13h5"/></svg><b data-i="p1_t"></b></div><p data-i="p1_d"></p><i>→</i></a>
+      <a class="pc t-violet" href="#education"><div class="pc-h"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M8 10l2.5 2.5L16 8"/></svg><b data-i="p2_t"></b></div><p data-i="p2_d"></p><i>→</i></a>
+      <a class="pc t-rose" href="#education"><div class="pc-h"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/><path d="M9 11h4M11 9v4"/></svg><b data-i="p3_t"></b></div><p data-i="p3_d"></p><i>→</i></a>
+      <a class="pc t-green" href="https://alasem.gumroad.com/l/threads-of-knowledge" target="_blank" rel="noopener"><div class="pc-h"><svg viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1z"/><path d="M12 6v14"/></svg><b data-i="p4_t"></b></div><p data-i="p4_d"></p><i>→</i></a>
+      <a class="pc t-teal" href="#shop" data-shop><div class="pc-h"><svg viewBox="0 0 24 24"><path d="M12 3l3 6 6 .8-4.5 4.2 1 6-5.5-3-5.5 3 1-6L3 9.8 9 9z"/></svg><b data-i="p5_t"></b></div><p data-i="p5_d"></p><i>→</i></a>
+    </div>
+  </div></section>
+
+  <section class="sx"><div class="wrap sx-grid">
+    <div class="st"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8M8 13h5"/></svg><div><b data-i="s1_n"></b><span data-i="s1_l"></span></div></div>
+    <div class="st"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14c2.6-.6 6.5.7 6.5 5"/></svg><div><b data-i="s2_n"></b><span data-i="s2_l"></span></div></div>
+    <div class="st"><svg viewBox="0 0 24 24"><path d="M12 3 4 6.5 12 10l8-3.5zM4 11.5 12 15l8-3.5M4 16.5 12 20l8-3.5"/></svg><div><b data-i="s3_n"></b><span data-i="s3_l"></span></div></div>
+    <div class="st"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b data-i="s4_n"></b><span data-i="s4_l"></span></div></div>
+  </div></section>
   <section>
     <div class="wrap">
       <div class="sec-head">
@@ -440,14 +586,14 @@
 <g opacity=".18" stroke="#9ec3ea"><path d="M0 80 H460 M0 160 H460 M0 240 H460 M115 0 V320 M230 0 V320 M345 0 V320"/></g>
 <g transform="translate(36 40)"><rect width="230" height="70" rx="18" fill="#1d4a7a"/><path d="M30 70 l-8 18 l26 -18z" fill="#1d4a7a"/>
  <rect x="20" y="20" width="120" height="8" rx="4" fill="#cfe0f3"/><rect x="20" y="38" width="170" height="8" rx="4" fill="#9ec3ea" opacity=".7"/></g>
-<g transform="translate(190 130)"><rect width="234" height="76" rx="18" fill="#fffaf3"/><path d="M204 76 l8 18 l-26 -18z" fill="#fffaf3"/>
- <rect x="20" y="20" width="150" height="8" rx="4" fill="#a0703d"/><rect x="20" y="38" width="110" height="8" rx="4" fill="#d9b48a"/>
- <circle cx="200" cy="36" r="15" fill="#a0703d"/><path d="M193 36 l5 5 l10 -11" stroke="#fffaf3" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(190 130)"><rect width="234" height="76" rx="18" fill="#ffffff"/><path d="M204 76 l8 18 l-26 -18z" fill="#ffffff"/>
+ <rect x="20" y="20" width="150" height="8" rx="4" fill="#2f80ed"/><rect x="20" y="38" width="110" height="8" rx="4" fill="#9fd0ff"/>
+ <circle cx="200" cy="36" r="15" fill="#2f80ed"/><path d="M193 36 l5 5 l10 -11" stroke="#ffffff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
 <g transform="translate(36 228)"><rect width="196" height="56" rx="16" fill="#1d4a7a"/>
  <rect x="18" y="16" width="90" height="8" rx="4" fill="#cfe0f3"/><rect x="18" y="31" width="140" height="8" rx="4" fill="#9ec3ea" opacity=".7"/>
- <circle cx="176" cy="28" r="11" fill="#e2a35a"/><path d="M176 22 v8 M176 34 v.5" stroke="#0b1f3a" stroke-width="3" stroke-linecap="round"/></g>
-<g transform="translate(300 236)"><circle r="34" cx="34" cy="34" fill="none" stroke="#c49a6c" stroke-width="6"/><path d="M34 0 A34 34 0 1 1 6 53" fill="none" stroke="#f3d9b1" stroke-width="6" stroke-linecap="round"/>
- <text x="34" y="40" text-anchor="middle" font-family="Inter,system-ui" font-size="17" font-weight="700" fill="#fffaf3">QA</text></g>
+ <circle cx="176" cy="28" r="11" fill="#3fd6c6"/><path d="M176 22 v8 M176 34 v.5" stroke="#0b1f3a" stroke-width="3" stroke-linecap="round"/></g>
+<g transform="translate(300 236)"><circle r="34" cx="34" cy="34" fill="none" stroke="#5fb4ff" stroke-width="6"/><path d="M34 0 A34 34 0 1 1 6 53" fill="none" stroke="#cfe6ff" stroke-width="6" stroke-linecap="round"/>
+ <text x="34" y="40" text-anchor="middle" font-family="Inter,system-ui" font-size="17" font-weight="700" fill="#ffffff">QA</text></g>
 </svg></div>
   </div></div>
   <section><div class="wrap"><div class="grid3" id="svcGrid"></div></div></section>
@@ -523,18 +669,18 @@
     <h1 class="serif" data-i="ed_h1"></h1>
     <p class="lead" data-i="ed_lead"></p>
     </div><svg class="art" viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5ebdd"/><stop offset="1" stop-color="#e6d2b8"/></linearGradient></defs>
+<defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaf2ff"/><stop offset="1" stop-color="#d3e4fb"/></linearGradient></defs>
 <rect width="460" height="320" rx="30" fill="url(#eg)"/>
-<g stroke="#a0703d" stroke-opacity=".35" stroke-width="1.4" fill="none"><path d="M230 120 L120 60 M230 120 L340 50 M230 120 L390 130 M230 120 L80 140"/></g>
-<g><circle cx="120" cy="60" r="16" fill="#1d4a7a"/><circle cx="340" cy="50" r="14" fill="#a0703d"/><circle cx="390" cy="130" r="12" fill="#13315c"/><circle cx="80" cy="140" r="11" fill="#c49a6c"/></g>
-<g fill="#fffaf3" font-family="Inter,system-ui" font-size="12" font-weight="700" text-anchor="middle"><text x="120" y="64">A</text><text x="340" y="54">ب</text><text x="390" y="134">?</text></g>
-<path d="M230 120 l7 -16 l7 16 l16 7 l-16 7 l-7 16 l-7 -16 l-16 -7z" fill="#e2a35a"/>
+<g stroke="#2f80ed" stroke-opacity=".35" stroke-width="1.4" fill="none"><path d="M230 120 L120 60 M230 120 L340 50 M230 120 L390 130 M230 120 L80 140"/></g>
+<g><circle cx="120" cy="60" r="16" fill="#1d4a7a"/><circle cx="340" cy="50" r="14" fill="#2f80ed"/><circle cx="390" cy="130" r="12" fill="#13315c"/><circle cx="80" cy="140" r="11" fill="#5fb4ff"/></g>
+<g fill="#ffffff" font-family="Inter,system-ui" font-size="12" font-weight="700" text-anchor="middle"><text x="120" y="64">A</text><text x="340" y="54">ب</text><text x="390" y="134">?</text></g>
+<path d="M230 120 l7 -16 l7 16 l16 7 l-16 7 l-7 16 l-7 -16 l-16 -7z" fill="#3fd6c6"/>
 <g transform="translate(90 170)">
  <path d="M140 20 C100 0 40 0 0 14 L0 122 C40 108 100 108 140 128Z" fill="#13315c"/>
  <path d="M140 20 C180 0 240 0 280 14 L280 122 C240 108 180 108 140 128Z" fill="#1d4a7a"/>
  <path d="M140 20 L140 128" stroke="#0b1f3a" stroke-width="3"/>
  <g stroke="#cfe0f3" stroke-width="5" stroke-linecap="round" opacity=".85"><path d="M24 40 H112 M24 60 H100 M24 80 H112"/><path d="M168 40 H256 M168 60 H232"/></g>
- <rect x="168" y="74" width="40" height="26" rx="6" fill="#e2a35a"/><rect x="214" y="74" width="40" height="26" rx="6" fill="#c49a6c"/>
+ <rect x="168" y="74" width="40" height="26" rx="6" fill="#3fd6c6"/><rect x="214" y="74" width="40" height="26" rx="6" fill="#5fb4ff"/>
 </g>
 </svg></div>
   </div></div>
@@ -655,19 +801,19 @@ html[lang="en"] .shop-l.en,html[lang="ar"] .shop-l.ar,html[lang="es"] .shop-l.es
     <h1 class="serif" data-i="ab_h"></h1>
     <div class="prose" style="max-width:46em"><p data-i="ab_p1"></p><p data-i="ab_p2"></p><p data-i="ab_p3"></p></div>
     </div><svg class="art" viewBox="0 0 460 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<defs><linearGradient id="as" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0f3"/><stop offset="1" stop-color="#f5ebdd"/></linearGradient>
+<defs><linearGradient id="as" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0f3"/><stop offset="1" stop-color="#eaf2ff"/></linearGradient>
 <linearGradient id="asea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4a7a"/><stop offset="1" stop-color="#0b1f3a"/></linearGradient>
 <clipPath id="ac"><rect width="460" height="340" rx="30"/></clipPath></defs>
 <g clip-path="url(#ac)">
 <rect width="460" height="340" fill="url(#as)"/>
-<path d="M0 190 L70 120 L120 150 L190 90 L260 150 L320 110 L400 160 L460 130 L460 230 L0 230Z" fill="#5e7f5a" opacity=".85"/>
-<path d="M0 200 L90 150 L160 180 L230 130 L310 185 L380 150 L460 175 L460 240 L0 240Z" fill="#3f6247"/>
+<path d="M0 190 L70 120 L120 150 L190 90 L260 150 L320 110 L400 160 L460 130 L460 230 L0 230Z" fill="#2f6fb0" opacity=".85"/>
+<path d="M0 200 L90 150 L160 180 L230 130 L310 185 L380 150 L460 175 L460 240 L0 240Z" fill="#1d4f8a"/>
 <g fill="#ffffff" opacity=".7"><ellipse cx="120" cy="150" rx="90" ry="14"/><ellipse cx="320" cy="135" rx="110" ry="16"/><ellipse cx="220" cy="175" rx="140" ry="12" opacity=".6"/></g>
 <rect y="230" width="460" height="110" fill="url(#asea)"/>
 <g stroke="#9ec3ea" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"><path d="M40 262 h40 M140 280 h60 M260 258 h50 M350 290 h60 M90 310 h50 M230 318 h70"/></g>
-<g transform="translate(250 196)"><path d="M0 44 L90 44 L78 58 L10 58Z" fill="#6b4423"/><path d="M44 44 L44 0 L84 40Z" fill="#fffaf3"/><path d="M42 44 L42 8 L12 40Z" fill="#f3d9b1"/><path d="M44 0 V46" stroke="#4a2e18" stroke-width="2.5"/></g>
-<path d="M0 340 L0 300 C60 286 120 290 170 302 L170 340Z" fill="#c49a6c"/>
-<g fill="#2a1a0e" transform="translate(70 238)"><path d="M10 64 C12 44 9 30 13 14 L17 14 C14 30 18 44 16 64Z"/><ellipse cx="2" cy="10" rx="16" ry="7"/><ellipse cx="30" cy="6" rx="18" ry="8"/><ellipse cx="16" cy="0" rx="12" ry="6"/></g>
+<g transform="translate(250 196)"><path d="M0 44 L90 44 L78 58 L10 58Z" fill="#0d3778"/><path d="M44 44 L44 0 L84 40Z" fill="#ffffff"/><path d="M42 44 L42 8 L12 40Z" fill="#cfe6ff"/><path d="M44 0 V46" stroke="#071a3d" stroke-width="2.5"/></g>
+<path d="M0 340 L0 300 C60 286 120 290 170 302 L170 340Z" fill="#5fb4ff"/>
+<g fill="#06193a" transform="translate(70 238)"><path d="M10 64 C12 44 9 30 13 14 L17 14 C14 30 18 44 16 64Z"/><ellipse cx="2" cy="10" rx="16" ry="7"/><ellipse cx="30" cy="6" rx="18" ry="8"/><ellipse cx="16" cy="0" rx="12" ry="6"/></g>
 <circle cx="390" cy="60" r="26" fill="#fff6e6" opacity=".9"/>
 </g>
 </svg></div>
@@ -806,7 +952,7 @@ en:{
  ed_h1:"AI tools that <em>teach like a teacher</em> and research with integrity",
  ed_lead:"Pedagogy-grounded tools for teachers and early-career researchers, built from real classroom and research practice.",
  new:"Flagship",
- rta_t:"Al Asem Researcher &amp; Teacher Assistant", rta_tag:"For teachers &amp; early-career researchers",
+ rta_t:"Eternity Assistant", rta_tag:"For teachers &amp; early-career researchers",
  rta_p:"Upload your material, choose age, level, setting and educational approach — and get a ready-to-use interactive tool you can download and run in class.",
  rta_list:["No prompt writing: a classroom-tested design method is built in","Activities designed around the educational school you choose","One file that works offline, with no login","Localized names, places and contexts — not just translation"],
  rta_s:"Early access — 1 free unit to try",
@@ -941,7 +1087,7 @@ ar:{
  ed_h1:"أدوات ذكاء اصطناعي <em>تعلّم كما يعلّم المعلم</em> وتبحث بنزاهة",
  ed_lead:"أدوات مبنية على أسس تربوية للمعلمين والباحثين الجدد، نابعة من ممارسة حقيقية في الصف والبحث.",
  new:"الأداة الرئيسية",
- rta_t:"مساعد الباحث والمعلم من العاصم", rta_tag:"للمعلمين والباحثين الجدد",
+ rta_t:"مساعد Eternity", rta_tag:"للمعلمين والباحثين الجدد",
  rta_p:"ارفع مادتك واختر العمر والمستوى والبيئة والمدرسة التربوية، فتحصل على أداة تفاعلية جاهزة للتحميل والاستخدام في الصف.",
  rta_list:["دون كتابة أوامر: منهجية تصميم مجرَّبة في الصف مدمجة في الأداة","أنشطة مصممة وفق المدرسة التربوية التي تختارها","ملف واحد يعمل دون إنترنت ودون حساب","أسماء وأماكن وسياقات محلية، لا مجرد ترجمة"],
  rta_s:"إطلاق مبكر — وحدة مجانية للتجربة",
@@ -1076,7 +1222,7 @@ es:{
  ed_h1:"Herramientas de IA que <em>enseñan como un docente</em> e investigan con integridad",
  ed_lead:"Herramientas con base pedagógica para docentes e investigadores noveles, creadas desde la práctica real en el aula y en la investigación.",
  new:"Principal",
- rta_t:"Asistente Al Asem para Investigadores y Docentes", rta_tag:"Para docentes e investigadores noveles",
+ rta_t:"Eternity Assistant", rta_tag:"Para docentes e investigadores noveles",
  rta_p:"Sube tu material y elige edad, nivel, contexto y enfoque pedagógico: obtén una herramienta interactiva lista para descargar y usar en clase.",
  rta_list:["Sin escribir prompts: un método de diseño probado en el aula ya integrado","Actividades diseñadas según la escuela pedagógica que elijas","Un solo archivo que funciona sin internet y sin registro","Nombres, lugares y contextos locales, no solo traducción"],
  rta_s:"Acceso anticipado — 1 unidad gratis para probar",
@@ -1142,8 +1288,61 @@ es:{
       ["¿Pueden trabajar como subcontratistas o en marca blanca?","Sí. Podemos acordar modelos de flujo regional, variante bajo demanda, equipo dedicado o marca blanca según las necesidades del proyecto."]],
  ft_p:"Evaluación humana independiente de IA en árabe y lenguas regionales, y herramientas de IA pedagógicas para educación e investigación.",
  ft_c1:"AI Quality Lab", ft_c2:"Empresa", rights:"Al Asem — Todos los derechos reservados",
- titles:{home:"Evaluación de IA en árabe y dialectos del Golfo | Al Asem",services:"Servicios de evaluación humana de IA | Al Asem",languages:"Idiomas y mercados | Al Asem",sample:"Informe de muestra | Al Asem",partnerships:"Alianzas | Al Asem",education:"Asistente para Investigadores y Docentes | Al Asem",about:"Nosotros | Al Asem",contact:"Contacto | Al Asem"}
+ titles:{home:"Evaluación de IA en árabe y dialectos del Golfo | Al Asem",services:"Servicios de evaluación humana de IA | Al Asem",languages:"Idiomas y mercados | Al Asem",sample:"Informe de muestra | Al Asem",partnerships:"Alianzas | Al Asem",education:"Productos | Al Asem",about:"Nosotros | Al Asem",contact:"Contacto | Al Asem"}
 }};
+
+/* ---------- v3 strings ---------- */
+Object.assign(T.en,{
+ nv_sub:"AI Quality Lab", nv_products:"Products", nv_solutions:"Solutions", nv_cta:"Contact Us",
+ hx_eye:"Human expertise for Arabic AI and education",
+ hx_h1:"Make Arabic AI work for real people",
+ hx_lead:"Independent human evaluation for Arabic and Gulf-dialect AI, and pedagogy-grounded tools for teachers and researchers.",
+ hx_b1:"Explore Our Products", hx_b2:"Request a Pilot",
+ px_h:"Our Products", px_p:"Human evaluation and learning tools, built from real classroom and language practice.",
+ p1_t:"Arabic AI QA", p1_d:"Native-speaker testing of chatbots and voice AI across Gulf dialects.",
+ p2_t:"Eternity Assistant", p2_d:"Turn your teaching material into an interactive, offline class tool.",
+ p3_t:"Eternity Research Studio", p3_d:"From an original research gap to a quality-checked manuscript.",
+ p4_t:"Threads of Knowledge", p4_d:"A bilingual interactive STEAM book for ages 9–15.",
+ p5_t:"Class Companions", p5_d:"Interactive English practice from A1 to B2, ready for class.",
+ s1_n:"7 dialects", s1_l:"Gulf & regional Arabic",
+ s2_n:"100%", s2_l:"Human-led evaluation",
+ s3_n:"8 approaches", s3_l:"Learning theories built in",
+ s4_n:"Offline", s4_l:"Tools with no login needed"
+});
+Object.assign(T.ar,{
+ nv_sub:"مختبر جودة الذكاء الاصطناعي", nv_products:"المنتجات", nv_solutions:"الحلول", nv_cta:"تواصل معنا",
+ hx_eye:"خبرة بشرية للذكاء الاصطناعي العربي والتعليم",
+ hx_h1:"ذكاء اصطناعي عربي يفهم الناس فعلاً",
+ hx_lead:"تقييم بشري مستقل للذكاء الاصطناعي العربي واللهجات الخليجية، وأدوات مبنية على أسس تربوية للمعلمين والباحثين.",
+ hx_b1:"استكشف منتجاتنا", hx_b2:"اطلب تجربة",
+ px_h:"منتجاتنا", px_p:"تقييم بشري وأدوات تعلّم، مبنية من واقع الصف واللغة.",
+ p1_t:"جودة الذكاء الاصطناعي العربي", p1_d:"اختبار روبوتات المحادثة والمساعدات الصوتية بأيدي متحدثين أصليين للهجات الخليجية.",
+ p2_t:"مساعد Eternity", p2_d:"حوّل مادتك التعليمية إلى أداة صفية تفاعلية تعمل دون إنترنت.",
+ p3_t:"استوديو Eternity البحثي", p3_d:"من فجوة بحثية أصيلة حتى مخطوطة مفحوصة الجودة.",
+ p4_t:"خيوط المعرفة", p4_d:"كتاب STEAM تفاعلي ثنائي اللغة للأعمار 9–15.",
+ p5_t:"رفيق الصف", p5_d:"تدريب تفاعلي على الإنجليزية من A1 إلى B2، جاهز للصف.",
+ s1_n:"7 لهجات", s1_l:"خليجية وعربية إقليمية",
+ s2_n:"100%", s2_l:"تقييم بأيدٍ بشرية",
+ s3_n:"8 مدارس", s3_l:"نظريات تعلّم مدمجة",
+ s4_n:"دون إنترنت", s4_l:"أدوات بلا تسجيل دخول"
+});
+Object.assign(T.es,{
+ nv_sub:"AI Quality Lab", nv_products:"Productos", nv_solutions:"Soluciones", nv_cta:"Contáctenos",
+ hx_eye:"Experiencia humana para la IA en árabe y la educación",
+ hx_h1:"IA en árabe que funciona para personas reales",
+ hx_lead:"Evaluación humana independiente de IA en árabe y dialectos del Golfo, y herramientas de base pedagógica para docentes e investigadores.",
+ hx_b1:"Ver nuestros productos", hx_b2:"Solicitar un piloto",
+ px_h:"Nuestros productos", px_p:"Evaluación humana y herramientas de aprendizaje, nacidas de la práctica real en el aula y la lengua.",
+ p1_t:"QA de IA en árabe", p1_d:"Pruebas de chatbots e IA de voz por hablantes nativos de dialectos del Golfo.",
+ p2_t:"Eternity Assistant", p2_d:"Convierte tu material docente en una herramienta interactiva sin conexión.",
+ p3_t:"Eternity Research Studio", p3_d:"De un vacío de investigación original a un manuscrito revisado.",
+ p4_t:"Threads of Knowledge", p4_d:"Libro STEAM interactivo bilingüe para 9–15 años.",
+ p5_t:"Class Companions", p5_d:"Práctica interactiva de inglés de A1 a B2, lista para el aula.",
+ s1_n:"7 dialectos", s1_l:"Árabe del Golfo y regional",
+ s2_n:"100%", s2_l:"Evaluación dirigida por personas",
+ s3_n:"8 enfoques", s3_l:"Teorías del aprendizaje integradas",
+ s4_n:"Sin conexión", s4_l:"Herramientas sin registro"
+});
 
 (function(){
   var html=document.documentElement, cur="en", VIEWS=["home","services","languages","sample","partnerships","education","about","contact"];
@@ -1180,19 +1379,24 @@ es:{
   }
   function setLang(l){
     cur=T[l]?l:'en'; html.lang=cur; html.dir=(cur==='ar')?'rtl':'ltr';
-    document.querySelectorAll('.langs button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===cur)});
+    document.querySelectorAll('.langs button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===cur)}); var ln=document.getElementById('langNow'); if(ln) ln.textContent={en:'EN',ar:'عربي',es:'ES'}[cur];
     render(); route(true);
     try{localStorage.setItem('alasem-lang',cur)}catch(e){}
   }
   function route(keep){
     var v=(location.hash||'#home').slice(1); if(VIEWS.indexOf(v)<0) v='home';
     document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
-    document.querySelectorAll('.links a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)});
+    document.querySelectorAll('.links a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)}); var sol=['services','languages','sample','partnerships'].indexOf(v)>=0; var db=document.querySelector('.links .ddb'); if(db) db.classList.toggle('on',sol); document.querySelectorAll('.dd').forEach(function(d){d.classList.remove('open')});
     document.title=T[cur].titles[v];
     document.getElementById('links').classList.remove('open');
     if(!keep) window.scrollTo(0,0);
   }
-  window.addEventListener('hashchange',function(){route(false)});
+  window.addEventListener('hashchange',function(){
+    var h=location.hash.slice(1);
+    if(h==='products'||h==='shop'){var tgt=h; if(h==='shop'){location.replace('#education'); route(true); setTimeout(function(){var s=document.getElementById('shop'); if(s) s.scrollIntoView({behavior:'smooth'});},250); return;} var p=document.getElementById('products'); if(p){p.scrollIntoView({behavior:'smooth'}); history.replaceState(null,'','#home');} return;}
+    route(false)});
+  document.querySelectorAll('.dd .ddb').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation(); var d=b.parentNode, o=d.classList.contains('open'); document.querySelectorAll('.dd').forEach(function(x){x.classList.remove('open')}); if(!o) d.classList.add('open');});});
+  document.addEventListener('click',function(){document.querySelectorAll('.dd').forEach(function(x){x.classList.remove('open')});});
   document.getElementById('burger').addEventListener('click',function(){document.getElementById('links').classList.toggle('open')});
   document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
 
