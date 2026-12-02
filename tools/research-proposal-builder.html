@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eternity · Research Proposal Builder · Al Asem</title>
+<meta name="description" content="Type your research topic and get a complete proposal draft to start from.">
+<link rel="canonical" href="https://alasemai.com/tools/research-proposal-builder.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Al Asem">
+<meta property="og:title" content="Eternity · Research Proposal Builder · Al Asem"><meta property="og:description" content="Type your research topic and get a complete proposal draft to start from.">
+<meta property="og:url" content="https://alasemai.com/tools/research-proposal-builder.html"><meta property="og:image" content="https://alasemai.com/tools/og/research-proposal-builder.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--ink:#0f1c2e;--soft:#4a5a70;--sand:#f3f6fb;--navy:#0b2a5b;--deep:#06193a;--blue:#2f80ed;--leaf:#1f5fbf;--line:rgba(15,28,46,.10)}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+html[lang="ar"] body{font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;line-height:1.8}
+.l{display:none}html[lang="en"] .l.en,html[lang="ar"] .l.ar,html[lang="es"] .l.es{display:inline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}.narrow{max-width:640px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+a{color:var(--leaf)}
+.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+.top .row{min-height:64px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800;color:var(--navy);text-decoration:none;font-size:18px}
+nav{display:flex;gap:18px;align-items:center}nav>a{text-decoration:none;font-weight:600;color:var(--ink);font-size:15px}
+.langs{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.langs button{border:0;background:#fff;padding:6px 10px;font:600 13px Inter,"IBM Plex Sans Arabic",sans-serif;cursor:pointer;color:var(--soft)}
+.langs button.on{background:var(--navy);color:#fff}
+.hero{background:linear-gradient(180deg,var(--sand),#fff);padding:64px 0 72px}
+.grid{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.hero{padding:40px 0}}
+.kick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:600;color:var(--leaf);font-size:15px}
+.kick .ic{font-size:22px}
+.pill{background:#e3eefc;color:var(--navy);padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.15;letter-spacing:-.02em;margin:14px 0 14px;color:var(--deep)}
+.lead{font-size:19px;color:var(--soft)}
+.ticks{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:10px}
+.ticks li{padding-inline-start:30px;position:relative}
+.ticks li:before{content:"✓";position:absolute;inset-inline-start:0;top:0;width:20px;height:20px;border-radius:50%;background:#e3eefc;color:var(--leaf);font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:4px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:12px;text-decoration:none;font-weight:600;font-size:16px;border:0;cursor:pointer;font-family:inherit;background:var(--leaf);color:#fff}
+.btn:hover{background:var(--navy)}
+.muted{color:var(--soft)}.small{font-size:14px;margin-top:6px}
+.shot{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(6,25,58,.45);border:1px solid var(--line)}
+.shot .bar{height:30px;background:#edf1f7;display:flex;gap:7px;align-items:center;padding:0 12px}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:#c6cfdc}
+.shot img{display:block;width:100%;height:auto}
+.req{padding:64px 0;border-top:1px solid var(--line)}
+.req h2{font-size:28px;color:var(--deep);margin-bottom:8px}
+form{display:grid;gap:14px;margin-top:22px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:inherit;font-weight:400;padding:11px 13px;border:1px solid #cfd8e5;border-radius:10px;background:#fff;width:100%}
+.formmsg{min-height:1.5em;color:var(--leaf);font-weight:600}
+.foot{border-top:1px solid var(--line);padding:26px 0;color:var(--soft);font-size:14px}
+.foot a{color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap row">
+ <a class="brand" href="/#tools"><img src="/favicon.svg" alt="" width="28" height="28"><span>Al Asem</span></a>
+ <nav><a href="/#tools"><span class="l en">All tools</span><span class="l ar">كل الأدوات</span><span class="l es">Todas las herramientas</span></a>
+ <span class="langs"><button data-lang="en">EN</button><button data-lang="ar">عربي</button><button data-lang="es">ES</button></span></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap grid">
+ <div>
+  <div class="kick"><span class="ic">🧭</span><span class="l en">Researchers &amp; postgraduates</span><span class="l ar">للباحثين وطلاب الدراسات العليا</span><span class="l es">Investigadores y posgrado</span><span class="pill"><span class="l en">Early access</span><span class="l ar">وصول مبكر</span><span class="l es">Acceso anticipado</span></span></div>
+  <h1><span class="l en">Eternity · Research Proposal Builder</span><span class="l ar">Eternity · منشئ مقترحات البحث</span><span class="l es">Eternity · Generador de propuestas</span></h1>
+  <p class="lead"><span class="l en">Type your research topic and get a complete proposal draft to start from.</span><span class="l ar">اكتب موضوع بحثك واحصل على مسودة مقترح كاملة تبدأ منها.</span><span class="l es">Escribe tu tema de investigación y obtén un borrador completo de propuesta para empezar.</span></p>
+  <ul class="ticks"><li><span class="l en">Problem statement, variables, questions and hypotheses</span><span class="l ar">مشكلة البحث والمتغيرات والأسئلة والفرضيات</span><span class="l es">Planteamiento del problema, variables, preguntas e hipótesis</span></li><li><span class="l en">Methodology for quantitative, qualitative or mixed designs</span><span class="l ar">منهجية تناسب التصميم الكمي أو النوعي أو المختلط</span><span class="l es">Metodología para diseños cuantitativos, cualitativos o mixtos</span></li><li><span class="l en">Undergraduate, Master&#x27;s or PhD level · English or Arabic</span><span class="l ar">لمستوى البكالوريوس أو الماجستير أو الدكتوراه · بالعربية أو الإنجليزية</span><span class="l es">Nivel de grado, máster o doctorado · inglés o árabe</span></li></ul>
+  <div class="ctas"><a class="btn" href="#req"><span class="l en">Request access</span><span class="l ar">اطلب الوصول</span><span class="l es">Solicitar acceso</span></a></div>
+  <p class="muted small"><span class="l en">Interface</span><span class="l ar">لغة الواجهة</span><span class="l es">Interfaz</span>: EN · AR</p>
+  
+ </div>
+ <figure class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/research-proposal-builder.jpg" alt="Eternity · Research Proposal Builder screenshot" width="960" height="600"></figure>
+</div></section>
+
+<section class="req" id="req"><div class="wrap narrow">
+ <h2><span class="l en">Request early access</span><span class="l ar">اطلب الوصول المبكر</span><span class="l es">Solicita acceso anticipado</span></h2>
+ <p class="muted"><span class="l en">This tool is in early access. Tell us who you are and we will send you a link to try it.</span><span class="l ar">هذه الأداة في مرحلة الوصول المبكر. أخبرنا من أنت وسنرسل لك رابطًا لتجربتها.</span><span class="l es">Esta herramienta está en acceso anticipado. Cuéntanos quién eres y te enviaremos un enlace para probarla.</span></p>
+ <form id="reqForm" data-tool="Eternity · Research Proposal Builder">
+  <label><span class="l en">Name</span><span class="l ar">الاسم</span><span class="l es">Nombre</span><input name="name" required></label>
+  <label><span class="l en">Email</span><span class="l ar">البريد الإلكتروني</span><span class="l es">Correo electrónico</span><input name="email" type="email" required></label>
+  <label><span class="l en">I am a…</span><span class="l ar">أنا…</span><span class="l es">Soy…</span><select name="role">
+   <option value="Teacher">Teacher · معلم · Docente</option><option value="Researcher">Researcher · باحث · Investigador</option>
+   <option value="Student">Student · طالب · Estudiante</option><option value="School / institution">School / institution · مدرسة أو مؤسسة · Centro</option></select></label>
+  <label><span class="l en">Message (optional)</span><span class="l ar">رسالة (اختياري)</span><span class="l es">Mensaje (opcional)</span><textarea name="msg" rows="3"></textarea></label>
+  <button class="btn" type="submit"><span class="l en">Request access</span><span class="l ar">اطلب الوصول</span><span class="l es">Solicitar acceso</span></button>
+  <p id="reqMsg" class="formmsg" role="status"></p>
+ </form>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap row"><span>© <span id="yr"></span> Al Asem</span>
+<span><a href="https://www.instagram.com/alasem.ai" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.linkedin.com/company/alasemai" target="_blank" rel="noopener">LinkedIn</a> · <a href="/#contact"><span class="l en">Contact</span><span class="l ar">تواصل</span><span class="l es">Contacto</span></a></span></div></footer>
+<script>var TITLES={"en": "Eternity · Research Proposal Builder · Al Asem", "ar": "Eternity · منشئ مقترحات البحث · Al Asem", "es": "Eternity · Generador de propuestas · Al Asem"};
+(function(){
+  var h=document.documentElement;
+  var MSG={en:{sending:'Sending…',ok:'Thank you! We will email you a link soon.',err:'Please enter your name and a valid email.',fb:'Could not send automatically. Please email us at '},
+           ar:{sending:'جارٍ الإرسال…',ok:'شكرًا لك! سنرسل لك رابطًا عبر البريد قريبًا.',err:'يرجى كتابة اسمك وبريد إلكتروني صحيح.',fb:'تعذّر الإرسال تلقائيًا. راسلنا على '},
+           es:{sending:'Enviando…',ok:'¡Gracias! Pronto te enviaremos un enlace por correo.',err:'Escribe tu nombre y un correo válido.',fb:'No se pudo enviar automáticamente. Escríbenos a '}};
+  var cur='en';
+  function set(l){cur=MSG[l]?l:'en';h.lang=cur;h.dir=cur==='ar'?'rtl':'ltr';document.title=TITLES[cur];
+    document.querySelectorAll('.langs button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===cur)});
+    try{localStorage.setItem('alasem-lang',cur)}catch(e){}}
+  var q=(location.search.match(/[?&]lang=(en|ar|es)/)||[])[1], s=null;
+  try{s=localStorage.getItem('alasem-lang')}catch(e){}
+  set(q||s||'en');
+  document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.lang)})});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var f=document.getElementById('reqForm'); if(!f) return;
+  var TO='hello@alasemai.com';
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); var m=document.getElementById('reqMsg'), d=MSG[cur];
+    if(!f.name.value.trim()||!/\S+@\S+\.\S+/.test(f.email.value)){m.textContent=d.err;return;}
+    var subj='Early access request: '+f.dataset.tool+' — '+f.name.value;
+    var body='Tool: '+f.dataset.tool+'\nRole: '+f.role.value+'\nLanguage: '+cur+'\n\n'+f.msg.value+'\n\n'+f.name.value+' <'+f.email.value+'>';
+    var fb=function(){m.innerHTML=d.fb+'<a href="mailto:'+TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body)+'">'+TO+'</a>';};
+    var btn=f.querySelector('button'); btn.disabled=true; m.textContent=d.sending;
+    fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({_subject:subj,tool:f.dataset.tool,name:f.name.value,email:f.email.value,role:f.role.value,message:f.msg.value,language:cur,_template:'table',_captcha:'false'})})
+     .then(function(r){return r.json()}).then(function(j){if(j&&(j.success===true||j.success==='true')){m.textContent=d.ok;f.reset();}else fb();})
+     .catch(fb).finally(function(){btn.disabled=false;});
+  });
+})();
+</script>
+</body></html>

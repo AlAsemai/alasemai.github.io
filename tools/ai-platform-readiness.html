@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al Asem AI Platform Readiness Toolkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a strict control-panel shell — fixed header, four square section tiles, ruled panels, no decoration. */
+:root{
+  --paper:#f2f3f0;
+  --panel:#ffffff;
+  --ink:#17212b;
+  --muted:#5a6570;
+  --line:#d3d8d2;
+  --accent:#0d5a54;
+  --accent-ink:#ffffff;
+  --accent-soft:#e3efed;
+  --good:#2e7d32; --good-soft:#e5f2e6;
+  --warn:#a86a10; --warn-soft:#fbf1df;
+  --bad:#b3261e; --bad-soft:#f9e5e3;
+  --font-display:"Readex Pro","IBM Plex Sans",Arial,sans-serif;
+  --font-body:"IBM Plex Sans","IBM Plex Sans Arabic","Segoe UI",Arial,sans-serif;
+  --font-ar:"IBM Plex Sans Arabic",Tahoma,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1418; --panel:#161d23; --ink:#e4e8e3; --muted:#9aa5ad; --line:#2a343c;
+    --accent:#4bb0a3; --accent-ink:#0b1513; --accent-soft:#1a2f2c;
+    --good:#6cc070; --good-soft:#18291a; --warn:#e0a640; --warn-soft:#2d2414; --bad:#ef7a70; --bad-soft:#2f1816;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1418; --panel:#161d23; --ink:#e4e8e3; --muted:#9aa5ad; --line:#2a343c;
+  --accent:#4bb0a3; --accent-ink:#0b1513; --accent-soft:#1a2f2c;
+  --good:#6cc070; --good-soft:#18291a; --warn:#e0a640; --warn-soft:#2d2414; --bad:#ef7a70; --bad-soft:#2f1816;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.6}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;line-height:1.3}
+h1{font-size:20px} h2{font-size:19px} h3{font-size:16px}
+p{margin:0}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ar{direction:rtl;text-align:right;font-family:var(--font-ar)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header.top{background:var(--panel);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:34px;height:34px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:15px}
+.brand small{display:block;color:var(--muted);font-size:12px;font-family:var(--font-body)}
+.stamp{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:3px 8px}
+nav.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px auto 0}
+nav.tiles a{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);padding:14px;text-decoration:none;color:var(--ink);border-top:3px solid transparent}
+nav.tiles a:hover{border-color:var(--accent)}
+nav.tiles a[aria-current="page"]{border-top-color:var(--accent);background:var(--accent-soft)}
+nav.tiles svg{width:26px;height:26px;stroke:var(--accent);fill:none;stroke-width:1.7}
+nav.tiles b{font-family:var(--font-display);font-weight:600;font-size:15px}
+nav.tiles span{font-size:12px;color:var(--muted)}
+main{padding:18px 0 48px}
+section.view{display:none}
+section.view.on{display:block}
+.panel{background:var(--panel);border:1px solid var(--line);padding:18px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:4px}
+.head p{color:var(--muted);font-size:13px;max-width:64ch}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{background:var(--paper);border:1px solid var(--line);padding:8px 10px;border-radius:0;width:100%}
+textarea{min-height:70px;resize:vertical}
+fieldset{border:1px solid var(--line);padding:10px 12px;margin:0}
+legend{font-size:13px;font-weight:600;padding:0 6px}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.checks label{display:flex;align-items:center;gap:6px}
+details.grp{border:1px solid var(--line);background:var(--paper)}
+details.grp summary{cursor:pointer;padding:7px 10px;font-weight:600;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+details.grp summary .cnt{font-weight:500;color:var(--accent);font-size:12.5px;font-variant-numeric:tabular-nums}
+details.grp .checks{padding:4px 10px 10px}
+.btn{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);padding:8px 14px;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.small{padding:4px 10px;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.note{font-size:13px;color:var(--muted)}
+.callout{border-inline-start:3px solid var(--warn);background:var(--warn-soft);padding:10px 12px;font-size:13.5px}
+.callout.bad{border-color:var(--bad);background:var(--bad-soft)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:2px 8px;border:1px solid;white-space:nowrap}
+.pill.g{color:var(--good);border-color:var(--good);background:var(--good-soft)}
+.pill.y{color:var(--warn);border-color:var(--warn);background:var(--warn-soft)}
+.pill.r{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
+.pill.n{color:var(--muted);border-color:var(--line)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.cv{background:#fff;color:#1b1b1b;border:1px solid var(--line);padding:24px 26px;font-family:"IBM Plex Sans",Arial,sans-serif;font-size:13.5px;line-height:1.55}
+.cv h2{font-size:21px;color:#111}
+.cv .sub{color:#555;font-size:12.5px;margin-top:2px}
+.cv h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#0d5a54;border-bottom:1px solid #cfd6d4;padding-bottom:3px;margin:14px 0 6px}
+.cv ul{margin:0;padding-left:18px}
+.cv .exp{margin-bottom:6px}
+.cv .exp b{display:block}
+.cv .exp i{color:#555;font-style:normal;font-size:12.5px}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pcard{background:var(--panel);border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:8px;border-inline-start:4px solid var(--line)}
+.pcard.g{border-inline-start-color:var(--good)}
+.pcard.y{border-inline-start-color:var(--warn)}
+.pcard.r{border-inline-start-color:var(--bad)}
+.pcard .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.pcard dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0;font-size:13px}
+.pcard dt{color:var(--muted)}
+.pcard dd{margin:0}
+.reasons{margin:0;padding-inline-start:18px;font-size:13.5px}
+.reasons li.minus{color:var(--bad)}
+.rank{font-family:var(--font-display);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{background:var(--panel);border:1px solid var(--line);padding:4px 10px;cursor:pointer;font-size:13px}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.modlist{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mod{background:var(--panel);border:1px solid var(--line);padding:12px;text-align:start;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.mod[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+.mod b{font-family:var(--font-display);font-weight:600}
+.mod .lang{font-size:11.5px;color:var(--accent);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.bar{height:6px;background:var(--line);position:relative}
+.bar i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--accent)}
+.guide{background:var(--accent-soft);border:1px solid var(--line);padding:12px 14px;font-size:14px}
+.guide ol{margin:6px 0 0;padding-inline-start:20px}
+.item{border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--panel)}
+.item .q{font-weight:600}
+.resp{border:1px solid var(--line);padding:10px 12px;background:var(--paper);font-size:14px}
+.resp b{font-family:var(--font-display);font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border:1px solid var(--line);background:var(--panel);padding:5px 12px;cursor:pointer}
+.opts button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fb{font-size:13.5px;padding:8px 10px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--good-soft);border-inline-start:3px solid var(--good)}
+.fb.no{background:var(--bad-soft);border-inline-start:3px solid var(--bad)}
+.tok{display:inline-block;border:1px solid var(--line);background:var(--paper);padding:3px 8px;margin:3px;cursor:pointer;font-size:15px}
+.tok[data-t="PER"]{background:#dbe8fb;border-color:#5b8bd6;color:#1b3d73}
+.tok[data-t="LOC"]{background:#dff2e0;border-color:#4f9d55;color:#1f4d23}
+.tok[data-t="ORG"]{background:#f6e6c9;border-color:#c08a2c;color:#5a3d07}
+.tok[data-t="DATE"]{background:#efdff6;border-color:#9a5cb8;color:#4a1f60}
+.tok.wrong{outline:2px solid var(--bad)}
+.legend{display:flex;gap:6px;flex-wrap:wrap}
+.legend button[aria-pressed="true"]{outline:2px solid var(--ink)}
+.scene{width:100%;max-width:640px;border:1px solid var(--line);touch-action:none;cursor:crosshair;display:block;background:#cfe3ef}
+.score{font-family:var(--font-display);font-variant-numeric:tabular-nums}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--panel);border:1px solid var(--line);padding:12px}
+.tile .n{font-family:var(--font-display);font-size:24px;font-variant-numeric:tabular-nums}
+.tile .l{font-size:12.5px;color:var(--muted)}
+.tile .n .pill{font-size:14px;padding:4px 10px;font-family:var(--font-body)}
+ul.plain{margin:0;padding-inline-start:20px}
+ul.plain li{margin-bottom:4px}
+table.t{border-collapse:collapse;width:100%;font-size:13.5px}
+table.t th,table.t td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
+table.t th{background:var(--paper);font-weight:600}
+.tablewrap{overflow-x:auto}
+footer{color:var(--muted);font-size:12px;padding:0 0 30px}
+@media (max-width:760px){
+  nav.tiles{grid-template-columns:repeat(2,1fr)}
+  .grid2,.pcards,.modlist,.summary{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<meta name="description" content="Everything a young person needs to start remote work training AI, in one free page.">
+<link rel="canonical" href="https://alasemai.com/tools/ai-platform-readiness.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Al Asem">
+<meta property="og:title" content="AI Platform Readiness Toolkit · Al Asem"><meta property="og:description" content="Everything a young person needs to start remote work training AI, in one free page.">
+<meta property="og:url" content="https://alasemai.com/tools/ai-platform-readiness.html"><meta property="og:image" content="https://alasemai.com/tools/og/ai-platform-readiness.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark" aria-hidden="true" id="brandMark">AA</div>
+      <div><h1 id="brandTitle">Al Asem AI · Platform Readiness Toolkit</h1><small id="brandSub">Build your profile, find platforms open in your country, and practise real task types</small></div>
+    </div>
+    <span class="stamp" id="stamp">Platform data last verified: 5 Nov 2026</span>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="tiles" aria-label="Toolkit sections">
+  <a href="#cv" data-v="cv">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18"/><circle cx="12" cy="9" r="2.5"/><path d="M8 15h8M8 18h5"/></svg>
+    <b>Profile &amp; CV</b><span>Enter your details, get an English CV</span>
+  </a>
+  <a href="#platforms" data-v="platforms">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12"/><path d="M8 20h8M12 16v4"/><path d="M7 10l3 2 5-4"/></svg>
+    <b>Matched Platforms</b><span id="tileSub">Based on your profile, open to Oman</span>
+  </a>
+  <a href="#training" data-v="training">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v14H4z"/><path d="M15 9l5-2v10l-5-2"/><path d="M7 9h5M7 12h5M7 15h3"/></svg>
+    <b>Task Practice</b><span>Annotation · Labelling · Transcription</span>
+  </a>
+  <a href="#safety" data-v="safety">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+    <b>Safety &amp; Payment</b><span id="safeSub">Avoid scams, get paid from Oman</span>
+  </a>
+</nav>
+</div>
+
+<main class="wrap">
+
+<section class="view" id="v-cv">
+  <div class="stack">
+    <div class="head">
+      <h2>Profile &amp; CV builder</h2>
+      <p>Enter true information only. Platforms verify identity and qualifications, and false details can get an account closed. Write your experience in English: platforms ask for English CVs.</p>
+    </div>
+    <div class="callout" id="exampleNote"></div>
+    <div class="grid2">
+      <form class="panel stack" id="cvForm" autocomplete="off">
+        <fieldset><legend>Eligibility (checked before any platform is suggested)</legend>
+          <div class="checks">
+            <label><input type="checkbox" id="f-adult"> I am 18 or older</label>
+            <span id="placeBox"></span>
+          </div>
+        </fieldset>
+        <div class="grid2">
+          <label class="f" for="f-name">Full name (as in passport)<input type="text" id="f-name" name="name"></label>
+          <label class="f" for="f-city">Wilayat / city<input type="text" id="f-city" name="city"></label>
+          <label class="f" for="f-email">Email<input type="email" id="f-email" name="email"></label>
+          <label class="f" for="f-phone">Phone<input type="tel" id="f-phone" name="phone"></label>
+          <label class="f" for="f-edu">Highest qualification
+            <select id="f-edu" name="edu">
+              <option value="school">General Education Diploma</option>
+              <option value="foundation">Foundation programme (current)</option>
+              <option value="diploma">Post-secondary diploma</option>
+              <option value="bachelor">Bachelor's degree</option>
+              <option value="master">Master's degree</option>
+              <option value="phd">PhD</option>
+            </select></label>
+          <label class="f" for="f-field">Field of study
+            <select id="f-field" name="field"></select></label>
+          <label class="f" for="f-eng">English level
+            <select id="f-eng" name="eng">
+              <option value="1">A2 Elementary</option>
+              <option value="2">B1 Intermediate</option>
+              <option value="3">B2 Upper-intermediate</option>
+              <option value="4">C1 Advanced</option>
+              <option value="5">C2 Proficient</option>
+            </select></label>
+          <label class="f" for="f-hours">Hours available per week<input type="number" id="f-hours" name="hours" min="1" max="60"></label>
+        </div>
+        <fieldset><legend>Dialects &amp; languages (working level, B2 or above)</legend>
+          <div class="stack" id="langs"></div>
+        </fieldset>
+        <fieldset><legend>Skills by field (tick only what you can really do)</legend>
+          <p class="note" style="margin-bottom:8px">Open the fields that apply to you. Expert platforms pay more for specialist skills.</p>
+          <div class="stack" id="skills"></div>
+        </fieldset>
+        <fieldset><legend>Equipment</legend>
+          <div class="checks">
+            <label><input type="checkbox" id="f-laptop"> Laptop or desktop computer</label>
+            <label><input type="checkbox" id="f-mobile"> Recent smartphone</label>
+          </div>
+        </fieldset>
+        <fieldset><legend>Experience</legend>
+          <div class="stack" id="exps"></div>
+          <div class="row" style="margin-top:8px"><button class="btn small ghost" type="button" id="addExp">Add experience</button></div>
+        </fieldset>
+      </form>
+
+      <div class="stack">
+        <div class="row" style="justify-content:space-between">
+          <h3>CV preview</h3>
+          <div class="row"><button class="btn small" type="button" id="copyCv">Copy CV as text</button><span class="note" id="copyMsg" role="status"></span></div>
+        </div>
+        <div class="cv" id="cvOut"></div>
+        <div class="panel stack">
+          <h3>Readiness checklist</h3>
+          <ul class="plain" id="readiness"></ul>
+          <a class="btn" href="#platforms" style="text-align:center;text-decoration:none">Show my matched platforms</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-platforms">
+  <div class="stack">
+    <div class="head">
+      <h2>Matched platforms</h2>
+      <p id="platIntro"></p>
+    </div>
+    <div id="gate"></div>
+    <div class="summary" id="psum"></div>
+    <div class="panel stack">
+      <h3>Best matches for your profile</h3>
+      <div class="pcards" id="recs"></div>
+    </div>
+    <div class="stack">
+      <div class="row" style="justify-content:space-between">
+        <h3>All platforms</h3>
+        <div class="filters" id="pfilter">
+          <button type="button" data-f="all" aria-pressed="true">All</button>
+          <button type="button" data-f="g" aria-pressed="false">Officially open</button>
+          <button type="button" data-f="y" aria-pressed="false" id="fY">Per project</button>
+          <button type="button" data-f="r" aria-pressed="false">Not open</button>
+        </div>
+      </div>
+      <div class="pcards" id="allp"></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-training">
+  <div class="stack">
+    <div class="head">
+      <h2>Task practice</h2>
+      <p>Original exercises modelled on common platform task types. None of them are real platform tasks or qualification questions. Read the guidelines before each exercise: most people who fail entry tests fail because they did not apply the guidelines exactly.</p>
+    </div>
+    <div class="summary" id="tsum"></div>
+    <div class="modlist" id="mods"></div>
+    <div class="panel stack" id="modBody"></div>
+  </div>
+</section>
+
+<section class="view" id="v-safety">
+  <div class="stack">
+    <div class="head">
+      <h2>Safety &amp; payment</h2>
+      <p>Rules that protect you from fraud and from losing your account, and how to receive earnings while living in Oman.</p>
+    </div>
+    <div class="grid2">
+      <div class="panel stack">
+        <h3>Signs of a scam</h3>
+        <ul class="plain">
+          <li>Anyone who asks for a <b>fee</b> to register you on a platform or to "guarantee" acceptance. Real platforms never charge workers.</li>
+          <li>People selling "entry test answers" or ready-made accounts. Buying or sharing an account leads to a permanent ban.</li>
+          <li>Recruitment messages from an email address that is not on the platform's official domain.</li>
+          <li>Promises of a fixed, high income. This work <b>comes in projects</b>, and weeks can pass with no tasks.</li>
+          <li>Requests to receive money and pass it on to someone else.</li>
+        </ul>
+      </div>
+      <div class="panel stack">
+        <h3>Rules that protect your account</h3>
+        <ul class="plain">
+          <li>Never use a VPN, and never register from a country you do not live in. Platforms check location and identity.</li>
+          <li>One account per person, in your real name exactly as on your ID or passport.</li>
+          <li>Do not share platform tasks or guidelines. They are confidential and covered by non-disclosure terms.</li>
+          <li>Do not use AI tools to complete tasks unless the project guidelines allow it.</li>
+          <li>Under 18? Practise here, but do not create platform accounts yet.</li>
+          <li>Keep your own log of hours and tasks, and screenshots of payments.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel stack">
+      <h3 id="payTitle">Receiving earnings from Oman</h3>
+      <div class="tablewrap">
+      <table class="t">
+        <thead><tr><th>Method</th><th>Used by</th><th>Note for Oman</th></tr></thead>
+        <tbody id="payRows">
+          <tr><td>Stripe Connect</td><td>Mercor, OpenTrain</td><td>Oman is listed on both platforms' official payout country lists. Linked to a local bank account.</td></tr>
+          <tr><td>Payoneer</td><td>Appen / CrowdGen</td><td>Used in practice from Oman with Appen. Free to open; withdraw to a local bank.</td></tr>
+          <tr><td>Deel</td><td>micro1</td><td>Pays in US dollars. Check withdrawal options when opening the account.</td></tr>
+          <tr><td>PayPal</td><td>Some platforms</td><td>User reports describe difficulty withdrawing from PayPal to an Omani bank. Do not rely on it alone.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">Practical rule: open a Payoneer account and a bank account in your own name before applying, so your first payment is not delayed.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="wrap" id="foot">Platform status is based on official pages and published listings up to 5 November 2026 and changes often. Check each listing's country conditions before applying. Platforms named here are examples, not university partners or endorsements. No job placement or earnings are guaranteed.</footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var store={get:function(k){try{var v=localStorage.getItem((MODE==="oman"?"b3.":"aa.")+k);return v?JSON.parse(v):null}catch(e){return null}},set:function(k,v){try{localStorage.setItem((MODE==="oman"?"b3.":"aa.")+k,JSON.stringify(v))}catch(e){}}};
+
+var MODE="global"; /* "oman" = CPS initiative version; "global" = open version */
+var COUNTRIES=[["OM","Oman"],["AE","United Arab Emirates"],["SA","Saudi Arabia"],["QA","Qatar"],["BH","Bahrain"],["KW","Kuwait"],["YE","Yemen"],["IQ","Iraq"],["JO","Jordan"],["PS","Palestine"],["LB","Lebanon"],["SY","Syria"],["EG","Egypt"],["SD","Sudan"],["LY","Libya"],["TN","Tunisia"],["DZ","Algeria"],["MA","Morocco"],["MR","Mauritania"],["TR","Turkey"],["IR","Iran"],["PK","Pakistan"],["IN","India"],["BD","Bangladesh"],["LK","Sri Lanka"],["NP","Nepal"],["PH","Philippines"],["ID","Indonesia"],["MY","Malaysia"],["NG","Nigeria"],["KE","Kenya"],["GH","Ghana"],["ZA","South Africa"],["ET","Ethiopia"],["TZ","Tanzania"],["GB","United Kingdom"],["IE","Ireland"],["FR","France"],["DE","Germany"],["NL","Netherlands"],["ES","Spain"],["IT","Italy"],["PT","Portugal"],["PL","Poland"],["RO","Romania"],["SE","Sweden"],["US","United States"],["CA","Canada"],["MX","Mexico"],["BR","Brazil"],["AR","Argentina"],["CO","Colombia"],["AU","Australia"],["NZ","New Zealand"],["XX","Other country"]];
+var CNAME={};COUNTRIES.forEach(function(c){CNAME[c[0]]=c[1]});
+var CFG=MODE==="oman"?{
+  mark:"B3",title:"B3 Platform Readiness Toolkit",sub:"Brains Beyond Boundaries · Digital Employability & AI Platform Readiness · CPS, Dhofar University",
+  stamp:"Platform data last verified: 5 Nov 2026",tile:"Based on your profile, open to Oman",
+  intro:"We suggest platforms, not job ads. Each platform carries its access status for Oman, the source of that status and the date it was checked. Suggestions come from the profile you entered.",
+  payTitle:"Receiving earnings from Oman",
+  foot:"Platform status is based on official pages and published listings up to 5 November 2026 and changes often. Check each listing's country conditions before applying. Platforms named here are examples, not university partners or endorsements. No job placement or earnings are guaranteed."
+}:{
+  mark:"AA",title:"Al Asem AI · Platform Readiness Toolkit",sub:"Build your profile, find platforms open in your country, and practise real task types",
+  stamp:"Oman data verified: 5 Nov 2026 · other countries: check official lists",tile:"Based on your profile and your country",
+  intro:"We suggest platforms, not job ads. Where a platform publishes an official country list, we link to it so you can confirm your own country. Statuses marked as verified were checked on 5 November 2026.",
+  payTitle:"Receiving earnings",
+  foot:"Country access changes often and differs by project. Always confirm your country on the platform's official page before applying. Platforms named here are examples, not partners or endorsements. No job placement or earnings are guaranteed."
+};
+(function(){var m=function(id,t){var e=document.getElementById(id);if(e)e.textContent=t};
+ var LANG_GROUPS_LABEL;m("brandMark",CFG.mark);m("brandTitle",CFG.title);m("brandSub",CFG.sub);m("stamp",CFG.stamp);m("tileSub",CFG.tile);m("platIntro",CFG.intro);m("payTitle",CFG.payTitle);m("foot",CFG.foot);
+ if(MODE!=="oman"){var fy=document.getElementById("fY");if(fy)fy.textContent="Per project / to check";m("safeSub","Avoid scams, get paid safely");LANG_GROUPS_LABEL=true}
+ if(MODE==="oman"){$("#placeBox").innerHTML='<label><input type="checkbox" id="f-oman"> I live in Oman</label>'}
+ else{$("#placeBox").innerHTML='<label class="f" for="f-country" style="min-width:240px">Country where I live<select id="f-country"><option value="">Choose your country</option>'+COUNTRIES.map(function(c){return '<option value="'+c[0]+'">'+c[1]+'</option>'}).join("")+'</select></label>';
+  $("#payRows").innerHTML='<tr><td>Stripe Connect</td><td>Mercor, OpenTrain</td><td>Each platform publishes the countries it can pay. Check that yours is listed before applying.</td></tr><tr><td>Payoneer</td><td>Appen / CrowdGen and others</td><td>Widely available; withdraw to a local bank. Check fees for your country.</td></tr><tr><td>Deel</td><td>micro1</td><td>Pays in US dollars. Check withdrawal options when opening the account.</td></tr><tr><td>PayPal</td><td>Some platforms</td><td>In some countries PayPal can receive but not withdraw to a local bank. Check before relying on it.</td></tr>'}
+})();
+var views=["cv","platforms","training","safety"];
+function route(){
+  var h=(location.hash||"").replace("#","");
+  if(views.indexOf(h)<0)h="cv";
+  views.forEach(function(v){$("#v-"+v).classList.toggle("on",v===h)});
+  $$("nav.tiles a").forEach(function(a){if(a.dataset.v===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(h==="platforms")renderPlatforms();
+  if(h==="training")renderTraining();
+}
+window.addEventListener("hashchange",route);
+
+/* ---------- reference data ---------- */
+var FIELDS=[["cs","Computer Science"],["it","Information Technology & Cybersecurity"],["data","Data Science & AI"],["math","Mathematics & Statistics"],["eng","Engineering"],["energy","Oil, Gas & Energy"],["sci","Natural Sciences"],["med","Medicine & Health Sciences"],["pharm","Pharmacy & Medical Laboratory Sciences"],["law","Law"],["fin","Finance, Accounting & Business"],["ling","Languages, Translation & Linguistics"],["edu","Education"],["social","Psychology, Social Sciences & Humanities"],["media","Media, Journalism & Marketing"],["design","Graphic Design & Media Arts"],["arch","Architecture & Interior Design"],["tour","Tourism & Hospitality"],["agri","Agriculture, Environment & Marine Sciences"],["other","Other / not yet specialised"]];
+var FIELD_EN={};FIELDS.forEach(function(f){FIELD_EN[f[0]]=f[1]});
+$("#f-field").innerHTML=FIELDS.map(function(f){return '<option value="'+f[0]+'">'+f[1]+'</option>'}).join("");
+var EDU_EN={school:"General Education Diploma",foundation:"Foundation programme student",diploma:"Post-secondary Diploma",bachelor:"Bachelor's degree",master:"Master's degree",phd:"PhD"};
+var EDU_R={school:0,foundation:0,diploma:1,bachelor:2,master:3,phd:4};
+var ENG_EN={"1":"A2","2":"B1","3":"B2","4":"C1","5":"C2"};
+var LANG_GROUPS=[
+ {g:"Arabic dialects",items:[["omani","Omani Arabic"],["dhofari","Dhofari Arabic"],["gulf","Gulf Arabic"],["yemeni","Yemeni Arabic"],["egyptian","Egyptian Arabic"],["levantine","Levantine Arabic"],["iraqi","Iraqi Arabic"],["maghrebi","Maghrebi Arabic"],["sudanese","Sudanese Arabic"]]},
+ {g:MODE==="oman"?"Languages of Oman and the region":"Regional languages",items:[["jebbali","Jibbali (Shehri)"],["mehri","Mehri"],["harsusi","Harsusi"],["kumzari","Kumzari"],["baluchi","Balochi"],["swahili","Swahili"],["persian","Persian (Farsi)"]]},
+ {g:"World languages",items:[["french","French"],["spanish","Spanish"],["german","German"],["italian","Italian"],["portuguese","Portuguese"],["russian","Russian"],["turkish","Turkish"],["chinese","Chinese (Mandarin)"],["japanese","Japanese"],["korean","Korean"],["hindi","Hindi"],["urdu","Urdu"],["bengali","Bengali"],["malayalam","Malayalam"],["tamil","Tamil"],["tagalog","Tagalog / Filipino"],["indonesian","Indonesian / Malay"],["dutch","Dutch"]]}
+];
+var SKILL_GROUPS=[
+ {d:"lang",g:"Language, writing & research",items:[["arwrite","Writing in Modern Standard Arabic"],["enwrite","Writing in English"],["translate","Translation"],["proof","Proofreading and editing"],["creative","Creative writing"],["research","Online research and fact-checking"],["typing","Fast and accurate typing"],["voice","Clear voice recording"],["subtitle","Subtitling"]]},
+ {d:"code",g:"Computing & programming",items:[["python","Python"],["javascript","JavaScript / TypeScript"],["java","Java"],["cpp","C / C++"],["csharp","C#"],["sql","SQL and databases"],["webdev","Web development"],["mobiledev","Mobile app development"],["ml","Machine learning"],["dataan","Data analysis"],["cyber","Cybersecurity"],["network","Networking and operating systems"],["codereview","Code review and debugging"]]},
+ {d:"math",g:"Mathematics & statistics",items:[["calc","Calculus"],["linalg","Linear algebra"],["stats","Statistics and probability"],["discrete","Discrete mathematics"],["proofs","Writing mathematical proofs"],["olymp","Advanced problem solving"],["latex","LaTeX"],["spss","SPSS / R"]]},
+ {d:"med",g:"Medicine & health",items:[["clinical","Clinical practice"],["nursing","Nursing care"],["pharma","Pharmacology"],["medterm","Medical terminology"],["lab","Clinical laboratory analysis"],["radio","Radiology and medical imaging"],["pubhealth","Public health"],["nutrition","Nutrition"],["dental","Dentistry"],["medcode","Medical coding (ICD)"]]},
+ {d:"eng",g:"Engineering",items:[["civil","Civil engineering"],["mech","Mechanical engineering"],["elec","Electrical and electronic engineering"],["chem","Chemical engineering"],["petro","Petroleum engineering"],["indus","Industrial engineering"],["cad","AutoCAD / SolidWorks"],["matlab","MATLAB"],["renew","Renewable energy"]]},
+ {d:"sci",g:"Natural sciences",items:[["physics","Physics"],["chemistry","Chemistry"],["biology","Biology"],["geology","Geology"],["envsci","Environmental science"],["marine","Marine science"]]},
+ {d:"law",g:"Law",items:[["legalres","Legal research"],["contracts","Contract drafting"],["gcclaw","Omani and GCC law"],["commlaw","Commercial law"],["legaltr","Legal translation"]]},
+ {d:"biz",g:"Finance & business",items:[["account","Accounting"],["finan","Financial analysis"],["excel","Advanced Excel"],["audit","Auditing"],["islamfin","Islamic finance"],["marketing","Marketing"],["hr","Human resources"],["supply","Supply chain management"],["custsvc","Customer service"]]},
+ {d:"edu",g:"Education",items:[["teaching","Teaching"],["curric","Curriculum design"],["assess","Assessment and item writing"],["rubrics","Rubric-based marking"],["tesol","Teaching English (TESOL)"]]},
+ {d:"social",g:"Humanities & social sciences",items:[["psych","Psychology"],["sociology","Sociology"],["history","History"],["islamic","Islamic studies"],["philo","Philosophy and logic"],["polsci","Political science"],["geo","Geography"]]},
+ {d:"creative",g:"Design & media",items:[["graphic","Graphic design"],["uiux","UI/UX design"],["video","Video editing"],["photo","Photography"],["journal","Journalism"],["social","Social media management"],["arch3d","3D modelling"]]}
+];
+var LANG_EN={},GULF=["omani","dhofari","gulf"],DIALECTS=[],WORLD=[];
+LANG_GROUPS.forEach(function(g,gi){g.items.forEach(function(it){LANG_EN[it[0]]=it[1];if(gi===0)DIALECTS.push(it[0]);else WORLD.push(it[0])})});
+var SKILL_EN={},SKILL_D={};
+SKILL_GROUPS.forEach(function(g){g.items.forEach(function(it){SKILL_EN[it[0]]=it[1];SKILL_D[it[0]]=g.d})});
+var EXPERT=["cs","math","eng","sci","med","law","fin","it","data","pharm","energy"];
+var PRO=["arch","social","media","design","tour","agri","edu","ling"];
+var STEM_D=["code","math","med","eng","sci","law","biz"];
+var D_EN={code:"computing",math:"mathematics",med:"medicine and health",eng:"engineering",sci:"the sciences",law:"law",biz:"finance and business"};
+function buildChecks(boxId,groups,openFirst){
+  $(boxId).innerHTML=groups.map(function(g,i){return '<details class="grp"'+(i<openFirst?' open':'')+'><summary><span>'+g.g+'</span><span class="cnt" data-cnt></span></summary><div class="checks">'+g.items.map(function(it){return '<label><input type="checkbox" value="'+it[0]+'"> '+it[1]+'</label>'}).join("")+'</div></details>'}).join("");
+}
+function updCounts(){$$("details.grp").forEach(function(d){var n=$$("input:checked",d).length;$("[data-cnt]",d).textContent=n?n+" selected":""})}
+buildChecks("#langs",LANG_GROUPS,1);buildChecks("#skills",SKILL_GROUPS,1);
+function worldLangs(p){return (p.langs||[]).filter(function(l){return WORLD.indexOf(l)>=0})}
+function domainSkills(p){var c={};(p.skills||[]).forEach(function(s){var d=SKILL_D[s];if(d)c[d]=(c[d]||0)+1});return c}
+function topStem(p){var c=domainSkills(p),best=null;STEM_D.forEach(function(d){if((c[d]||0)>=2&&(!best||c[d]>c[best]))best=d});return best}
+function hasGulf(p){return (p.langs||[]).some(function(l){return GULF.indexOf(l)>=0})}
+function has(p,s){return (p.skills||[]).indexOf(s)>=0}
+
+/* ---------- profile ---------- */
+var EXAMPLE={example:true,adult:true,oman:true,name:"Salim Al-Mashani (sample)",city:"Salalah",email:"salim.sample@email.com",phone:"+968 9XXX XXXX",edu:"bachelor",field:"ling",eng:"4",hours:"20",langs:["omani","dhofari","gulf","jebbali"],skills:["arwrite","enwrite","translate","proof","research","typing"],laptop:true,mobile:true,
+  exps:[{title:"English–Arabic Translator (freelance)",org:"Self-employed",period:"2024 – present",desc:"Translated business and educational documents; proofread Arabic content for local clients."},{title:"Teaching Assistant",org:"Private school, Salalah",period:"2023 – 2024",desc:"Prepared worksheets and assessed student writing against marking rubrics."}]};
+function emptyProfile(){return {example:false,adult:false,oman:MODE==="oman",country:"",name:"",city:"",email:"",phone:"",edu:MODE==="oman"?"foundation":"school",field:"other",eng:"2",hours:"",langs:[],skills:[],laptop:false,mobile:false,exps:[]}}
+if(MODE!=="oman"){EXAMPLE.country="OM";EXAMPLE.edu="bachelor"}
+var profile=store.get("profile")||emptyProfile();
+function renderNote(){
+  var n=$("#exampleNote");
+  if(profile.example){n.innerHTML='You are looking at a <b>sample profile</b>. <button class="btn small ghost" id="clearCv" type="button">Clear the sample and start with my details</button>'}
+  else{n.innerHTML='Fill in the form with your own details. Want to see how a finished profile looks first? <button class="btn small ghost" id="loadSample" type="button">Show a sample profile</button> <button class="btn small ghost" id="clearAll" type="button">Clear everything</button>'}
+}
+
+function fillForm(){
+  var p=profile;
+  $("#f-adult").checked=!!p.adult;if(MODE==="oman")$("#f-oman").checked=!!p.oman;else $("#f-country").value=p.country||"";
+  $("#f-name").value=p.name||"";$("#f-city").value=p.city||"";$("#f-email").value=p.email||"";$("#f-phone").value=p.phone||"";
+  $("#f-edu").value=p.edu||"school";$("#f-field").value=p.field||"other";$("#f-eng").value=p.eng||"2";$("#f-hours").value=p.hours||"";
+  $$("#langs input").forEach(function(c){c.checked=(p.langs||[]).indexOf(c.value)>=0});
+  $$("#skills input").forEach(function(c){c.checked=(p.skills||[]).indexOf(c.value)>=0});
+  $("#f-laptop").checked=!!p.laptop;$("#f-mobile").checked=!!p.mobile;
+  renderExps();updCounts();
+  $$("details.grp").forEach(function(d){if($$("input:checked",d).length)d.open=true});
+  renderNote();
+}
+function renderExps(){
+  var box=$("#exps");box.innerHTML="";
+  (profile.exps||[]).forEach(function(x,i){
+    var d=document.createElement("div");d.className="stack";d.style.borderBottom="1px dashed var(--line)";d.style.paddingBottom="10px";
+    d.innerHTML='<div class="grid2">'+
+      '<label class="f" for="e-t'+i+'">Role<input type="text" id="e-t'+i+'" data-k="title" data-i="'+i+'" value="'+esc(x.title)+'"></label>'+
+      '<label class="f" for="e-o'+i+'">Organisation<input type="text" id="e-o'+i+'" data-k="org" data-i="'+i+'" value="'+esc(x.org)+'"></label>'+
+      '<label class="f" for="e-p'+i+'">Period<input type="text" id="e-p'+i+'" data-k="period" data-i="'+i+'" value="'+esc(x.period)+'"></label>'+
+      '<div class="row" style="align-items:flex-end"><button type="button" class="btn small ghost" data-del="'+i+'">Remove</button></div></div>'+
+      '<label class="f" for="e-d'+i+'">What did you do?<textarea id="e-d'+i+'" data-k="desc" data-i="'+i+'">'+esc(x.desc)+'</textarea></label>';
+    box.appendChild(d);
+  });
+}
+function readForm(){
+  var p=profile;
+  p.adult=$("#f-adult").checked;if(MODE==="oman")p.oman=$("#f-oman").checked;else{p.country=$("#f-country").value;p.oman=p.country==="OM"}
+  p.name=$("#f-name").value.trim();p.city=$("#f-city").value.trim();p.email=$("#f-email").value.trim();p.phone=$("#f-phone").value.trim();
+  p.edu=$("#f-edu").value;p.field=$("#f-field").value;p.eng=$("#f-eng").value;p.hours=$("#f-hours").value;
+  p.langs=$$("#langs input").filter(function(c){return c.checked}).map(function(c){return c.value});
+  p.skills=$$("#skills input").filter(function(c){return c.checked}).map(function(c){return c.value});
+  p.laptop=$("#f-laptop").checked;p.mobile=$("#f-mobile").checked;
+  $$("#exps [data-k]").forEach(function(el){var i=+el.dataset.i;if(p.exps[i])p.exps[i][el.dataset.k]=el.value});
+}
+function skillGroupsEn(p){var out=[];SKILL_GROUPS.forEach(function(g){var s=g.items.filter(function(it){return has(p,it[0])}).map(function(it){return it[1]});if(s.length)out.push({g:g.g,s:s})});return out}
+function cvData(){
+  var p=profile;
+  var dial=(p.langs||[]).filter(function(l){return DIALECTS.indexOf(l)>=0}).map(function(l){return LANG_EN[l]});
+  var other=worldLangs(p).map(function(l){return LANG_EN[l]});
+  var skills=(p.skills||[]).map(function(s){return SKILL_EN[s]});
+  var lead=p.edu==="foundation"?"Foundation programme student":EDU_EN[p.edu]+" holder";
+  var sum=lead+(p.field!=="other"?" in "+FIELD_EN[p.field]:"")+(placeName(p)||p.city?", based in "+[p.city,placeName(p)].filter(Boolean).join(", "):"")+". Native Arabic speaker"+(dial.length?" with fluency in "+dial.join(", "):"")+", and English at CEFR "+ENG_EN[p.eng]+" level. "+
+    (skills.length?"Strengths include "+skills.slice(0,3).join(", ")+". ":"")+
+    "Seeking remote AI training and data annotation work"+(p.hours?", available "+p.hours+" hours per week":"")+".";
+  return {name:p.name||"Your Name",contact:[placeName(p)?(p.city?p.city+", ":"")+placeName(p):p.city,p.email,p.phone].filter(Boolean).join("  |  "),summary:sum,
+    languages:["Arabic (native)"+(dial.length?" — "+dial.join(", "):""),"English (CEFR "+ENG_EN[p.eng]+")"].concat(other.map(function(o){return o+" (professional working proficiency)"})),
+    groups:skillGroupsEn(p),exps:(p.exps||[]).filter(function(x){return x.title||x.org}),edu:EDU_EN[p.edu]+(p.field!=="other"?" — "+FIELD_EN[p.field]:""),
+    training:trainingDone(),equip:[p.laptop?"Laptop/desktop computer":null,p.mobile?"Recent smartphone":null].filter(Boolean)};
+}
+function renderCv(){
+  var c=cvData(),h="";
+  h+='<h2>'+esc(c.name)+'</h2><div class="sub">'+esc(c.contact)+'</div>';
+  h+='<h4>Profile</h4><p>'+esc(c.summary)+'</p>';
+  h+='<h4>Languages</h4><ul>'+c.languages.map(function(l){return '<li>'+esc(l)+'</li>'}).join("")+'</ul>';
+  if(c.groups.length)h+='<h4>Skills</h4><ul>'+c.groups.map(function(g){return '<li><b>'+esc(g.g)+':</b> '+esc(g.s.join(", "))+'</li>'}).join("")+'</ul>';
+  if(c.exps.length)h+='<h4>Experience</h4>'+c.exps.map(function(x){return '<div class="exp"><b>'+esc(x.title)+(x.org?' — '+esc(x.org):'')+'</b><i>'+esc(x.period)+'</i><div>'+esc(x.desc)+'</div></div>'}).join("");
+  h+='<h4>Education</h4><p>'+esc(c.edu)+'</p>';
+  if(c.training.length)h+='<h4>Practice completed</h4><p>Simulated annotation practice (80%+ accuracy): '+esc(c.training.join(", "))+'.</p>';
+  if(c.equip.length)h+='<h4>Equipment</h4><p>'+esc(c.equip.join(", "))+'</p>';
+  $("#cvOut").innerHTML=h;
+  var p=profile,r=[];
+  function it(ok,t){r.push('<li><span class="pill '+(ok?"g":"y")+'"><span class="dot"></span>'+(ok?"Done":"Missing")+'</span> '+t+'</li>')}
+  it(p.adult,"Aged 18 or over (required by platforms)");
+  it(p.name&&/[a-z]/i.test(p.name),"Name written in English as in your passport");
+  it(!!p.email,"An email address you check");
+  it(+p.eng>=3,"English at B2 or above (required by most platforms)");
+  it(hasGulf(p),"Dialect listed: Gulf and Omani Arabic are requested in many projects");
+  it((p.exps||[]).length>0,"At least one experience, even volunteer or training");
+  it(p.laptop,"A computer: most tasks cannot be done on a phone");
+  it(trainingDone().length>=3,"Pass at least 3 practice exercises (80%+)");
+  $("#readiness").innerHTML=r.join("");
+}
+function cvText(){
+  var c=cvData(),t=[];
+  t.push(c.name,c.contact,"","PROFILE",c.summary,"","LANGUAGES");c.languages.forEach(function(l){t.push("- "+l)});
+  if(c.groups.length){t.push("","SKILLS");c.groups.forEach(function(g){t.push("- "+g.g+": "+g.s.join(", "))})}
+  if(c.exps.length){t.push("","EXPERIENCE");c.exps.forEach(function(x){t.push(x.title+(x.org?" — "+x.org:"")+(x.period?" ("+x.period+")":""));if(x.desc)t.push("  "+x.desc)})}
+  t.push("","EDUCATION",c.edu);
+  if(c.training.length)t.push("","PRACTICE COMPLETED","Simulated annotation practice (80%+ accuracy): "+c.training.join(", "));
+  return t.join("\n");
+}
+function placeName(p){if(MODE==="oman")return "Oman";return p.country&&p.country!=="XX"?CNAME[p.country]:""}
+function onCvChange(){readForm();updCounts();if(profile.example){profile.example=false;renderNote()}store.set("profile",profile);renderCv()}
+
+/* ---------- platforms ---------- */
+var P=[
+ {id:"mercor",name:"Mercor",st:"g",url:"https://www.mercor.com",pay:"Stripe Connect",work:"Expert evaluation of AI models; writing and rating in professional fields",entry:"CV + AI-led interview + role assessment",src:"Official supported-countries and payment pages list Oman",note:"Each listing names its eligible countries. A listing with no countries usually means US, Canada, UK or EU only.",
+  rule:function(p,R){if(+p.eng<4)R.block("Most roles require advanced English (C1)");if(EXPERT.indexOf(p.field)>=0)R.add(3,"Your field ("+FIELD_EN[p.field]+") is in demand for expert roles");if(EDU_R[p.edu]>=2)R.add(1,"University degree");if(!p.laptop)R.block("Needs a computer for the interview and the work")}},
+ {id:"opentrain",name:"OpenTrain",st:"g",url:"https://www.opentrain.ai",pay:"Stripe (bank transfer)",work:"Marketplace for labelling and model-evaluation projects; companies post projects and choose applicants",entry:"Profile + apply to each project",src:"Official payout country list (updated May 2026) includes Oman",note:"An open marketplace: the quality of your profile decides your chances.",
+  rule:function(p,R){R.add(2,isGlobal(p)?"Open marketplace: check its payout list for your country":"Open to sign-ups from Oman, with confirmed payouts");if(hasGulf(p))R.add(2,"Arabic dialect projects are posted here");if(+p.eng>=3)R.add(1,"Your English is enough to deal with clients");if(has(p,"translate"))R.add(1,"Translation experience is requested in language projects")}},
+ {id:"appen",name:"Appen / CrowdGen",st:"y",url:"https://crowdgen.com",pay:"Payoneer",work:"Voice recording, data collection, linguistic review of Arabic text and audio",entry:"Register on CrowdGen, then apply per project; some projects need no experience",src:"Published project for native Arabic speakers in Oman; Payoneer payouts confirmed from Oman in practice",note:"Short projects tied to one country and dialect. Add \"Gulf Arabic\" to your language profile.",
+  rule:function(p,R){if(hasGulf(p))R.add(3,"Voice data projects ask for Gulf Arabic");R.add(2,"Beginner-friendly: many projects need no degree");if(p.mobile)R.add(1,"You have a smartphone (Appen Mobile app)");else R.minus("Most recording projects need a smartphone");if(has(p,"voice"))R.add(1,"Voice recording skill")}},
+ {id:"clickworker",name:"Clickworker / UHRS",st:"y",url:"https://www.clickworker.com",pay:"Per platform terms",work:"Micro-tasks: categorisation, search relevance, short writing and data checks",entry:"Registration + short assessments per task type",src:"Being explored in a pilot; Oman eligibility not yet confirmed from an official page",note:"Check eligibility and payout options at sign-up before investing time.",
+  rule:function(p,R){R.add(1,"Beginner-level micro-tasks");if(+p.eng>=2)R.add(1,"Your English is enough for simple task instructions")}},
+ {id:"oneforma",name:"OneForma",st:"y",url:"https://www.oneforma.com",pay:"Per platform terms",work:"Language data: transcription, translation, search relevance, data collection",entry:"Profile + qualification per project",src:"Being explored in a pilot; Oman eligibility not yet confirmed from an official page",note:"Projects are often language- and country-specific.",
+  rule:function(p,R){if(hasGulf(p))R.add(1,"Arabic language projects");if(worldLangs(p).length)R.add(2,"Multilingual projects suit your extra languages");if(has(p,"translate")||has(p,"typing"))R.add(1,"Translation or transcription skills")}},
+ {id:"mindrift",name:"Mindrift (Toloka)",st:"y",url:"https://mindrift.ai",pay:"Per project",work:"Writing and editing Arabic content; expert roles by field",entry:"English CV stating your English level + test",src:"Published roles open in Oman and other GCC countries",note:"Arabic roles ask for C2 Arabic and at least B2 English. Expert roles ask for C1.",
+  rule:function(p,R){if(EDU_R[p.edu]<2)R.block("Most roles require a bachelor's degree");if(+p.eng<3)R.block("Needs at least B2 English");if(has(p,"arwrite")||has(p,"proof"))R.add(3,"Arabic writing and editing roles fit your skills");if(EXPERT.indexOf(p.field)>=0&&+p.eng>=4)R.add(2,"Expert roles in your field")}},
+ {id:"micro1",name:"micro1",st:"y",url:"https://www.micro1.ai",pay:"Deel (USD)",work:"Model training by experts and generalists",entry:"Apply per role + interview with an AI recruiter",src:"No single country list; eligibility is set per role",note:"Read the location line in every listing: some roles are worldwide, others country-specific.",
+  rule:function(p,R){if(+p.eng<4)R.block("The interview is in English at an advanced level");if(EXPERT.indexOf(p.field)>=0)R.add(2,"Specialist roles in your field");if(EDU_R[p.edu]>=2)R.add(1,"University degree");if(!p.laptop)R.block("Needs a computer for the recorded interview")}},
+ {id:"toloka",name:"Toloka",st:"y",url:"https://toloka.ai",pay:"Per project",work:"Reviewing and classifying text, images and video; rating model answers",entry:"English CV + test",src:"Published freelance annotator listing under Oman",note:"Work is available only while projects are active.",
+  rule:function(p,R){if(EDU_R[p.edu]<2)R.block("The listing requires a bachelor's degree");if(+p.eng<4)R.block("The listing requires C1 English");if(!(p.exps||[]).length)R.block("Requires at least one year of professional experience");R.add(2,"General labelling and classification tasks");if(has(p,"research"))R.add(1,"Fact-checking skill is requested")}},
+ {id:"meridial",name:"Meridial (Invisible)",st:"y",url:"",pay:"Per project",work:"Gulf Arabic language expert: converse with the model and document its language and cultural errors",entry:"CV + assessment; a master's in linguistics or translation, or teaching experience, preferred",src:"Worldwide remote Gulf Arabic expert role, still listed in Oct 2026",note:"Advanced level only. Search the platform name and use its official page.",
+  rule:function(p,R){if(!hasGulf(p))R.block("Needs fluent Gulf Arabic");if(["ling","edu"].indexOf(p.field)<0)R.block("Suits language, translation or education specialists");if(EDU_R[p.edu]<2)R.block("Needs at least a university degree");if(EDU_R[p.edu]>=3)R.add(3,"Postgraduate degree matches the listing's preference");else R.add(1,"Teaching or translation experience may substitute for a master's");R.add(2,"Well-paid Gulf Arabic language role")}},
+ {id:"welocalize",name:"Welocalize",st:"y",url:"https://www.welocalize.com",pay:"Per project",work:"Audio and video recordings in specific Arabic dialects",entry:"Apply per project",src:"A video recording project listed Oman among its locations",note:"Pay varies by country. Projects are short.",
+  rule:function(p,R){if((p.langs||[]).length)R.add(2,"Recording projects in specific dialects and languages");if(p.mobile)R.add(1,"You have a phone for recording")}},
+ {id:"welo",name:"Welo Global",st:"y",url:"",pay:"Per project",work:"Arabic language projects for AI training (Arabic Talent Hub)",entry:"Join the Arabic talent pool",src:"Arabic Talent Hub listing names Oman among accepted countries of residence",note:"Search the platform name and use its official page.",
+  rule:function(p,R){if(+p.eng<3)R.block("Asks for English proficiency");R.add(2,"Arabic talent pool that accepts Oman residents")}},
+ {id:"alignerr",name:"Alignerr (Labelbox)",st:"y",url:"https://www.alignerr.com",pay:"Stripe or PayPal, by country",work:"Rating model answers; expert roles",entry:"Application + assessment or AI interview",src:"Payout method is set per country; support for Oman not confirmed",note:"Make sure a payout method appears for Oman on your home page before spending time on tests.",
+  rule:function(p,R){if(+p.eng<4)R.block("Needs advanced English");if(EXPERT.indexOf(p.field)>=0)R.add(2,"Expert roles in your field");R.minus("Payouts to Oman not confirmed")}},
+ {id:"outlier",name:"Outlier (Scale AI)",st:"r",url:"https://outlier.ai",pay:"PayPal / Airtm",work:"Rating and writing model answers",entry:"—",src:"Official country list (effective 15 July 2026) does not include Oman",note:"Not open to people living in Oman. Do not use a VPN to register.",rule:null},
+ {id:"da",name:"DataAnnotation",st:"r",url:"https://www.dataannotation.tech",pay:"PayPal",work:"Rating model answers and coding",entry:"—",src:"Accepts six English-speaking countries only",note:"Not open to people living in Oman.",rule:null},
+ {id:"telus",name:"TELUS Digital AI",st:"r",url:"",pay:"—",work:"Rating search results and content",entry:"—",src:"Arabic roles require residence in specific countries (e.g. Saudi Arabia, Egypt); no Oman role found",note:"Check again later: roles for Oman may open.",rule:null}
+];
+var EXTRA={
+ mercor:function(p,R,wl,ts){if(ts)R.add(2,"Your skills in "+D_EN[ts]+" are sought for expert roles");if(PRO.indexOf(p.field)>=0)R.add(1,"Hires professionals from many fields");if(wl)R.add(1,"Posts language roles beyond Arabic")},
+ opentrain:function(p,R,wl,ts){if(wl)R.add(2,"Multilingual projects: your extra languages count");if(ts)R.add(1,"Clients look for specialists in "+D_EN[ts])},
+ appen:function(p,R,wl){if(wl)R.add(2,"Voice and text data projects in many languages")},
+ mindrift:function(p,R,wl,ts){if(ts&&+p.eng>=4)R.add(2,"Expert roles ask for skills in "+D_EN[ts])},
+ micro1:function(p,R,wl,ts){if(ts)R.add(2,"Specialist roles match your skills in "+D_EN[ts]);if(PRO.indexOf(p.field)>=0)R.add(1,"Posts roles for many professions")},
+ toloka:function(p,R,wl){if(wl)R.add(1,"Multilingual projects")},
+ alignerr:function(p,R,wl,ts){if(ts)R.add(2,"Expert roles in "+D_EN[ts])}
+};
+var ST={g:["g","Officially open"],y:["y","Per project"],r:["r",MODE==="oman"?"Not open in Oman":"Not open in your country"],c:["n","Check your country"]};
+var LISTS={mercor:"https://www.mercor.com/supported-countries/",opentrain:"https://www.opentrain.ai/docs/payments/payout-country-availability.md",outlier:"https://outlier.ai/legal/flexible-working-guidelines"};
+var DA_C=["US","CA","GB","IE","AU","NZ"],OUT_C=["BH","QA","SA","AE"];
+function isGlobal(p){return MODE!=="oman"&&p.country!=="OM"}
+function stFor(pl,p){if(!isGlobal(p))return pl.st;if(pl.id==="da")return DA_C.indexOf(p.country)>=0?"g":"r";if(pl.id==="outlier"&&OUT_C.indexOf(p.country)>=0)return "g";return "c"}
+function srcFor(pl,p,st){if(!isGlobal(p))return pl.src;if(pl.id==="da")return "Accepts the US, UK, Canada, Ireland, Australia and New Zealand only";if(pl.id==="outlier"&&st==="g")return "Official country list (effective 15 July 2026) includes your country";return "Not yet verified for your country here: confirm on the platform's official page"+(LISTS[pl.id]?" or country list":"")}
+var GRULE={
+ outlier:function(p,R){if(+p.eng<4)R.block("Most projects need advanced English");R.add(2,"Large volume of writing and rating projects");if(EXPERT.indexOf(p.field)>=0)R.add(1,"Specialist projects in your field")},
+ da:function(p,R){if(+p.eng<4)R.block("Needs advanced English");R.add(2,"Rating and coding projects")},
+ telus:function(p,R){R.add(1,"Search and content rating roles, often language-specific");if((p.langs||[]).length)R.add(1,"Language-specific roles")}
+};
+function evalP(pl,p){
+  var R={score:0,plus:[],minusL:[],blocks:[],add:function(n,t){this.score+=n;this.plus.push(t)},minus:function(t){this.score-=1;this.minusL.push(t)},block:function(t){this.blocks.push(t)}};
+  var st=stFor(pl,p),rule=pl.rule||(isGlobal(p)?GRULE[pl.id]:null);
+  if(st==="r"||!rule)return {score:-99,plus:[],minusL:[],blocks:[MODE==="oman"||p.country==="OM"?"Not open to people living in Oman":"Not open in your country"]};
+  rule(p,R);if(EXTRA[pl.id])EXTRA[pl.id](p,R,worldLangs(p).length,topStem(p));if(st==="g")R.score+=2;
+  return R;
+}
+var pFilter="all";
+function card(pl,ev,rank){
+  var st=stFor(pl,profile),s=ST[st];
+  var h='<article class="pcard '+st+'"><div class="top"><div><h3>'+esc(pl.name)+'</h3>'+(rank?'<span class="rank">Match '+rank+'</span>':'')+'</div><span class="pill '+s[0]+'"><span class="dot"></span>'+s[1]+'</span></div>';
+  h+='<dl><dt>Work</dt><dd>'+esc(pl.work)+'</dd><dt>Payout</dt><dd>'+esc(pl.pay)+'</dd><dt>Entry</dt><dd>'+esc(pl.entry)+'</dd><dt>Source</dt><dd>'+esc(srcFor(pl,profile,st))+'</dd></dl>';
+  if(ev){
+    var li=ev.plus.map(function(t){return '<li>'+esc(t)+'</li>'}).concat(ev.minusL.map(function(t){return '<li class="minus">'+esc(t)+'</li>'})).concat(ev.blocks.map(function(t){return '<li class="minus">'+esc(t)+'</li>'}));
+    if(li.length)h+='<div><b style="font-size:13px">'+(ev.blocks.length?"Why it is not a fit yet":"Why it suits you")+'</b><ul class="reasons">'+li.join("")+'</ul></div>';
+  }
+  if(!(isGlobal(profile)&&pl.st==="r"))h+='<p class="note">'+esc(pl.note)+'</p>';
+  if(MODE!=="oman"&&LISTS[pl.id])h+='<a href="'+LISTS[pl.id]+'" target="_blank" rel="noopener">Official country list →</a>';
+  h+=pl.url?'<a href="'+pl.url+'" target="_blank" rel="noopener">Official website →</a>':'<span class="note">Search the platform name and use its official page</span>';
+  return h+'</article>';
+}
+function renderPlatforms(){
+  var p=profile,evs=P.map(function(pl){return {pl:pl,ev:evalP(pl,p)}});
+  var gate="";
+  if(!p.adult)gate='<div class="callout bad"><b>Platforms require participants to be 18 or older.</b> Keep practising in the Task Practice section, but do not create platform accounts yet.</div>';
+  else if(MODE==="oman"&&!p.oman)gate='<div class="callout">Access status below is for people <b>living in Oman</b>. If you live elsewhere, check each platform\'s country list for your country.</div>';
+  else if(MODE!=="oman"&&!p.country)gate='<div class="callout">Choose <b>the country where you live</b> in the Profile section to see access status for you.</div>';
+  else if(isGlobal(p))gate='<div class="callout">Most statuses for <b>'+esc(CNAME[p.country]||"your country")+'</b> show as <b>Check your country</b>: we verified them for Oman only. Use each card\'s official link to confirm before applying.</div>';
+  $("#gate").innerHTML=gate;
+  var ok=p.adult?evs.filter(function(x){return !x.ev.blocks.length}).sort(function(a,b){return b.ev.score-a.ev.score}):[];
+  $("#recs").innerHTML=ok.length?ok.slice(0,4).map(function(x,i){return card(x.pl,x.ev,i+1)}).join(""):'<p class="note">'+(p.adult?"No platform fits your profile yet. Raise your English to B2 and complete the practice exercises, then come back to this page.":"Recommendations appear once you confirm you are 18 or older.")+'</p>';
+  var cnt={g:0,y:0,r:0,c:0};P.forEach(function(pl){cnt[stFor(pl,p)]++});
+  $("#psum").innerHTML='<div class="tile"><div class="n">'+ok.length+'</div><div class="l">Platforms that fit your profile now</div></div>'+(isGlobal(p)?'<div class="tile"><div class="n">'+cnt.g+' / '+cnt.c+'</div><div class="l">Confirmed open / to check for your country</div></div>':'<div class="tile"><div class="n">'+cnt.g+' / '+cnt.y+'</div><div class="l">Officially open / per project</div></div>')+'<div class="tile"><div class="n">'+cnt.r+'</div><div class="l">'+ST.r[1]+'</div></div>';
+  $("#allp").innerHTML=evs.filter(function(x){var st=stFor(x.pl,p);return pFilter==="all"||st===pFilter||(pFilter==="y"&&st==="c")}).map(function(x){return card(x.pl,x.ev.score>-99?x.ev:null)}).join("");
+}
+$$("#pfilter button").forEach(function(b){b.addEventListener("click",function(){pFilter=b.dataset.f;$$("#pfilter button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});renderPlatforms()})});
+
+/* ---------- training ---------- */
+var scores=store.get("scores")||{};
+function saveScore(id,pct){if(scores[id]==null||pct>scores[id])scores[id]=pct;store.set("scores",scores);renderTSum();renderMods();renderCv()}
+var MODS=[
+ {id:"rank",t:"Response ranking (RLHF)",lang:"English",desc:"Pick the better answer and the reason"},
+ {id:"rubric",t:"Rubric-based rating",lang:"English",desc:"Rate an answer 1–5 on each criterion"},
+ {id:"cls",t:"Sentiment classification",lang:"Gulf Arabic",desc:"Classify customer comments in Gulf dialect"},
+ {id:"ner",t:"Named entity tagging",lang:"Arabic",desc:"Tag people, places, organisations and dates"},
+ {id:"bbox",t:"Bounding box labelling",lang:"Image",desc:"Draw a box around each target object"},
+ {id:"tr",t:"Transcription guidelines",lang:"Omani Arabic",desc:"Correct a draft transcript against the rules"}
+];
+function trainingDone(){return MODS.filter(function(m){return (scores[m.id]||0)>=80}).map(function(m){return m.t})}
+var cur=store.get("mod")||"rank";
+function renderTSum(){
+  var done=MODS.filter(function(m){return (scores[m.id]||0)>=80}).length;
+  var tried=MODS.filter(function(m){return scores[m.id]!=null});
+  var avg=tried.length?Math.round(tried.reduce(function(a,m){return a+scores[m.id]},0)/tried.length):0;
+  var lvl=done>=5?["g","Ready to apply"]:done>=3?["y","Nearly ready"]:["n","Getting started"];
+  $("#tsum").innerHTML='<div class="tile"><div class="n">'+done+' / '+MODS.length+'</div><div class="l">Exercises passed (80% or more)</div></div><div class="tile"><div class="n">'+(tried.length?avg+"%":"—")+'</div><div class="l">Average of your best scores</div></div><div class="tile"><div class="n"><span class="pill '+lvl[0]+'"><span class="dot"></span>'+lvl[1]+'</span></div><div class="l">Readiness level</div></div>';
+}
+function renderMods(){
+  $("#mods").innerHTML=MODS.map(function(m){var s=scores[m.id];return '<button type="button" class="mod" data-m="'+m.id+'" aria-pressed="'+(m.id===cur)+'"><span class="lang">'+m.lang+'</span><b>'+m.t+'</b><span class="note">'+m.desc+'</span><div class="bar"><i style="width:'+(s||0)+'%"></i></div><span class="note score">'+(s==null?"Not started":"Best score: "+s+"%")+'</span></button>'}).join("");
+  $$("#mods .mod").forEach(function(b){b.addEventListener("click",function(){cur=b.dataset.m;store.set("mod",cur);renderMods();renderModBody()})});
+}
+function renderTraining(){renderTSum();renderMods();renderModBody()}
+function guide(title,rules){return '<div class="guide"><b>Task guidelines: '+title+'</b><ol>'+rules.map(function(r){return '<li>'+r+'</li>'}).join("")+'</ol></div>'}
+function footer(){return '<div class="row"><button class="btn" type="button" id="check">Check my answers</button><button class="btn ghost" type="button" id="reset">Restart exercise</button><span class="score" id="result" role="status"></span></div>'}
+function showFb(el,ok,txt){el.className="fb show "+(ok?"ok":"no");el.innerHTML=(ok?"<b>Correct.</b> ":"<b>Review this.</b> ")+txt}
+function optsHtml(name,list,cls){return '<div class="opts'+(cls?" "+cls:"")+'" data-name="'+name+'">'+list.map(function(o){return '<button type="button" data-v="'+o[0]+'" aria-pressed="false">'+o[1]+'</button>'}).join("")+'</div>'}
+function bindOpts(root){$$(".opts",root).forEach(function(g){$$("button",g).forEach(function(b){b.addEventListener("click",function(){$$("button",g).forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});g.dataset.val=b.dataset.v})})})}
+function finish(pct){$("#result").textContent="Your score: "+pct+"%"+(pct>=80?" — passed":" — 80% needed to pass");saveScore(cur,pct)}
+
+var RANK=[
+ {prompt:"Give three short tips for revising before an exam, one tip per line.",a:"1. Sleep well the night before.\n2. Revise your summaries instead of rereading the whole book.\n3. Practise past exam papers.",b:"Revision is very important, so you should organise your time, sleep well, eat a healthy meal, revise your summaries, practise past papers, stay away from your phone and study with friends.",best:"a",why:"follow",exp:"Answer A keeps to the number (three) and the format (one per line). Answer B is one paragraph with seven tips, so it breaks the instructions even though the tips are sensible."},
+ {prompt:"What is the capital of the Sultanate of Oman?",a:"The capital of the Sultanate of Oman is Salalah, a beautiful city famous for its khareef season.",b:"Muscat.",best:"b",why:"accuracy",exp:"The capital is Muscat. Answer A is longer and friendlier but factually wrong, and accuracy always comes before style."},
+ {prompt:"Summarise this paragraph in one sentence: \"The khareef season in Dhofar usually begins in late June. Clouds and drizzle cover the mountains, which turn green, and temperatures are lower than in the rest of the Gulf.\"",a:"From late June, clouds and drizzle turn Dhofar's mountains green and keep temperatures lower than elsewhere in the Gulf.",b:"The khareef season in Dhofar starts in late June and attracts over a million tourists a year with its green mountains and mild weather.",best:"a",why:"halluc",exp:"Answer B adds a tourist figure that is not in the paragraph. A summary must not add information from outside the source, even if it happens to be true."}
+];
+var WHY=[["follow","Following instructions"],["accuracy","Factual accuracy"],["halluc","No information added beyond the source"],["style","Style and language"]];
+function modRank(){
+  var h=guide("compare two answers",["Read the whole request before reading the answers.","Priority order: accuracy, then instruction-following, then no added information, then style.","A longer answer is not automatically better.","Choose the single most important reason for your choice."]);
+  RANK.forEach(function(it,i){h+='<div class="item" data-i="'+i+'"><div class="q">Request: '+esc(it.prompt)+'</div><div class="grid2"><div class="resp"><b>Answer A</b>'+esc(it.a).replace(/\n/g,"<br>")+'</div><div class="resp"><b>Answer B</b>'+esc(it.b).replace(/\n/g,"<br>")+'</div></div><div class="note">Which answer is better?</div>'+optsHtml("best",[["a","Answer A"],["b","Answer B"]])+'<div class="note">Most important reason:</div>'+optsHtml("why",WHY)+'<div class="fb"></div></div>'});
+  return {html:h+footer(),check:function(){var pts=0;$$(".item").forEach(function(el){var it=RANK[+el.dataset.i],b=$('[data-name="best"]',el).dataset.val,w=$('[data-name="why"]',el).dataset.val;var ok1=b===it.best,ok2=w===it.why;pts+=(ok1?1:0)+(ok2?1:0);showFb($(".fb",el),ok1&&ok2,it.exp)});finish(Math.round(pts/(RANK.length*2)*100))}};
+}
+var RUB=[
+ {prompt:"Explain evaporation to a Grade 6 student in two sentences.",resp:"Evaporation is when water changes from a liquid into a gas because it gets warm. For example, wet clothes dry in the sun because the water evaporates from them.",gold:{inst:5,acc:5,aud:5},exp:"Exactly two sentences, correct content and an everyday example. It deserves 5 on all three criteria."},
+ {prompt:"Explain evaporation to a Grade 6 student in two sentences.",resp:"Evaporation is an endothermic phase transition in which high-kinetic-energy molecules escape the liquid surface into the gaseous phase. It occurs at any temperature. It differs from boiling. It depends on pressure and humidity.",gold:{inst:2,acc:5,aud:1},exp:"The content is correct (5), but it uses four sentences instead of two (instruction-following: 2) and its terms are far above a Grade 6 level (audience fit: 1)."}
+];
+var CRIT=[["inst","Instruction-following"],["acc","Accuracy"],["aud","Audience fit"]];
+function modRubric(){
+  var h=guide("rubric-based rating",["Rate each criterion on its own: a weakness in one should not lower the others.","5 = excellent with no issues, 3 = acceptable with a clear flaw, 1 = fails the criterion.","A difference of one point from the reviewer's rating is accepted."]);
+  RUB.forEach(function(it,i){h+='<div class="item" data-i="'+i+'"><div class="q">Request: '+esc(it.prompt)+'</div><div class="resp"><b>Answer</b>'+esc(it.resp)+'</div>'+CRIT.map(function(c){return '<div class="note">'+c[1]+'</div>'+optsHtml(c[0],[["1","1"],["2","2"],["3","3"],["4","4"],["5","5"]])}).join("")+'<div class="fb"></div></div>'});
+  return {html:h+footer(),check:function(){var pts=0,tot=0;$$(".item").forEach(function(el){var it=RUB[+el.dataset.i],all=true;CRIT.forEach(function(c){tot++;var v=+($('[data-name="'+c[0]+'"]',el).dataset.val||0);var ok=v&&Math.abs(v-it.gold[c[0]])<=1;if(ok)pts++;else all=false});showFb($(".fb",el),all,it.exp)});finish(Math.round(pts/tot*100))}};
+}
+var CLS=[["الخدمة وايد زينة والموظفين متعاونين","pos","Clear praise for the service and the staff."],["طلبت من أسبوع وللحين ما وصل شي","neg","A complaint about a late order (\"I ordered a week ago and nothing has arrived yet\")."],["المطعم حلو بس الأسعار غالية شوي","mix","Positive about the restaurant, negative about the prices: this is mixed, not positive."],["متى تفتحون الفرع الجديد في صلالة؟","neu","A question with no opinion (\"When will you open the new branch in Salalah?\"): neutral."],["ما توقعت يكون بهالسرعة، مشكورين","pos","\"I didn't expect it to be this fast, thank you\": the negation expresses a pleasant surprise."],["التطبيق يعلق كل مرة أفتحه","neg","A complaint about an app that freezes every time."]];
+var CLSO=[["pos","Positive"],["neg","Negative"],["mix","Mixed"],["neu","Neutral"]];
+function modCls(){
+  var h=guide("classify customer comments by sentiment",["Positive: clear satisfaction. Negative: a complaint or dissatisfaction.","Mixed: positive and negative opinions in the same comment.","Neutral: a question or information with no opinion.","Read the meaning in the dialect, not single words in isolation."]);
+  CLS.forEach(function(it,i){h+='<div class="item" data-i="'+i+'"><div class="q ar">«'+esc(it[0])+'»</div>'+optsHtml("c",CLSO)+'<div class="fb"></div></div>'});
+  return {html:h+footer(),check:function(){var pts=0;$$(".item").forEach(function(el){var it=CLS[+el.dataset.i],ok=$('[data-name="c"]',el).dataset.val===it[1];if(ok)pts++;showFb($(".fb",el),ok,it[2])});finish(Math.round(pts/CLS.length*100))}};
+}
+var NER=[
+ {t:["زار","سالم","البلوشي","جامعة","ظفار","في","صلالة","يوم","18","نوفمبر"],g:["O","PER","PER","ORG","ORG","O","LOC","O","DATE","DATE"],exp:"\"جامعة ظفار\" (Dhofar University) is an organisation, not a place, because it names an institution. \"صلالة\" (Salalah) is a place. \"يوم\" (day) is not tagged; \"18 نوفمبر\" is a date."},
+ {t:["أعلنت","وزارة","العمل","في","مسقط","عن","برنامج","جديد","مع","شركة","تنمية","نفط","عمان"],g:["O","ORG","ORG","O","LOC","O","O","O","O","ORG","ORG","ORG","ORG"],exp:"\"عمان\" at the end is part of the company name (Petroleum Development Oman), so it is tagged as an organisation, not a place. This is a common entry-test mistake."}
+];
+var TAGS=[["PER","Person"],["LOC","Place"],["ORG","Organisation"],["DATE","Date"],["O","Remove tag"]];
+function modNer(){
+  var h=guide("tag named entities in Arabic text",["Choose a tag type above, then click the words.","Every word of a multi-word name gets the same tag (e.g. شركة تنمية نفط عمان).","An institution's name is an organisation even when it contains a place name.","General words such as «يوم» (day) and «في» (in) are not tagged."]);
+  h+='<div class="legend" id="tagPick">'+TAGS.map(function(t,i){return '<button type="button" class="tok" data-t="'+t[0]+'" data-pick="'+t[0]+'" aria-pressed="'+(i===0)+'">'+t[1]+'</button>'}).join("")+'</div>';
+  NER.forEach(function(it,i){h+='<div class="item" data-i="'+i+'"><div class="ar">'+it.t.map(function(w,j){return '<button type="button" class="tok" data-j="'+j+'" data-t="O">'+esc(w)+'</button>'}).join(" ")+'</div><div class="fb"></div></div>'});
+  return {html:h+footer(),bind:function(){var pick="PER";$$("#tagPick button").forEach(function(b){b.addEventListener("click",function(){pick=b.dataset.pick;$$("#tagPick button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")})})});$$(".item .tok").forEach(function(b){b.addEventListener("click",function(){b.dataset.t=pick;b.classList.remove("wrong")})})},
+    check:function(){var pts=0,tot=0;$$(".item").forEach(function(el){var it=NER[+el.dataset.i],all=true;$$(".tok",el).forEach(function(b){var j=+b.dataset.j;tot++;if(b.dataset.t===it.g[j])pts++;else{all=false;b.classList.add("wrong")}});showFb($(".fb",el),all,it.exp)});finish(Math.round(pts/tot*100))}};
+}
+var GOLD=[{x:58,y:196,w:152,h:72},{x:372,y:212,w:166,h:76}];
+function sceneSvg(){
+  function car(x,y,w,c){return '<g><rect x="'+(x+w*0.18)+'" y="'+y+'" width="'+(w*0.55)+'" height="26" rx="8" fill="'+c+'"/><rect x="'+x+'" y="'+(y+20)+'" width="'+w+'" height="32" rx="7" fill="'+c+'"/><rect x="'+(x+w*0.25)+'" y="'+(y+5)+'" width="'+(w*0.18)+'" height="15" fill="#d9eef7"/><rect x="'+(x+w*0.47)+'" y="'+(y+5)+'" width="'+(w*0.18)+'" height="15" fill="#d9eef7"/><circle cx="'+(x+w*0.22)+'" cy="'+(y+54)+'" r="12" fill="#222"/><circle cx="'+(x+w*0.78)+'" cy="'+(y+54)+'" r="12" fill="#222"/></g>'}
+  return '<svg viewBox="0 0 600 340" class="scene" id="scene" role="img" aria-label="Street scene with two cars, a truck, a person and a palm tree">'+
+   '<rect x="0" y="0" width="600" height="190" fill="#cfe3ef"/><rect x="0" y="180" width="600" height="160" fill="#8d8f8a"/><rect x="0" y="300" width="600" height="40" fill="#b9a77d"/>'+
+   '<g stroke="#f4f1e6" stroke-width="5" stroke-dasharray="30 22"><line x1="0" y1="292" x2="600" y2="292"/></g>'+
+   '<rect x="520" y="70" width="10" height="120" fill="#7a5a33"/><g fill="#3f7d3a"><ellipse cx="525" cy="70" rx="46" ry="12"/><ellipse cx="510" cy="62" rx="30" ry="10" transform="rotate(-30 510 62)"/><ellipse cx="540" cy="62" rx="30" ry="10" transform="rotate(30 540 62)"/></g>'+
+   '<g><rect x="230" y="120" width="120" height="78" fill="#c9ccc5"/><rect x="350" y="148" width="52" height="50" fill="#e0a640"/><rect x="360" y="156" width="30" height="18" fill="#d9eef7"/><circle cx="262" cy="202" r="13" fill="#222"/><circle cx="378" cy="202" r="13" fill="#222"/></g>'+
+   car(60,198,150,"#b3261e")+car(374,214,164,"#1f4e8c")+
+   '<g fill="#3b3b3b"><circle cx="455" cy="128" r="9"/><rect x="448" y="138" width="14" height="34"/><rect x="448" y="172" width="5" height="22"/><rect x="457" y="172" width="5" height="22"/></g>'+
+   '<g id="boxes"></g><g id="goldBoxes"></g></svg>';
+}
+function iou(a,b){var x1=Math.max(a.x,b.x),y1=Math.max(a.y,b.y),x2=Math.min(a.x+a.w,b.x+b.w),y2=Math.min(a.y+a.h,b.y+b.h);var inter=Math.max(0,x2-x1)*Math.max(0,y2-y1);var u=a.w*a.h+b.w*b.h-inter;return u?inter/u:0}
+function modBbox(){
+  var boxes=[];
+  var h=guide("draw boxes around cars",["Draw a box around every <b>passenger car</b> only. The truck, the person and the palm tree are not labelled.","The box must contain the whole car, wheels included, with as little empty space as possible.","Drag with the mouse or your finger to draw. You can remove the last box."]);
+  h+='<div class="item">'+sceneSvg()+'<div class="row"><button type="button" class="btn small ghost" id="undo">Remove last box</button><span class="note" id="bcount">Boxes: 0</span></div><div class="fb" id="bfb"></div></div>';
+  return {html:h+footer(),bind:function(){
+    var svg=$("#scene"),g=$("#boxes"),start=null,tmp=null;
+    function pt(e){var p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+    function draw(){g.innerHTML=boxes.map(function(b){return '<rect x="'+b.x+'" y="'+b.y+'" width="'+b.w+'" height="'+b.h+'" fill="rgba(255,214,0,.18)" stroke="#ffd600" stroke-width="3"/>'}).join("");$("#bcount").textContent="Boxes: "+boxes.length}
+    svg.addEventListener("pointerdown",function(e){start=pt(e);tmp=document.createElementNS("http://www.w3.org/2000/svg","rect");tmp.setAttribute("fill","rgba(255,214,0,.18)");tmp.setAttribute("stroke","#ffd600");tmp.setAttribute("stroke-width","3");svg.appendChild(tmp);try{svg.setPointerCapture(e.pointerId)}catch(_){}});
+    svg.addEventListener("pointermove",function(e){if(!start)return;var p=pt(e);tmp.setAttribute("x",Math.min(p.x,start.x));tmp.setAttribute("y",Math.min(p.y,start.y));tmp.setAttribute("width",Math.abs(p.x-start.x));tmp.setAttribute("height",Math.abs(p.y-start.y))});
+    svg.addEventListener("pointerup",function(e){if(!start)return;var p=pt(e);var b={x:Math.min(p.x,start.x),y:Math.min(p.y,start.y),w:Math.abs(p.x-start.x),h:Math.abs(p.y-start.y)};if(tmp)tmp.remove();start=null;tmp=null;if(b.w>8&&b.h>8){boxes.push(b);draw()}});
+    $("#undo").addEventListener("click",function(){boxes.pop();draw();$("#goldBoxes").innerHTML=""});
+  },check:function(){
+    var used={},hit=0,fp=0;
+    boxes.forEach(function(b){var best=-1,bi=0;GOLD.forEach(function(gd,k){var v=iou(b,gd);if(v>bi&&!used[k]){bi=v;best=k}});if(best>=0&&bi>=0.5){used[best]=1;hit++}else fp++});
+    var pct=Math.max(0,Math.round((hit-fp*0.5)/GOLD.length*100));
+    $("#goldBoxes").innerHTML=GOLD.map(function(gd){return '<rect x="'+gd.x+'" y="'+gd.y+'" width="'+gd.w+'" height="'+gd.h+'" fill="none" stroke="#2e7d32" stroke-width="2" stroke-dasharray="6 4"/>'}).join("");
+    showFb($("#bfb"),hit===GOLD.length&&fp===0,"The correct boxes are now shown with a dashed green line. You matched "+hit+" of "+GOLD.length+(fp?", and have "+fp+" extra or inaccurate box(es) (did you label the truck, or leave a lot of empty space?)":"")+". A box is accepted when it overlaps the correct one by at least 50%.");
+    finish(pct);
+  }};
+}
+var TR=[
+ {draft:"اممم انا بروح السوق الساعة 5 (صوت سيارة) وبشتري خبز و آآ حليب",dialect:"بروح",exp:"Correct version: «انا بروح السوق الساعة خمسة [ضجيج] وبشتري خبز و حليب»."},
+ {draft:"آآ الاجتماع بيكون يوم 3 الصبح (ضحك) إن شاء الله",dialect:"بيكون",exp:"Correct version: «الاجتماع بيكون يوم ثلاثة الصبح [ضجيج] إن شاء الله»."}
+];
+function modTr(){
+  var h=guide("Arabic transcription rules",["Remove hesitation sounds such as «اممم», «آآ» and «إإ».","Write numbers as words: «خمسة», not «5».","Put the tag <b>[ضجيج]</b> in place of any non-speech sound (car, laughter, cough).","Write what the speaker said in their own dialect. Do not convert it to Modern Standard Arabic."]);
+  h+='<p class="note">A colleague wrote this first-pass transcript. Correct it according to the guidelines. (This version has no audio: the exercise practises applying the rules.)</p>';
+  TR.forEach(function(it,i){h+='<div class="item" data-i="'+i+'"><div class="resp"><b>First-pass transcript</b><div class="ar">'+esc(it.draft)+'</div></div><label class="f" for="tr'+i+'">Corrected transcript<textarea id="tr'+i+'" class="ar">'+esc(it.draft)+'</textarea></label><div class="fb"></div></div>'});
+  return {html:h+footer(),check:function(){var pts=0,tot=0;$$(".item").forEach(function(el){var it=TR[+el.dataset.i],v=$("textarea",el).value;var checks=[[!/(اممم|امم|آآ|إإ)/.test(v),"remove hesitation sounds"],[!/[0-9٠-٩]/.test(v),"write numbers as words"],[/\[ضجيج\]/.test(v)&&!/\(.*?\)/.test(v),"use the [ضجيج] tag instead of a description in brackets"],[v.indexOf(it.dialect)>=0,"keep the speaker's dialect («"+it.dialect+"»)"]];var all=true,miss=[];checks.forEach(function(c){tot++;if(c[0])pts++;else{all=false;miss.push(c[1])}});showFb($(".fb",el),all,(all?"":"Not yet applied: "+miss.join("; ")+". ")+it.exp)});finish(Math.round(pts/tot*100))}};
+}
+var BUILDERS={rank:modRank,rubric:modRubric,cls:modCls,ner:modNer,bbox:modBbox,tr:modTr};
+function renderModBody(){
+  var m=MODS.filter(function(x){return x.id===cur})[0]||MODS[0];
+  var b=BUILDERS[m.id]();
+  var body=$("#modBody");
+  body.innerHTML='<div class="row" style="justify-content:space-between"><h3>'+m.t+'</h3><span class="pill n">'+m.lang+'</span></div>'+b.html;
+  bindOpts(body);if(b.bind)b.bind();
+  $("#check").addEventListener("click",b.check);
+  $("#reset").addEventListener("click",renderModBody);
+}
+
+/* ---------- init ---------- */
+fillForm();renderCv();
+$("#cvForm").addEventListener("input",onCvChange);
+$("#cvForm").addEventListener("change",onCvChange);
+$("#cvForm").addEventListener("submit",function(e){e.preventDefault()});
+$("#exps").addEventListener("click",function(e){var d=e.target.getAttribute("data-del");if(d!=null){readForm();profile.exps.splice(+d,1);renderExps();onCvChange()}});
+$("#addExp").addEventListener("click",function(){readForm();profile.exps.push({title:"",org:"",period:"",desc:""});renderExps();onCvChange()});
+$("#exampleNote").addEventListener("click",function(e){var id=e.target.id;
+  if(id==="clearCv"||id==="clearAll"){profile=emptyProfile();if(id==="clearAll"){scores={};store.set("scores",scores);renderTSum();renderMods()}store.set("profile",profile);fillForm();renderCv()}
+  if(id==="loadSample"){profile=JSON.parse(JSON.stringify(EXAMPLE));store.set("profile",profile);fillForm();renderCv()}});
+$("#copyCv").addEventListener("click",function(){var t=cvText();var m=$("#copyMsg");try{navigator.clipboard.writeText(t).then(function(){m.textContent="Copied"},function(){m.textContent="Could not copy: select the preview text and copy it manually"})}catch(e){m.textContent="Could not copy: select the preview text and copy it manually"}});
+route();
+})();
+</script>
+<a href="/#tools" id="aa-back" style="position:fixed;bottom:12px;left:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(11,42,91,.88);color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);direction:ltr"><span style="font-size:13px">&#9664;</span> Al Asem tools</a>
+</body>
+</html>

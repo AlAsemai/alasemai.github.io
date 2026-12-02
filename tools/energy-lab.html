@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مختبر الطاقة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lively science-class lab, clear and encouraging for students
+   IDEA: an energy lab bench — every section is an experiment you operate
+   PICTURE: a ball dropping from a height, with GPE draining into KE live
+   COLOUR and TYPE: white / deep ink, cobalt lead, sun-yellow support, coral spark; Readex Pro
+   LAYOUT: hero lab on top, then sticky section links, one experiment per band */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1120);--ink:light-dark(#141a2b,#eef1fb);--mut:light-dark(#5a6280,#a7aecb);
+--card:light-dark(#f3f5fc,#171d33);--line:light-dark(#dfe3f1,#2a3252);--blue:#2346d8;--blue2:light-dark(#2346d8,#7d96ff);--sun:#ffc531;--coral:#ff5a36;--ok:#14a06a;--bad:#e0413a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1180px;margin:auto}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h3{font-size:19px;margin:0 0 4px}p{margin:0 0 10px}.mut{color:var(--mut)}
+.hero{background:var(--blue);color:#fff}.hero .mut{color:#cdd6ff}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center}
+.def{display:inline-block;background:var(--sun);color:#141a2b;font-weight:700;padding:6px 16px;border-radius:12px;font-size:20px;margin:8px 0 14px}
+.lab{background:#fff;color:#141a2b;border-radius:22px;padding:16px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;box-shadow:0 18px 40px #0003}
+.lab svg{width:100%;height:340px}
+.ctl label{display:block;font-size:14px;color:#5a6280;margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--coral);height:30px}
+.bar{background:#eef0f8;border-radius:10px;height:26px;overflow:hidden;margin:4px 0 2px}
+.bar i{display:block;height:100%;border-radius:10px;transition:width .05s}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:44px;padding:8px 18px;cursor:pointer;background:var(--coral);color:#fff}
+.btn.g{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,.chip:focus-visible,.opt:focus-visible,.tile:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);overflow-x:auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:99px;background:var(--card);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:18px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;text-align:start;font:inherit;color:inherit;position:relative}
+.tile .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:8px}
+.tile .more{display:none;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;font-size:15px}
+.tile.open .more{display:block}.tile .en{font-size:13px;color:var(--mut)}
+.alt{background:var(--card)}.alt .tile{background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{font:inherit;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 16px;min-height:44px;cursor:pointer}
+.chip.on{border-color:var(--blue2);background:var(--blue);color:#fff}
+.chip.ok{border-color:var(--ok);background:var(--ok);color:#fff}.chip.no{border-color:var(--bad);background:var(--bad);color:#fff}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 60px minmax(0,1.3fr);gap:10px;align-items:center;background:var(--bg);border-radius:18px;padding:18px;border:1px solid var(--line)}
+.src{background:var(--blue);color:#fff;border-radius:14px;padding:14px;text-align:center;font-weight:700}
+.arr{font-size:34px;text-align:center;color:var(--coral)}
+.outs{display:flex;flex-wrap:wrap;gap:8px}
+.out{border-radius:12px;padding:8px 12px;font-weight:500;color:#141a2b}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.formula{direction:ltr;text-align:center;font-size:26px;font-weight:700;background:var(--bg);border-radius:14px;padding:10px;margin:8px 0;border:2px solid var(--blue2)}
+.field{display:flex;gap:10px;align-items:center;margin:8px 0}.field span{flex:1}
+.field input{font:inherit;font-size:16px;width:110px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);direction:ltr;text-align:center}
+.steps{direction:ltr;text-align:left;background:var(--bg);border-radius:12px;padding:10px 14px;font-variant-numeric:tabular-nums;line-height:1.9;margin-top:8px}
+.big{font-size:clamp(26px,4vw,36px);font-weight:700;color:var(--coral)}
+.note{border-inline-start:4px solid var(--sun);padding:8px 12px;background:var(--bg);border-radius:8px;font-size:15px;margin-top:10px}
+.match{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px;margin-top:14px}
+.match .col{display:flex;flex-direction:column;gap:8px}
+.opt{font:inherit;text-align:start;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;min-height:44px;cursor:pointer;font-size:15px}
+.opt.sel{border-color:var(--blue2);box-shadow:0 0 0 3px #2346d833}.opt.done{border-color:var(--ok);background:#14a06a1f;cursor:default;opacity:.75}
+.opt.wr{animation:sh .35s}@keyframes sh{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.q{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:14px}
+.q .opts{display:grid;gap:8px;margin-top:10px}
+.prog{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0}.prog i{display:block;height:100%;background:var(--coral);transition:width .3s}
+.fb{margin-top:10px;font-weight:500}.score{font-size:44px;font-weight:700;color:var(--blue2)}
+.tag{display:inline-block;font-size:13px;background:var(--sun);color:#141a2b;border-radius:8px;padding:1px 8px;margin-inline-start:6px}
+footer{padding:24px max(5vw,16px);color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.lab{grid-template-columns:minmax(0,1fr)}.lab svg{height:260px}.flow{grid-template-columns:minmax(0,1fr)}.arr{transform:rotate(-90deg)}.match{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<meta name="description" content="An interactive physics unit on energy. Drop a ball and watch potential energy turn into kinetic energy while the total stays the same.">
+<link rel="canonical" href="https://alasemai.com/tools/energy-lab.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Al Asem">
+<meta property="og:title" content="Energy Lab · Al Asem"><meta property="og:description" content="An interactive physics unit on energy. Drop a ball and watch potential energy turn into kinetic energy while the total stays the same.">
+<meta property="og:url" content="https://alasemai.com/tools/energy-lab.html"><meta property="og:image" content="https://alasemai.com/tools/og/energy-lab.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg">
+</head><body>
+
+<header class="band hero"><div class="wrap hgrid">
+  <div>
+    <p class="mut">الوحدة الثامنة · علوم وفيزياء</p>
+    <h1>مختبر الطاقة التفاعلي</h1>
+    <div class="def">الطاقة هي القدرة على بذل شغل</div>
+    <p>الطاقة لا تفنى ولا تُستحدث من العدم، لكنها تتحوّل من صورة إلى أخرى. جرّب بنفسك: ارفع الكرة ثم أسقطها، وراقب كيف تتحوّل <b>طاقة الوضع</b> إلى <b>طاقة حركة</b> بينما يبقى المجموع ثابتًا.</p>
+  </div>
+  <div class="lab">
+    <svg id="scene" viewBox="0 0 200 360" aria-label="كرة تسقط من ارتفاع"></svg>
+    <div class="ctl">
+      <label for="hS">الارتفاع: <span class="num" id="hV"></span></label>
+      <input type="range" id="hS" min="1" max="20" value="10">
+      <label for="mS">الكتلة: <span class="num" id="mV"></span></label>
+      <input type="range" id="mS" min="1" max="10" value="2">
+      <div style="display:flex;gap:8px;margin:10px 0">
+        <button class="btn" id="drop">أسقِط الكرة</button>
+        <button class="btn g" id="reset">إعادة</button>
+      </div>
+      <div>طاقة الوضع GPE <span class="num" id="gV" style="float:left"></span></div>
+      <div class="bar"><i id="gB" style="background:var(--blue)"></i></div>
+      <div>طاقة الحركة KE <span class="num" id="kV" style="float:left"></span></div>
+      <div class="bar"><i id="kB" style="background:var(--coral)"></i></div>
+      <div>المجموع <span class="num" id="tV" style="float:left"></span></div>
+      <div class="bar"><i style="background:var(--sun);width:100%"></i></div>
+      <p style="font-size:13px;color:#5a6280;margin-top:6px">نهمل مقاومة الهواء، و g = 10 N/kg</p>
+    </div>
+  </div>
+</div></header>
+
+<nav><div class="scroll">
+  <a href="#types">أنواع الطاقة</a><a href="#changes">تحوّلات الطاقة</a><a href="#transfer">طرق نقل الطاقة</a>
+  <a href="#calc">حسابات الطاقة</a><a href="#match">لعبة التوصيل</a><a href="#quiz">اختبر نفسك</a>
+</div></nav>
+
+<section class="band" id="types"><div class="wrap">
+  <h2>أنواع الطاقة</h2>
+  <p class="mut">اضغط على أي بطاقة لترى التعريف والمثال.</p>
+  <div class="grid" id="typeGrid"></div>
+</div></section>
+
+<section class="band alt" id="changes"><div class="wrap">
+  <h2>تحوّلات الطاقة</h2>
+  <p>عندما تنتقل الطاقة من مخزن إلى آخر يتغيّر المخزنان معًا: يقلّ أحدهما ويزيد الآخر. اختر جهازًا أو نشاطًا لترى كيف تتحوّل الطاقة فيه.</p>
+  <div class="chips" id="devChips"></div>
+  <div class="flow"><div class="src" id="fIn"></div><div class="arr" aria-hidden="true">⟵</div><div class="outs" id="fOut"></div></div>
+  <p class="mut" id="fNote" style="margin-top:10px"></p>
+
+  <div class="panel" style="margin-top:22px">
+    <h3>تحدٍّ: ركّب التحوّل بنفسك</h3>
+    <p id="chQ"></p>
+    <div class="chips" id="chOpts"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="chCheck">تحقّق</button><button class="btn g" id="chNext">تحدٍّ آخر</button></div>
+    <p class="fb" id="chFb"></p>
+  </div>
+  <div class="note"><b>قانون حفظ الطاقة:</b> الطاقة لا تفنى ولا تُستحدث من العدم؛ أي أن مجموع كمية الطاقة قبل أي تغيّر يساوي مجموعها بعده، بشرط عدم وجود قوة خارجية.</div>
+</div></section>
+
+<section class="band" id="transfer"><div class="wrap">
+  <h2>تخزين الطاقة ونقلها</h2>
+  <p>يمكن تخزين الطاقة في جسم معيّن، أو نقلها من جسم إلى آخر أو من مكان إلى آخر بأربع طرق:</p>
+  <div class="grid" id="trGrid"></div>
+  <div class="panel" style="margin-top:22px">
+    <h3>صنّف الموقف: بأي طريقة انتقلت الطاقة؟</h3>
+    <p class="big" style="font-size:22px;color:var(--ink)" id="tsQ"></p>
+    <div class="chips" id="tsOpts"></div>
+    <p class="fb" id="tsFb"></p>
+    <p class="mut" id="tsCount"></p>
+  </div>
+</div></section>
+
+<section class="band alt" id="calc"><div class="wrap">
+  <h2>حسابات الطاقة</h2>
+  <p>أدخل القيم وشاهد خطوات الحل كما نكتبها في الدفتر.</p>
+  <div class="two">
+    <div class="panel">
+      <h3>طاقة الحركة KE</h3>
+      <p class="mut">مقدار الطاقة التي يكتسبها الجسم نتيجة حركته.</p>
+      <div class="formula">KE = ½ m v²</div>
+      <div class="field"><span>الكتلة m (kg)</span><input id="km" type="number" value="80" min="0" inputmode="decimal"></div>
+      <div class="field"><span>السرعة v (m/s)</span><input id="kv" type="number" value="8" min="0" inputmode="decimal"></div>
+      <div class="steps" id="kSteps"></div>
+      <div class="note">ملاحظة: إذا زادت السرعة إلى الضعف، تزداد طاقة الحركة أربعة أضعاف. <button class="btn g" id="dbl" style="margin-top:6px">ضاعِف السرعة</button></div>
+      <p class="mut" style="font-size:14px;margin-top:8px">القيم الأولية من مثال صفحة 94 (8-10).</p>
+    </div>
+    <div class="panel">
+      <h3>طاقة وضع الجاذبية GPE</h3>
+      <p class="mut">مقدار الطاقة التي يكتسبها الجسم نتيجة وضعه (ارتفاعه).</p>
+      <div class="formula">GPE = m g h</div>
+      <div class="chips" id="gMode"><button class="chip on" data-m="w">لدي الوزن (N)</button><button class="chip" data-m="m">لدي الكتلة (kg)</button></div>
+      <div class="field"><span id="gLab">الوزن mg (N)</span><input id="gm" type="number" value="500" min="0" inputmode="decimal"></div>
+      <div class="field"><span>الارتفاع h (m)</span><input id="gh" type="number" value="2" min="0" inputmode="decimal"></div>
+      <div class="steps" id="gSteps"></div>
+      <p class="mut" style="font-size:14px;margin-top:8px">m الكتلة، g تسارع الجاذبية الأرضية (10 N/kg)، h الارتفاع. القيم الأولية من مثال صفحة 94 (8-11).</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="match"><div class="wrap">
+  <h2>لعبة التوصيل</h2>
+  <p class="mut">اضغط على المصطلح ثم على تعريفه الصحيح.</p>
+  <div class="match"><div class="col" id="mL"></div><div class="col" id="mR"></div></div>
+  <p class="fb" id="mFb"></p>
+  <button class="btn g" id="mReset">جولة جديدة</button>
+</div></section>
+
+<section class="band alt" id="quiz"><div class="wrap">
+  <h2>اختبر نفسك</h2>
+  <div class="prog"><i id="qProg"></i></div>
+  <div id="qBox"></div>
+</div></section>
+
+<footer>مختبر الطاقة · مبني على ملاحظات درس الطاقة (الوحدة الثامنة) وسبورة الحصة.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const C={ke:'#ff8a6b',gpe:'#8fa6ff',ch:'#ffd36b',el:'#7fe0ff',nu:'#c9a6ff',ela:'#9ff0c4',th:'#ffab5e',li:'#fff08a',so:'#ffb8d9'};
+const icon=(p)=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#141a2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const TYPES=[
+ ['ke','طاقة الحركة','Kinetic Energy (KE)','هي الطاقة التي يمتلكها الجسم نتيجة حركته. كلما أردنا زيادة حركة الجسم يجب نقل مزيد من الطاقة إليه.','سيارة متحركة، عدّاء يركض، كرة متدحرجة.','<circle cx="16" cy="12" r="5"/><path d="M2 9h6M3 13h5M2 17h7"/>'],
+ ['gpe','طاقة وضع الجاذبية','Gravitational Potential Energy (GPE)','هي الطاقة التي يكتسبها الجسم عندما يُرفع باتجاه معاكس لقوة الجاذبية الأرضية، وتعتمد على ارتفاعه عن سطح الأرض.','كتاب على رفّ عالٍ؛ عند سقوطه تتحول طاقة وضعه غالبًا إلى طاقة حركة.','<path d="M12 21V7M7 12l5-5 5 5"/><path d="M4 21h16"/>'],
+ ['ch','الطاقة الكيميائية','Chemical Energy','هي الطاقة المختزنة في المواد الكيميائية، والتي يتم إطلاقها في تفاعل كيميائي. تُخزّن في الروابط بين الذرات.','الطعام، البطاريات، الوقود (الفحم الحجري والبترول).','<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>'],
+ ['el','الطاقة الكهربائية','Electrical Energy','هي الطاقة المنتقلة بواسطة التيار الكهربائي، وتتحول في الأجهزة إلى صور أخرى كالحرارية والضوئية والصوتية والحركية.','تشغيل التلفاز، المكواة، المروحة.','<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'],
+ ['nu','الطاقة النووية','Nuclear Energy','هي الطاقة المختزنة في نواة الذرة، والتي يتم إطلاقها عندما تنشطر النواة. المواد المشعّة تعتبر مخازن للطاقة النووية.','محطات الطاقة النووية، الشمس.','<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>'],
+ ['ela','طاقة الوضع المرونية','Elastic Potential Energy','هي الطاقة المختزنة في الجسم بسبب انضغاطه أو استطالته.','شدّ رباط مطاطي أو ضغط نابض؛ تتحرر الطاقة ليعود الجسم إلى وضعه الأصلي.','<path d="M4 12h2l2-5 3 10 3-10 3 10 2-5h1"/>'],
+ ['th','الطاقة الحرارية','Thermal Energy','هي الطاقة المختزنة بواسطة جسيمات الجسم المتحركة، وهي الطاقة المنتقلة من مكان ساخن إلى مكان بارد بسبب الفرق في درجة الحرارة.','عند تسخين جسم تتحرك جزيئاته أسرع في جميع الاتجاهات، فيصبح أكثر سخونة.','<path d="M14 14V4a2 2 0 0 0-4 0v10a4 4 0 1 0 4 0z"/>'],
+ ['li','الطاقة الضوئية','Light Energy','هي الطاقة المنبعثة على شكل إشعاع مرئي.','ضوء الشمس، المصباح الكهربائي.','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'],
+ ['so','الطاقة الصوتية','Sound Energy','هي الطاقة المنتقلة على شكل موجات يمكن استشعارها بواسطة الأذن البشرية.','صوت الجرس، الموسيقى، صوت المحرّك.','<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>']];
+const N=Object.fromEntries(TYPES.map(t=>[t[0],t[1]]));
+$('#typeGrid').innerHTML=TYPES.map(t=>`<button class="tile" aria-expanded="false"><div class="ic" style="background:${C[t[0]]}">${icon(t[5])}</div><h3>${t[1]}</h3><div class="en">${t[2]}</div><div class="more"><p>${t[3]}</p><p><b>أمثلة:</b> ${t[4]}</p></div></button>`).join('');
+document.querySelectorAll('#typeGrid .tile').forEach(b=>b.onclick=()=>{b.classList.toggle('open');b.setAttribute('aria-expanded',b.classList.contains('open'))});
+
+/* hero drop */
+const sc=$('#scene'),hS=$('#hS'),mS=$('#mS'),G=10,TOP=30,GROUND=320;
+let h0=10,m=2,y=10,anim=null;
+const fmt=x=>Math.round(x).toLocaleString('en');
+function drawScene(){
+  const py=GROUND-12-(y/20)*(GROUND-TOP-24);
+  let ticks='';for(let i=0;i<=20;i+=5){const ty=GROUND-12-(i/20)*(GROUND-TOP-24)+12;ticks+=`<line x1="22" x2="30" y1="${ty}" y2="${ty}" stroke="#8a93b3"/><text x="18" y="${ty+4}" font-size="10" fill="#5a6280" text-anchor="end">${i}m</text>`}
+  const sy=GROUND-12-(h0/20)*(GROUND-TOP-24);
+  sc.innerHTML=`<rect x="0" y="${GROUND}" width="200" height="40" fill="#7ac16b"/><rect x="0" y="${GROUND}" width="200" height="5" fill="#5aa04c"/>
+  <line x1="30" x2="30" y1="${TOP}" y2="${GROUND}" stroke="#c4cae0" stroke-width="2"/>${ticks}
+  <rect x="120" y="${sy+12}" width="60" height="${GROUND-sy-12}" fill="#e3e7f5"/><rect x="112" y="${sy+8}" width="76" height="8" rx="3" fill="#8a93b3"/>
+  <line x1="90" x2="90" y1="${py}" y2="${GROUND}" stroke="#2346d8" stroke-dasharray="4 4" opacity=".5"/>
+  <ellipse cx="90" cy="${GROUND+3}" rx="${8+12*(1-y/20)}" ry="3" fill="#0003"/>
+  <circle cx="90" cy="${py}" r="${9+m*0.8}" fill="#ff5a36"/><circle cx="${86-m*0.2}" cy="${py-4}" r="${3+m*0.2}" fill="#fff" opacity=".6"/>`;
+  const tot=m*G*h0,g=m*G*y,k=tot-g,v=Math.sqrt(Math.max(0,2*G*(h0-y)));
+  $('#gB').style.width=(tot?g/tot*100:0)+'%';$('#kB').style.width=(tot?k/tot*100:0)+'%';
+  $('#gV').textContent=fmt(g)+' J';$('#kV').textContent=fmt(k)+' J · v='+v.toFixed(1)+' m/s';$('#tV').textContent=fmt(tot)+' J';
+}
+function setUI(){h0=+hS.value;m=+mS.value;$('#hV').textContent=h0+' m';$('#mV').textContent=m+' kg';if(!anim){y=h0;drawScene()}}
+hS.oninput=mS.oninput=setUI;
+$('#reset').onclick=()=>{cancelAnimationFrame(anim);anim=null;y=h0;drawScene()};
+$('#drop').onclick=()=>{
+  cancelAnimationFrame(anim);y=h0;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){y=0;drawScene();return}
+  const T=Math.sqrt(2*h0/G),t0=performance.now(),slow=2.2;
+  const step=now=>{const t=(now-t0)/1000/slow;y=Math.max(0,h0-0.5*G*t*t);drawScene();anim=y>0?requestAnimationFrame(step):null};
+  anim=requestAnimationFrame(step);
+};
+setUI();
+
+/* transformations */
+const DEV=[
+ ['المصباح الكهربائي','el',['li','th'],'عند إضاءة المصباح تتحول الطاقة الكهربائية إلى ضوئية وحرارية.'],
+ ['التلفاز','el',['li','so','th'],'التلفاز يحوّل الطاقة الكهربائية إلى ضوئية وصوتية وحرارية.'],
+ ['السيارة','ch',['ke','so','th'],'وقود السيارة يخزّن طاقة كيميائية تتحول إلى حركية وصوتية وحرارية.'],
+ ['إطلاق الصاروخ','ch',['ke','gpe','th','so','li'],'وقود الصاروخ (هيدروجين سائل + أكسجين) يخزّن طاقة وضع كيميائية تتحول إلى حركية ووضع جاذبية وحرارية وصوتية وضوئية.'],
+ ['احتراق البترول والفحم','ch',['th','li'],'عند احتراق الوقود تتحرر الطاقة الكيميائية المخزنة غالبًا على شكل حرارة وضوء.'],
+ ['البطارية','ch',['el'],'البطارية تحوّل الطاقة الكيميائية المخزنة فيها إلى طاقة كهربائية.'],
+ ['العدّاء في السباق','ch',['ke','th'],'عند سماع إشارة البدء تتحول الطاقة المخزنة في العضلات (من الطعام) إلى حركية وحرارية، فيقل مخزون الطاقة في العضلات.'],
+ ['سقوط جسم من أعلى','gpe',['ke'],'عند سقوط الجسم تتحول طاقة وضعه غالبًا إلى طاقة حركية.']];
+const pill=k=>`<span class="out" style="background:${C[k]}">${N[k]}</span>`;
+function showDev(i){const d=DEV[i];$('#fIn').textContent=N[d[1]];$('#fOut').innerHTML=d[2].map(pill).join('');$('#fNote').textContent=d[3];
+  document.querySelectorAll('#devChips .chip').forEach((c,j)=>{c.classList.toggle('on',j==i);c.setAttribute('aria-pressed',j==i)})}
+$('#devChips').innerHTML=DEV.map((d,i)=>`<button class="chip" data-i="${i}">${d[0]}</button>`).join('');
+$('#devChips').onclick=e=>{const b=e.target.closest('.chip');if(b)showDev(+b.dataset.i)};showDev(0);
+
+let ch=0,chSel=new Set();
+function newCh(){ch=(ch+1+Math.floor(Math.random()*(DEV.length-1)))%DEV.length;chSel.clear();const d=DEV[ch];
+  $('#chQ').innerHTML=`<b>${d[0]}</b>: تبدأ بـ<b>${N[d[1]]}</b>. اختر كل صور الطاقة الناتجة:`;
+  $('#chOpts').innerHTML=TYPES.filter(t=>t[0]!==d[1]).map(t=>`<button class="chip" data-k="${t[0]}">${t[1]}</button>`).join('');$('#chFb').textContent=''}
+$('#chOpts').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;chSel.has(k)?chSel.delete(k):chSel.add(k);b.classList.toggle('on')};
+$('#chCheck').onclick=()=>{const want=new Set(DEV[ch][2]);let right=true;
+  document.querySelectorAll('#chOpts .chip').forEach(b=>{const k=b.dataset.k,w=want.has(k),s=chSel.has(k);b.classList.remove('on','ok','no');if(w)b.classList.add('ok');else if(s){b.classList.add('no');right=false}if(w&&!s)right=false});
+  $('#chFb').textContent=right?'ممتاز! إجابة كاملة وصحيحة.':'الإجابات الصحيحة باللون الأخضر. '+DEV[ch][3]};
+$('#chNext').onclick=newCh;newCh();
+
+/* transfer */
+const TR=[['f','بواسطة القوة','مثل رفع جسم أو دفعه، وبذلك تكون القوة أنجزت شغلًا.',C.ke,'<path d="M3 12h13M12 7l5 5-5 5"/><rect x="18" y="8" width="4" height="8"/>'],
+ ['h','بواسطة التسخين (الحرارة)','تنتقل الطاقة من الجسم الساخن إلى الجسم الأقل سخونة.',C.th,'<path d="M8 21c-2-3 0-5 0-8M12 21c-2-3 0-5 0-8M16 21c-2-3 0-5 0-8M5 6h14"/>'],
+ ['w','بواسطة الموجات','مثل انتقال طاقة الشمس بالموجات الضوئية (ومنها الأشعة تحت الحمراء وفوق البنفسجية)، واهتزاز الجسيمات لنقل الصوت.',C.li,'<path d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/>'],
+ ['e','بواسطة الكهرباء','تنتقل الطاقة الكهربائية من مكان لآخر بواسطة التيار الكهربائي، مثل نقلها من البطارية إلى المصباح.',C.el,'<rect x="3" y="8" width="12" height="8" rx="1"/><path d="M15 11h2v2h-2M19 12h3"/>']];
+$('#trGrid').innerHTML=TR.map((t,i)=>`<div class="tile" style="cursor:default"><div class="ic" style="background:${t[3]}">${icon(t[4])}</div><h3>${i+1}. نقل الطاقة ${t[1]}</h3><p style="margin-top:6px">${t[2]}</p></div>`).join('');
+const TS=[['رفع حقيبة إلى أعلى الرف','f'],['تسخين الماء في القِدر','h'],['وصول ضوء الشمس إلى الأرض','w'],['تشغيل مصباح يدوي بالبطارية','e'],['سماع صوت جرس المدرسة','w'],['دفع عربة التسوّق','f'],['تدفئة اليدين بكوب شاي ساخن','h'],['شحن الهاتف من مقبس الحائط','e'],['ركل كرة القدم','f'],['الشعور بدفء المدفأة عن بُعد','w']];
+let tsI=0,tsOk=0,tsDone=0,tsLock=false;const tsOrder=TS.map((_,i)=>i).sort(()=>Math.random()-.5);
+function tsShow(){const s=TS[tsOrder[tsI%TS.length]];$('#tsQ').textContent=s[0];tsLock=false;
+  $('#tsOpts').innerHTML=TR.map(t=>`<button class="chip" data-k="${t[0]}">${t[1]}</button>`).join('');$('#tsFb').textContent='';$('#tsCount').textContent=`النتيجة: ${tsOk} من ${tsDone}`}
+$('#tsOpts').onclick=e=>{const b=e.target.closest('.chip');if(!b||tsLock)return;tsLock=true;const s=TS[tsOrder[tsI%TS.length]],ok=b.dataset.k===s[1];
+  tsDone++;if(ok)tsOk++;b.classList.add(ok?'ok':'no');if(!ok)document.querySelector(`#tsOpts [data-k="${s[1]}"]`).classList.add('ok');
+  $('#tsFb').textContent=ok?'صحيح!':'ليس تمامًا، الصحيحة باللون الأخضر.';$('#tsCount').textContent=`النتيجة: ${tsOk} من ${tsDone}`;
+  setTimeout(()=>{tsI++;tsShow()},1500)};
+tsShow();
+
+/* calculators */
+const n=v=>{const x=parseFloat(v);return isFinite(x)&&x>=0?x:0},r=x=>+x.toFixed(2);
+function kCalc(){const M=n($('#km').value),V=n($('#kv').value),ke=0.5*M*V*V;
+  $('#kSteps').innerHTML=`KE = ½ m v²<br>KE = ½ × ${M} × (${V})²<br>KE = ½ × ${M} × ${r(V*V)}<br><span class="big">KE = ${r(ke).toLocaleString('en')} J</span>`}
+$('#km').oninput=$('#kv').oninput=kCalc;
+$('#dbl').onclick=()=>{$('#kv').value=r(n($('#kv').value)*2);kCalc()};kCalc();
+let gMode='w';
+function gCalc(){const A=n($('#gm').value),H=n($('#gh').value);let s;
+  if(gMode==='w')s=`GPE = (mg) × h<br>GPE = ${A} × ${H}<br><span class="big">GPE = ${r(A*H).toLocaleString('en')} J</span>`;
+  else s=`GPE = m g h<br>GPE = ${A} × 10 × ${H}<br><span class="big">GPE = ${r(A*10*H).toLocaleString('en')} J</span>`;
+  $('#gSteps').innerHTML=s}
+$('#gMode').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;gMode=b.dataset.m;
+  document.querySelectorAll('#gMode .chip').forEach(c=>c.classList.toggle('on',c===b));
+  $('#gLab').textContent=gMode==='w'?'الوزن mg (N)':'الكتلة m (kg)';$('#gm').value=gMode==='w'?500:50;gCalc()};
+$('#gm').oninput=$('#gh').oninput=gCalc;gCalc();
+
+/* match */
+const PAIRS=TYPES.map(t=>[t[1],t[3].split('،')[0].split('. ')[0]]).concat([['حفظ الطاقة','الطاقة لا تفنى ولا تُستحدث من العدم'],['الطاقة','القدرة على بذل شغل']]);
+let mSel=null,mDone=0,mSet=[];
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function mRound(){mSet=shuf(PAIRS).slice(0,6);mDone=0;mSel=null;
+  $('#mL').innerHTML=mSet.map((p,i)=>`<button class="opt" data-i="${i}" data-s="L">${p[0]}</button>`).join('');
+  $('#mR').innerHTML=shuf(mSet.map((p,i)=>[p,i])).map(([p,i])=>`<button class="opt" data-i="${i}" data-s="R">${p[1]}</button>`).join('');$('#mFb').textContent=''}
+document.querySelector('.match').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.classList.contains('done'))return;
+  if(!mSel||mSel.dataset.s===b.dataset.s){if(mSel)mSel.classList.remove('sel');mSel=b;b.classList.add('sel');return}
+  if(mSel.dataset.i===b.dataset.i){[mSel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('done')});mDone++;
+    $('#mFb').textContent=mDone===mSet.length?'رائع! وصّلت كل المصطلحات بشكل صحيح.':`أحسنت! ${mDone} من ${mSet.length}`}
+  else{b.classList.add('wr');setTimeout(()=>b.classList.remove('wr'),400);mSel.classList.remove('sel');$('#mFb').textContent='حاول مرة أخرى.'}
+  mSel=null};
+$('#mReset').onclick=mRound;mRound();
+
+/* quiz */
+const Q=[
+ ['الطاقة هي:',['القدرة على بذل شغل','كمية المادة في الجسم','سرعة الجسم','وزن الجسم'],0,'تعريف الطاقة: القدرة على بذل شغل.'],
+ ['عند إضاءة المصباح الكهربائي تتحول الطاقة الكهربائية إلى:',['طاقة حركية فقط','طاقة ضوئية وحرارية','طاقة نووية','طاقة كيميائية'],1,'المصباح: كهربائية ← ضوئية + حرارية.'],
+ ['الطاقة التي يمتلكها الجسم نتيجة حركته هي:',['طاقة الوضع','الطاقة الحركية','الطاقة الكيميائية','الطاقة الصوتية'],1,'طاقة الحركة KE ناتجة عن حركة الجسم.'],
+ ['إذا زادت سرعة جسم إلى الضعف فإن طاقة حركته:',['تبقى كما هي','تتضاعف مرتين','تزداد أربعة أضعاف','تقل للنصف'],2,'لأن KE = ½mv² والسرعة مربّعة: 2² = 4.'],
+ ['البطارية تحوّل الطاقة الكيميائية إلى طاقة:',['كهربائية','نووية','مرونية','صوتية'],0,'البطارية: كيميائية ← كهربائية.'],
+ ['يُخزّن الفحم الحجري والبترول طاقة:',['حركية','نووية','وضع كيميائية','مرونية'],2,'الوقود يخزّن طاقة وضع كيميائية في الروابط بين الذرات.'],
+ ['تنتقل طاقة الشمس إلى الأرض بواسطة:',['القوة','الموجات','التيار الكهربائي','التلامس'],1,'تنتقل بالموجات الضوئية، ومنها الأشعة تحت الحمراء وفوق البنفسجية.'],
+ ['ينص قانون حفظ الطاقة على أن الطاقة:',['تفنى عند استخدامها','تُستحدث من العدم','لا تفنى ولا تُستحدث من العدم','تتحول دائمًا إلى حرارة فقط'],2,'مجموع الطاقة قبل التغيّر يساوي مجموعها بعده (بعدم وجود قوة خارجية).'],
+ ['الطاقة المختزنة في نابض مضغوط هي طاقة:',['وضع مرونية','نووية','ضوئية','كهربائية'],0,'الانضغاط أو الاستطالة يخزّن طاقة وضع مرونية.'],
+ ['جسم كتلته 2 kg يتحرك بسرعة 3 m/s. طاقة حركته تساوي:',['3 J','6 J','9 J','18 J'],2,'KE = ½ × 2 × 3² = 9 J.'],
+ ['جسم وزنه 500 N رُفع إلى ارتفاع 2 m. طاقة وضعه تساوي:',['250 J','502 J','1000 J','10000 J'],2,'GPE = mg × h = 500 × 2 = 1000 J.'],
+ ['في السيارة تتحول الطاقة الكيميائية إلى:',['حركية + صوتية + حرارية','نووية + ضوئية','كهربائية فقط','مرونية + نووية'],0,'السيارة: كيميائية ← حركية + صوتية + حرارية.'],
+ ['الطاقة المنتقلة على شكل موجات تستشعرها الأذن البشرية هي:',['الطاقة الضوئية','الطاقة الصوتية','الطاقة الحرارية','الطاقة النووية'],1,'هذا تعريف الطاقة الصوتية.'],
+ ['أين تُختزن الطاقة النووية؟',['في نواة الذرة','في العضلات','في النابض','في الموجات'],0,'تُختزن في نواة الذرة وتتحرر عند انشطارها.'],
+ ['تنتقل الطاقة بالتسخين من:',['البارد إلى الساخن','الساخن إلى البارد','الخفيف إلى الثقيل','الأعلى إلى الأسفل فقط'],1,'تنتقل الطاقة الحرارية من الساخن إلى الأقل سخونة.']];
+let qi=0,qs=0,order=[];
+function qStart(){order=shuf(Q.map((_,i)=>i));qi=0;qs=0;qShow()}
+function qShow(){$('#qProg').style.width=(qi/Q.length*100)+'%';
+  if(qi>=Q.length){const pc=Math.round(qs/Q.length*100);
+    $('#qBox').innerHTML=`<div class="q" style="text-align:center"><div class="score">${qs} / ${Q.length}</div><p>${pc>=90?'ممتاز! أنت خبير طاقة.':pc>=70?'أحسنت! راجع الأسئلة التي أخطأت فيها.':'جيد، راجع أنواع الطاقة والقوانين ثم حاول مرة أخرى.'}</p><button class="btn" id="qAgain">أعد الاختبار</button></div>`;
+    $('#qAgain').onclick=qStart;return}
+  const q=Q[order[qi]];
+  $('#qBox').innerHTML=`<div class="q"><p class="mut">سؤال ${qi+1} من ${Q.length}<span class="tag">النتيجة ${qs}</span></p><h3>${q[0]}</h3><div class="opts">${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div><p class="fb" id="qFb"></p></div>`;
+  let done=false;
+  $('#qBox .opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||done)return;done=true;const ok=+b.dataset.j===q[2];if(ok)qs++;
+    $('#qBox').querySelectorAll('.opt').forEach((x,j)=>{if(j===q[2])x.classList.add('done');x.style.cursor='default'});
+    if(!ok){b.style.borderColor='var(--bad)';b.style.background='#e0413a1f'}
+    $('#qFb').innerHTML=(ok?'✔ صحيح! ':'✘ خطأ. ')+q[3]+` <button class="btn" id="qN" style="margin-top:8px;display:block">${qi+1<Q.length?'السؤال التالي':'عرض النتيجة'}</button>`;
+    $('#qN').onclick=()=>{qi++;qShow()}};
+}
+qStart();
+}
+</script>
+<a href="/#tools" id="aa-back" style="position:fixed;bottom:12px;left:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(11,42,91,.88);color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);direction:ltr"><span style="font-size:13px">&#9664;</span> Al Asem tools</a>
+</body></html>

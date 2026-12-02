@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Al Asem 4D Dictionary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Noto+Sans:wght@400;600&family=Noto+Naskh+Arabic:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly learner's dictionary, clear and calm, playful only in the visual layer
+   IDEA: a printed dictionary entry that unfolds into four layers plus a word's journey
+   PICTURE: the word card itself, with a large coloured plate for the visual layer
+   COLOUR and TYPE: white paper, deep sea-teal ink, coral accent; Literata headwords, Noto Sans body and IPA, Noto Naskh Arabic
+   LAYOUT: one column on phones; list of words, then a full card per word; scan button always at hand */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1a1c);--ink:light-dark(#13282b,#e6f0ef);--mute:light-dark(#5a6f72,#9fb4b6);
+--teal:light-dark(#0d4a52,#86d3ca);--sea:light-dark(#e6f3f1,#16302f);--line:light-dark(#d5e3e1,#24403f);
+--coral:#ff5a4e;--card:light-dark(#ffffff,#132527)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.hw{font-family:Literata,Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+button,input,label.btn{font:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer;font-weight:600;font-size:15px}
+.btn.solid{background:var(--teal);color:var(--bg)}
+.btn:focus-visible,.chip:focus-visible,.tile:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:var(--teal);color:var(--bg)}
+header.top .wrap{padding-top:28px;padding-bottom:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
+header.top h1{font-size:clamp(30px,6vw,46px)}
+header.top p{margin:6px 0 0;opacity:.85;max-width:56ch}
+header.top .btn{border-color:var(--bg);color:var(--bg)}
+header.top .btn.solid{background:var(--coral);border-color:var(--coral);color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 12px}
+.tools input{flex:1 1 220px;min-height:44px;font-size:16px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{min-height:38px;padding:0 14px;border-radius:19px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding-bottom:40px}
+.tile{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-align:left;cursor:pointer;min-height:64px}
+.tile .em{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:24px;flex:none}
+.tile b{font-family:Literata,serif;font-size:19px;display:block}
+.tile small{color:var(--mute);font-size:13px}
+.empty{color:var(--mute);padding:24px 0}
+/* card */
+.card{padding:20px 0 48px}
+.back{margin-bottom:12px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.hw{font-size:clamp(40px,9vw,60px)}
+.meta{color:var(--mute);margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.lv{background:var(--sea);color:var(--teal);font-weight:600;border-radius:6px;padding:1px 8px;font-size:14px}
+.ipa{font-size:17px;color:var(--ink)}
+.plate{width:clamp(84px,22vw,120px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(44px,12vw,64px);box-shadow:inset 0 -8px 0 rgba(0,0,0,.08)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:22px 0 0;padding-bottom:4px;scrollbar-width:none}
+.tabs .chip{flex:none}
+.panel{margin-top:16px;border-top:1.5px solid var(--line);padding-top:18px;min-height:260px}
+.panel h2{font-size:22px;margin-bottom:10px}
+.lead{font-size:19px;line-height:1.5;max-width:60ch}
+.ex{border-left:3px solid var(--coral);padding:4px 0 4px 14px;margin:10px 0;font-size:17px}
+.ex b{color:var(--teal)}
+.list{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.list span{background:var(--sea);border-radius:8px;padding:4px 10px;font-size:15px}
+.label{font-size:14px;color:var(--mute);margin:16px 0 4px;font-weight:600}
+.syl{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+.syl span{padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);font-size:22px;font-family:Literata,serif}
+.syl span.st{background:var(--coral);border-color:var(--coral);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.big{display:grid;place-items:center;padding:24px 0}
+.big .plate{width:min(260px,70vw);font-size:min(130px,34vw)}
+.float{animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.journey{list-style:none;margin:8px 0 0;padding:0;position:relative}
+.journey li{position:relative;padding:0 0 18px 34px;opacity:0;transform:translateY(8px);animation:step .5s forwards}
+.journey li::before{content:"";position:absolute;left:8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--c,var(--teal))}
+.journey li:not(:last-child)::after{content:"";position:absolute;left:14px;top:24px;bottom:2px;width:2px;background:var(--line)}
+.journey .f{font-family:Literata,serif;font-size:21px}
+.journey .l{color:var(--mute);font-size:14px}
+@keyframes step{to{opacity:1;transform:none}}
+.fact{background:var(--sea);border-radius:12px;padding:12px 14px;margin-top:8px}
+.lang{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.lang .code{font-weight:600;color:var(--mute);font-size:14px}
+.lang .tw{font-family:Literata,serif;font-size:22px}
+.lang .tw[lang=ar]{font-family:"Noto Naskh Arabic",serif;font-size:24px}
+.lang .n{grid-column:2/4;font-size:14px;color:var(--mute)}
+.tag{font-size:13px;border-radius:6px;padding:1px 8px;white-space:nowrap;font-weight:600}
+.t-c{background:#d8f0e4;color:#145c3a}.t-f{background:#ffe1dc;color:#9c2116}.t-l{background:#e3e0fb;color:#3c2f99}.t-s{background:#fff0c9;color:#7a5600}.t-x{background:var(--sea);color:var(--mute)}
+.legend{font-size:13px;color:var(--mute);margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 10px}
+.pager{display:flex;justify-content:space-between;gap:8px;margin-top:24px}
+.icon{width:20px;height:20px;flex:none}
+/* scanner */
+#scan{position:fixed;inset:0;background:#000;z-index:20;display:none}
+#scan.on{display:block}
+#scan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#scan .bar{position:absolute;left:0;right:0;top:0;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;background:linear-gradient(#000a,#0000)}
+#scan .bar .btn{border-color:#fff;color:#fff}
+#ar{position:absolute;width:min(300px,80vw);transform:translate(-50%,-110%);background:#fffffff2;color:#13282b;border-radius:18px;padding:14px;box-shadow:0 12px 40px #0008;display:none;transition:left .12s linear,top .12s linear}
+#ar.on{display:block}
+#ar .hw{font-size:34px}
+#ar .plate{width:70px;font-size:40px;float:right;margin-left:10px}
+#ar p{margin:6px 0 10px;font-size:15px}
+#ar .btn{border-color:#0d4a52;color:#0d4a52;min-height:40px}
+#ar .btn.solid{background:#0d4a52;color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:30;display:none;max-width:90vw}
+.toast.on{display:block}
+body.incard header.top p{display:none}body.incard header.top .wrap{padding-top:16px;padding-bottom:16px}body.incard header.top h1{font-size:24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(prefers-reduced-motion:reduce){.float{animation:none}.journey li{animation:none;opacity:1;transform:none}#ar{transition:none}}
+@media(max-width:600px){.head{grid-template-columns:minmax(0,1fr) auto}.lead{font-size:17px}}
+</style>
+
+<meta name="description" content="Twenty everyday English words, each in four layers: meaning, sound, picture and use in context.">
+<link rel="canonical" href="https://alasemai.com/tools/4d-dictionary.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Al Asem">
+<meta property="og:title" content="Al Asem 4D Dictionary · Al Asem"><meta property="og:description" content="Twenty everyday English words, each in four layers: meaning, sound, picture and use in context.">
+<meta property="og:url" content="https://alasemai.com/tools/4d-dictionary.html"><meta property="og:image" content="https://alasemai.com/tools/og/4d-dictionary.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div><h1>Al Asem 4D Dictionary</h1>
+  <p>Pilot of 20 common words. Each word has four layers (meaning, sound, visual, use in context), plus its origin and its neighbours in French, Spanish and Arabic.</p></div>
+  <div id="scanBtnBox"></div>
+</div></header>
+
+<main class="wrap">
+  <section id="home">
+    <div class="tools"><label class="sr" for="q">Search words</label><input id="q" type="search" placeholder="Search a word, e.g. coffee" autocomplete="off"></div>
+    <div class="chips" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section id="card" class="card" hidden></section>
+</main>
+
+<div id="scan" aria-hidden="true">
+  <video id="vid" playsinline muted></video>
+  <div class="bar"><span id="scanMsg">Point the camera at a code on the printed page</span><button class="btn" id="closeScan" type="button">Close</button></div>
+  <div id="ar"></div>
+</div>
+<input id="photo" class="sr" type="file" accept="image/*" capture="environment">
+<canvas id="cv" hidden></canvas>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+{
+const D = [{"w": "water", "pos": "noun", "lv": "A1", "uk": "ˈwɔːtə", "us": "ˈwɑːtər", "syl": ["wa", "ter"], "v": "💧", "vc": "#4fb3e8", "root": "g", "def": "The clear liquid that falls as rain and fills rivers and seas. People, animals and plants need it to live.", "ex": ["Can I have a glass of water, please?", "The water in the sea is very cold in winter."], "col": ["drink water", "a glass of water", "tap water", "hot / cold water"], "fam": ["waterfall", "underwater", "watery"], "or": [["Proto-Germanic", "*watōr", "before 500 BC"], ["Old English", "wæter", "c. 700"], ["English", "water", "today"]], "note": "One of the oldest words in English. It is related to German Wasser and Russian voda (vodka means “little water”).", "fr": ["eau", "x", ""], "es": ["agua", "x", ""], "ar": ["ماء", "x", ""]}, {"w": "house", "pos": "noun", "lv": "A1", "uk": "haʊs", "us": "haʊs", "syl": ["house"], "v": "🏠", "vc": "#f2a65a", "root": "g", "def": "A building where people live, usually one family.", "ex": ["We live in a small house near the beach.", "Come to my house after school."], "col": ["a big house", "move house", "at my house", "a house party"], "fam": ["household", "housework", "housing"], "or": [["Proto-Germanic", "*hūsą", "before 500 BC"], ["Old English", "hūs", "c. 700"], ["Middle English", "hous", "c. 1300"], ["English", "house", "today"]], "note": "Its cousins are German Haus and Dutch huis.", "fr": ["maison", "x", ""], "es": ["casa", "x", ""], "ar": ["بيت", "x", ""]}, {"w": "family", "pos": "noun", "lv": "A1", "uk": "ˈfæməli", "us": "ˈfæməli", "syl": ["fa", "mi", "ly"], "v": "👨‍👩‍👧", "vc": "#f4c34d", "root": "l", "def": "A group of people related to each other, such as parents, children, brothers and sisters.", "ex": ["I have a big family: three brothers and two sisters.", "My family eats dinner together every Friday."], "col": ["a big family", "a family member", "start a family", "family name"], "fam": ["familiar", "familiarity"], "or": [["Latin", "familia", "Roman times"], ["Old French", "famille", "c. 1200"], ["Middle English", "familie", "c. 1400"], ["English", "family", "today"]], "note": "In Latin, familia meant everyone living in one household, servants included.", "fr": ["famille", "c", ""], "es": ["familia", "c", ""], "ar": ["عائلة", "x", ""]}, {"w": "people", "pos": "noun (plural)", "lv": "A1", "uk": "ˈpiːpl", "us": "ˈpiːpl", "syl": ["peo", "ple"], "v": "👥", "vc": "#9b8cf0", "root": "l", "def": "Men, women and children; more than one person. People is the plural of person.", "ex": ["Many people speak English as a second language.", "There were about fifty people at the party."], "col": ["young people", "most people", "a lot of people", "local people"], "fam": ["popular", "population", "populate"], "or": [["Latin", "populus", "Roman times"], ["Old French", "pueple", "c. 1100"], ["Anglo-Norman", "people", "c. 1250"], ["English", "people", "today"]], "note": "Popular and population come from the same Latin word, populus.", "fr": ["peuple", "c", "Same root, but peuple means a nation. People in general is gens."], "es": ["pueblo", "c", "Same root, but pueblo means a nation or a village. People in general is gente."], "ar": ["ناس", "x", ""]}, {"w": "city", "pos": "noun", "lv": "A1", "uk": "ˈsɪti", "us": "ˈsɪti", "syl": ["ci", "ty"], "v": "🏙️", "vc": "#7a9cc6", "root": "l", "def": "A large, important town where many people live and work.", "ex": ["Muscat is the capital city of Oman.", "I prefer living in a city to living in a village."], "col": ["capital city", "city centre", "a big city", "city life"], "fam": ["citizen", "citizenship", "civil"], "or": [["Latin", "civitas", "Roman times"], ["Old French", "cité", "c. 1100"], ["Middle English", "cite", "c. 1250"], ["English", "city", "today"]], "note": "A citizen was first simply a person who lives in a city.", "fr": ["cité", "c", "Exists, but the everyday word is ville."], "es": ["ciudad", "c", ""], "ar": ["مدينة", "x", ""]}, {"w": "time", "pos": "noun", "lv": "A1", "uk": "taɪm", "us": "taɪm", "syl": ["time"], "v": "⏰", "vc": "#ef7f6b", "root": "g", "def": "What we measure in seconds, minutes, hours and years; also a particular moment, such as three o'clock.", "ex": ["What time is it?", "I don't have much free time this week."], "col": ["spend time", "on time", "free time", "have a good time"], "fam": ["timetable", "timing", "timely"], "or": [["Proto-Germanic", "*tīmô", "before 500 BC"], ["Old English", "tīma", "c. 700"], ["English", "time", "today"]], "note": "French temps and Spanish tiempo look similar but come from Latin tempus, a different root. Temporary and tempo come from tempus.", "fr": ["temps", "s", "Looks similar, but it is not related."], "es": ["tiempo", "s", "Looks similar, but it is not related."], "ar": ["وقت", "x", ""]}, {"w": "school", "pos": "noun", "lv": "A1", "uk": "skuːl", "us": "skuːl", "syl": ["school"], "v": "🏫", "vc": "#e86f8f", "root": "k", "def": "A place where children go to learn.", "ex": ["My son goes to school by bus.", "What did you learn at school today?"], "col": ["go to school", "primary / secondary school", "after school", "school uniform"], "fam": ["scholar", "scholarship", "schoolteacher"], "or": [["Greek", "skholē", "c. 400 BC"], ["Latin", "schola", "Roman times"], ["Old English", "scōl", "c. 900"], ["English", "school", "today"]], "note": "Surprise: the Greek word skholē meant free time, time to think and talk.", "fr": ["école", "c", ""], "es": ["escuela", "c", ""], "ar": ["مدرسة", "x", ""]}, {"w": "music", "pos": "noun", "lv": "A1", "uk": "ˈmjuːzɪk", "us": "ˈmjuːzɪk", "syl": ["mu", "sic"], "v": "🎵", "vc": "#b97ae6", "root": "k", "def": "Sounds arranged in a pleasant way, made by singing or playing instruments.", "ex": ["I listen to music on the way to work.", "She studies music at university."], "col": ["listen to music", "play music", "classical music", "pop music"], "fam": ["musical", "musician"], "or": [["Greek", "mousikē", "c. 400 BC"], ["Latin", "musica", "Roman times"], ["Old French", "musique", "c. 1200"], ["English", "music", "today"]], "note": "The Muses were nine Greek goddesses of the arts. Museum comes from them too.", "fr": ["musique", "c", ""], "es": ["música", "c", ""], "ar": ["موسيقى", "l", "Arabic borrowed it from Greek too."]}, {"w": "number", "pos": "noun", "lv": "A1", "uk": "ˈnʌmbə", "us": "ˈnʌmbər", "syl": ["num", "ber"], "v": "🔢", "vc": "#5fbfa8", "root": "l", "def": "A word or symbol such as 1, 2 or 3 that shows how many, or which one.", "ex": ["What's your phone number?", "A large number of students passed the exam."], "col": ["phone number", "a large number of", "number one", "odd / even number"], "fam": ["numerous", "numerical", "numeral"], "or": [["Latin", "numerus", "Roman times"], ["Old French", "nombre", "c. 1100"], ["Anglo-French", "numbre", "c. 1300"], ["English", "number", "today"]], "note": "The digits 0–9 are called Arabic numerals in English: they reached Europe through the Arab world.", "fr": ["nombre", "c", ""], "es": ["número", "c", ""], "ar": ["رقم", "x", ""]}, {"w": "change", "pos": "verb · noun", "lv": "A1", "uk": "tʃeɪndʒ", "us": "tʃeɪndʒ", "syl": ["change"], "v": "🔄", "vc": "#57b4d6", "root": "l", "def": "(verb) To become different, or to make something different. (noun) The act of becoming different; also coins.", "ex": ["I changed my phone number last month.", "Climate change affects every country."], "col": ["change your mind", "climate change", "make a change", "small change"], "fam": ["exchange", "changeable", "unchanged"], "or": [["Late Latin", "cambiare", "c. 400"], ["Old French", "changier", "c. 1100"], ["Middle English", "chaungen", "c. 1250"], ["English", "change", "today"]], "note": "Cambiare meant “to exchange”, which is still a meaning of change: you can change money.", "fr": ["changer", "c", ""], "es": ["cambiar", "c", ""], "ar": ["تغيير", "x", ""]}, {"w": "table", "pos": "noun", "lv": "A1", "uk": "ˈteɪbl", "us": "ˈteɪbl", "syl": ["ta", "ble"], "v": "🍽️", "vc": "#d9a066", "root": "l", "def": "A piece of furniture with a flat top on legs; also information arranged in rows and columns.", "ex": ["Please put the plates on the table.", "The results are shown in Table 2."], "col": ["set the table", "at the table", "kitchen table", "a table for two"], "fam": ["tablet", "timetable", "tabletop"], "or": [["Latin", "tabula", "Roman times"], ["Old French", "table", "c. 1100"], ["Middle English", "table", "c. 1200"], ["English", "table", "today"]], "note": "Tablet comes from the same Latin word: a small flat board for writing.", "fr": ["table", "c", "Same spelling, same meaning."], "es": ["tabla", "f", "Means a board or plank. A table is mesa."], "ar": ["طاولة", "l", "From Italian tavola, which comes from the same Latin tabula."]}, {"w": "animal", "pos": "noun", "lv": "A1", "uk": "ˈænɪml", "us": "ˈænɪml", "syl": ["a", "ni", "mal"], "v": "🐘", "vc": "#9cb07a", "root": "l", "def": "A living creature that can move and feel, such as a dog, a bird or a fish.", "ex": ["The elephant is the largest land animal.", "Do you have any animals at home?"], "col": ["wild animal", "farm animal", "animal lover"], "fam": ["animate", "animation"], "or": [["Latin", "anima (breath)", "Roman times"], ["Latin", "animal", "Roman times"], ["Old French", "animal", "c. 1200"], ["English", "animal", "today"]], "note": "Anima means breath, so an animal is “a thing that breathes”. Animation comes from the same word.", "fr": ["animal", "c", ""], "es": ["animal", "c", ""], "ar": ["حيوان", "x", ""]}, {"w": "problem", "pos": "noun", "lv": "A1", "uk": "ˈprɒbləm", "us": "ˈprɑːbləm", "syl": ["pro", "blem"], "v": "🧩", "vc": "#e0835c", "root": "k", "def": "A situation that causes difficulty, or a question that needs an answer.", "ex": ["Can you help me solve this maths problem?", "No problem, I'll do it now."], "col": ["solve a problem", "no problem", "a serious problem", "cause a problem"], "fam": ["problematic"], "or": [["Greek", "problēma", "c. 400 BC"], ["Latin", "problema", "Roman times"], ["Old French", "probleme", "c. 1300"], ["English", "problem", "today"]], "note": "In Greek, problēma meant something “thrown forward”: a question put in front of you.", "fr": ["problème", "c", ""], "es": ["problema", "c", ""], "ar": ["مشكلة", "x", ""]}, {"w": "give", "pos": "verb", "lv": "A1", "uk": "ɡɪv", "us": "ɡɪv", "syl": ["give"], "v": "🎁", "vc": "#e2577a", "root": "n", "def": "To let someone have something. Irregular: give – gave – given.", "ex": ["My teacher gave me a good book.", "Don't give up, you can do it!"], "col": ["give a gift", "give advice", "give up", "give someone a call"], "fam": ["gift", "forgive", "given"], "or": [["Proto-Germanic", "*gebaną", "before 500 BC"], ["Old English", "giefan", "c. 700"], ["Old Norse", "gefa", "Viking age, c. 900"], ["English", "give", "today"]], "note": "Old English said yiven, with a soft y sound. The Vikings' word gefa gave us the hard g.", "fr": ["donner", "x", ""], "es": ["dar", "x", ""], "ar": ["يعطي", "x", ""]}, {"w": "sky", "pos": "noun", "lv": "A1", "uk": "skaɪ", "us": "skaɪ", "syl": ["sky"], "v": "☁️", "vc": "#6fb7f0", "root": "n", "def": "The space above the earth where you see the sun, the moon, clouds and stars.", "ex": ["The sky is clear and blue today.", "At night you can see many stars in the sky."], "col": ["blue sky", "clear sky", "in the sky", "night sky"], "fam": ["skyline", "skyscraper"], "or": [["Old Norse", "ský (cloud)", "Viking age, c. 900"], ["Middle English", "skie", "c. 1250"], ["English", "sky", "today"]], "note": "The Vikings brought this word to England, where it first meant cloud. English already had heofon (heaven).", "fr": ["ciel", "x", ""], "es": ["cielo", "x", ""], "ar": ["سماء", "x", ""]}, {"w": "window", "pos": "noun", "lv": "A1", "uk": "ˈwɪndəʊ", "us": "ˈwɪndoʊ", "syl": ["win", "dow"], "v": "🪟", "vc": "#78c2c9", "root": "n", "def": "An opening in a wall or a car, usually with glass, that lets in light and air.", "ex": ["Can you open the window? It's hot.", "I like to sit by the window on the bus."], "col": ["open / close a window", "window seat", "shop window", "look out of the window"], "fam": ["windowsill", "window-shopping"], "or": [["Old Norse", "vindauga (wind + eye)", "Viking age, c. 900"], ["Middle English", "windoge", "c. 1200"], ["English", "window", "today"]], "note": "A window was a “wind-eye”: a hole in the roof that let in air and let out smoke.", "fr": ["fenêtre", "x", ""], "es": ["ventana", "x", "A different word, but also linked to wind (Latin ventus)."], "ar": ["نافذة", "x", ""]}, {"w": "library", "pos": "noun", "lv": "A1", "uk": "ˈlaɪbrəri", "us": "ˈlaɪbreri", "syl": ["li", "bra", "ry"], "v": "📚", "vc": "#c77d4f", "root": "l", "def": "A place with books that you can read or borrow.", "ex": ["I borrowed three books from the library.", "The university library opens at 8 a.m."], "col": ["public library", "school library", "borrow books from the library", "library card"], "fam": ["librarian"], "or": [["Latin", "liber (book)", "Roman times"], ["Latin", "librarium (bookcase)", "Roman times"], ["Old French", "librairie", "c. 1300"], ["English", "library", "today"]], "note": "A classic false friend for French and Spanish speakers.", "fr": ["librairie", "f", "Means bookshop. A library is bibliothèque."], "es": ["librería", "f", "Means bookshop. A library is biblioteca."], "ar": ["مكتبة", "x", "One Arabic word covers both library and bookshop."]}, {"w": "actually", "pos": "adverb", "lv": "A2", "uk": "ˈæktʃuəli", "us": "ˈæktʃuəli", "syl": ["ac", "tu", "al", "ly"], "v": "💡", "vc": "#f0c04a", "root": "l", "def": "In fact; really. We often use it to correct someone or to say something surprising.", "ex": ["I thought he was Omani, but actually he's from Jordan.", "Actually, I've changed my mind."], "col": ["Actually, …", "what actually happened", "actually quite good"], "fam": ["actual", "act", "action"], "or": [["Latin", "actualis (active)", "Roman times"], ["Old French", "actuel", "c. 1300"], ["Middle English", "actual", "c. 1350"], ["English", "actually", "today"]], "note": "A famous false friend: in French and Spanish the lookalike means now.", "fr": ["actuellement", "f", "Means currently. Actually is en fait."], "es": ["actualmente", "f", "Means currently. Actually is en realidad."], "ar": ["في الحقيقة", "x", ""]}, {"w": "coffee", "pos": "noun", "lv": "A1", "uk": "ˈkɒfi", "us": "ˈkɔːfi", "syl": ["cof", "fee"], "v": "☕", "vc": "#a8714a", "root": "a", "def": "A hot brown drink made from roasted, ground coffee beans.", "ex": ["Would you like a cup of coffee?", "I drink black coffee with no sugar."], "col": ["a cup of coffee", "make coffee", "black coffee", "coffee shop"], "fam": ["café", "caffeine"], "or": [["Arabic", "qahwa", "c. 1400"], ["Turkish", "kahve", "c. 1500"], ["Italian", "caffè", "c. 1570"], ["English", "coffee", "c. 1600 to today"]], "note": "The word travelled from Yemen and Arabia, through Istanbul and Venice, to London.", "fr": ["café", "l", ""], "es": ["café", "l", ""], "ar": ["قهوة", "l", "The original!"]}, {"w": "sugar", "pos": "noun", "lv": "A1", "uk": "ˈʃʊɡə", "us": "ˈʃʊɡər", "syl": ["su", "gar"], "v": "🍬", "vc": "#ee8fb4", "root": "a", "def": "A sweet white or brown substance used to make food and drinks sweet.", "ex": ["Do you take sugar in your tea?", "Too much sugar is bad for your teeth."], "col": ["brown sugar", "no sugar", "a spoonful of sugar", "sugar-free"], "fam": ["sugary", "sugar-free"], "or": [["Sanskrit", "śarkarā", "ancient India"], ["Persian", "shakar", "c. 500"], ["Arabic", "sukkar", "c. 700"], ["Medieval Latin", "succarum", "c. 1100"], ["Old French", "çucre", "c. 1200"], ["English", "sugar", "today"]], "note": "Spanish azúcar still carries the Arabic article: as-sukkar.", "fr": ["sucre", "l", ""], "es": ["azúcar", "l", "Keeps the Arabic article al- (as-sukkar)."], "ar": ["سكر", "l", "Arabic carried the word to Europe."]}];
+const ROOTS = {g:["Old English","#2f6fb0"],n:["Old Norse (Vikings)","#6b5bb0"],l:["Latin & French","#c2453a"],k:["Greek","#c98516"],a:["Arabic","#0f8a7a"]};
+const REL = {c:["Cognate","t-c"],f:["False friend","t-f"],l:["Shared loanword","t-l"],s:["Lookalike, unrelated","t-s"],x:["Different word","t-x"]};
+const LCOL = {"Proto-Germanic":"#2f6fb0","Old English":"#2f6fb0","Middle English":"#4d86c2","English":"#0d4a52","Old Norse":"#6b5bb0","Latin":"#c2453a","Late Latin":"#c2453a","Medieval Latin":"#c2453a","Old French":"#d9624f","Anglo-Norman":"#d9624f","Anglo-French":"#d9624f","Greek":"#c98516","Arabic":"#0f8a7a","Turkish":"#2f9a8e","Italian":"#7f9c2e","Persian":"#8a5a2b","Sanskrit":"#a0522d"};
+const TABS = [["meaning","Meaning"],["sound","Sound"],["visual","Visual"],["context","Use"],["origin","Origin"],["langs","Languages"]];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SPK = '<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const CAM = '<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 4 7.2 6H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.2L15 4H9zm3 4.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>';
+let filter = "all", tab = "meaning";
+
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)}
+function say(text, lang, rate){
+  try{const s=window.speechSynthesis;if(!s){toast("Audio is not available in this browser");return}
+    s.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=rate||0.9;
+    const vs=s.getVoices();const v=vs.find(x=>x.lang.replace("_","-")===lang)||vs.find(x=>x.lang.slice(0,2)===lang.slice(0,2));
+    if(v)u.voice=v;s.speak(u);
+  }catch(e){toast("Audio is not available here")}
+}
+try{speechSynthesis.getVoices()}catch(e){}
+
+/* ---- home ---- */
+function renderFilters(){
+  const counts={};D.forEach(d=>counts[d.root]=(counts[d.root]||0)+1);
+  const ff=D.filter(d=>[d.fr,d.es].some(x=>x[1]==="f")).length;
+  let h=`<button class="chip" data-f="all" aria-pressed="${filter==="all"}">All ${D.length}</button>`;
+  for(const k in ROOTS) if(counts[k]) h+=`<button class="chip" data-f="${k}" aria-pressed="${filter===k}"><i class="dot" style="background:${ROOTS[k][1]}"></i>${ROOTS[k][0]} ${counts[k]}</button>`;
+  h+=`<button class="chip" data-f="ff" aria-pressed="${filter==="ff"}"><i class="dot" style="background:var(--coral)"></i>False friends ${ff}</button>`;
+  $("#filters").innerHTML=h;
+}
+function renderGrid(){
+  const q=$("#q").value.trim().toLowerCase();
+  const list=D.filter(d=>(filter==="all"||d.root===filter||(filter==="ff"&&[d.fr,d.es].some(x=>x[1]==="f")))&&(!q||d.w.includes(q)||d.def.toLowerCase().includes(q)||[d.fr[0],d.es[0],d.ar[0]].some(x=>x.toLowerCase().includes(q))));
+  $("#grid").innerHTML=list.length?list.map(d=>`<button class="tile" data-w="${d.w}"><span class="em" style="background:${d.vc}33">${d.v}</span><span><b>${d.w}</b><small>${esc(d.pos)} · ${d.lv}</small></span></button>`).join(""):`<p class="empty">No word matches “${esc(q)}”. The pilot has 20 words; the full dictionary will have 1000.</p>`;
+}
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filter=b.dataset.f;renderFilters();renderGrid()});
+$("#q").addEventListener("input",renderGrid);
+$("#grid").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(b){tab="meaning";location.hash=b.dataset.w}});
+
+/* ---- card ---- */
+function panel(d){
+  const hl=(s)=>esc(s).replace(new RegExp("\\b("+d.w+"\\w*)","i"),"<b>$1</b>");
+  if(tab==="meaning") return `<h2>Meaning</h2><p class="lead">${esc(d.def)}</p><p class="label">Part of speech · level</p><p>${esc(d.pos)} · CEFR ${d.lv}</p>`;
+  if(tab==="sound"){const st=0;return `<h2>Sound</h2><p class="label">Syllables (stress in coral)</p><div class="syl">${d.syl.map((s,i)=>`<span class="${i===st?"st":""}">${esc(s)}</span>`).join("")}</div>
+    <p class="label">British /${esc(d.uk)}/ · American /${esc(d.us)}/</p>
+    <div class="row"><button class="btn solid" data-say="en-GB">${SPK}British</button><button class="btn" data-say="en-US">${SPK}American</button><button class="btn" data-say="slow">${SPK}Slowly</button></div>
+    <p class="label">Example aloud</p><button class="btn" data-sayx="0">${SPK}Hear the example</button>`}
+  if(tab==="visual") return `<h2>Visual</h2><div class="big"><div class="plate float" style="background:${d.vc}">${d.v}</div></div><p class="lead" style="text-align:center;margin:0 auto">${esc(d.w)}: ${esc(d.def.split(/[.;]/)[0])}.</p>`;
+  if(tab==="context") return `<h2>Use in context</h2>${d.ex.map((x,i)=>`<p class="ex">${hl(x)} <button class="btn" style="min-height:36px;padding:0 10px;border:0" data-sayx="${i}" aria-label="Hear example ${i+1}">${SPK}</button></p>`).join("")}
+    <p class="label">Common collocations</p><div class="list">${d.col.map(c=>`<span>${esc(c)}</span>`).join("")}</div>
+    <p class="label">Word family</p><div class="list">${d.fam.map(c=>`<span>${esc(c)}</span>`).join("")}</div>`;
+  if(tab==="origin") return `<h2>The word's journey</h2><ol class="journey" id="jr">${d.or.map((s,i)=>`<li style="animation-delay:${i*0.55}s;--c:${LCOL[s[0]]||"#0d4a52"}"><div class="f">${esc(s[1])}</div><div class="l">${esc(s[0])} · ${esc(s[2])}</div></li>`).join("")}</ol>
+    <p class="fact">${esc(d.note)}</p><div class="row" style="margin-top:14px"><button class="btn" id="replay" type="button">Replay journey</button></div>`;
+  if(tab==="langs"){const L=[["FR","fr","fr-FR","French"],["ES","es","es-ES","Spanish"],["AR","ar","ar-SA","Arabic"]];
+    return `<h2>Neighbours in other languages</h2>${L.map(([c,k,lg,nm])=>{const t=d[k];return `<div class="lang"><span class="code" title="${nm}">${c}</span><span class="tw" ${k==="ar"?'lang="ar" dir="rtl"':`lang="${k}"`}>${esc(t[0])}</span><button class="btn" style="min-height:40px;padding:0 10px" data-sayl="${lg}" data-t="${esc(t[0])}" aria-label="Hear ${nm}">${SPK}</button><span class="n"><span class="tag ${REL[t[1]][1]}">${REL[t[1]][0]}</span> ${esc(t[2])}</span></div>`}).join("")}
+    <div class="legend">${Object.values(REL).map(r=>`<span class="tag ${r[1]}">${r[0]}</span>`).join("")}</div>`}
+  return "";
+}
+function renderCard(d){
+  const i=D.indexOf(d),p=D[(i+D.length-1)%D.length],n=D[(i+1)%D.length];
+  $("#card").innerHTML=`<button class="btn back" id="back" type="button">← All words</button>
+  <div class="head"><div><div class="hw">${d.w}</div><div class="meta"><span class="ipa">/${esc(d.uk)}/</span><span>${esc(d.pos)}</span><span class="lv">${d.lv}</span><span><i class="dot" style="background:${ROOTS[d.root][1]}"></i> ${ROOTS[d.root][0]}</span></div>
+  <div class="row" style="margin-top:12px"><button class="btn solid" data-say="en-GB" type="button">${SPK}Hear it</button></div></div>
+  <div class="plate" style="background:${d.vc}">${d.v}</div></div>
+  <div class="tabs" role="tablist">${TABS.map(([k,t])=>`<button class="chip" role="tab" data-tab="${k}" aria-pressed="${tab===k}" aria-selected="${tab===k}">${t}</button>`).join("")}</div>
+  <div class="panel" role="tabpanel">${panel(d)}</div>
+  <div class="pager"><button class="btn" data-go="${p.w}" type="button">← ${p.w}</button><button class="btn" data-go="${n.w}" type="button">${n.w} →</button></div>`;
+}
+$("#card").addEventListener("click",e=>{
+  const d=D.find(x=>x.w===location.hash.slice(1));if(!d)return;const b=e.target.closest("button");if(!b)return;
+  if(b.id==="back"){location.hash="";return}
+  if(b.dataset.tab){tab=b.dataset.tab;renderCard(d);return}
+  if(b.dataset.go){location.hash=b.dataset.go;return}
+  if(b.id==="replay"){const j=$("#jr");const h=j.innerHTML;j.innerHTML="";requestAnimationFrame(()=>j.innerHTML=h);return}
+  if(b.dataset.say){b.dataset.say==="slow"?say(d.w,"en-GB",0.5):say(d.w,b.dataset.say);return}
+  if(b.dataset.sayx){say(d.ex[+b.dataset.sayx],"en-GB",0.9);return}
+  if(b.dataset.sayl){say(b.dataset.t,b.dataset.sayl,0.85)}
+});
+
+function route(){
+  const d=D.find(x=>x.w===decodeURIComponent(location.hash.slice(1)).toLowerCase());
+  $("#home").hidden=!!d;$("#card").hidden=!d;document.body.classList.toggle("incard",!!d);
+  if(d){renderCard(d);window.scrollTo(0,0)}else{renderFilters();renderGrid()}
+}
+window.addEventListener("hashchange",route);
+
+/* ---- scanning ---- */
+function wordFrom(text){const t=String(text||"");const m=t.match(/#([a-z]+)\s*$/i)||t.match(/AL4D:([a-z]+)/i);if(!m)return null;return D.find(x=>x.w===m[1].toLowerCase())||null}
+function decodeCanvas(cv){if(!window.jsQR)return null;const c=cv.getContext("2d",{willReadFrequently:true});const im=c.getImageData(0,0,cv.width,cv.height);const r=jsQR(im.data,im.width,im.height,{inversionAttempts:"dontInvert"});return r}
+const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+const canLive=!inFrame&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+$("#scanBtnBox").innerHTML=canLive?`<button class="btn solid" id="liveBtn" type="button">${CAM}Scan the page</button>`:`<label class="btn solid" for="photo">${CAM}Scan the page</label>`;
+
+/* photo mode: works inside the Claude app */
+$("#photo").addEventListener("change",async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
+  try{const bmp=await createImageBitmap(f);const k=Math.min(1,1400/Math.max(bmp.width,bmp.height));const cv=$("#cv");cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);cv.getContext("2d").drawImage(bmp,0,0,cv.width,cv.height);
+    let txt=null;
+    if("BarcodeDetector" in window){try{const r=await new BarcodeDetector({formats:["qr_code"]}).detect(cv);if(r[0])txt=r[0].rawValue}catch(_){}}
+    if(!txt){const r=decodeCanvas(cv);if(r)txt=r.data}
+    const d=wordFrom(txt);
+    if(d){tab="visual";location.hash=d.w;toast("Found: "+d.w)}else toast(txt?"That code is not from this dictionary":"No code found. Try a closer, sharper photo of one code.");
+  }catch(err){toast("Could not read that photo")}
+});
+
+/* live mode: works when the page is opened directly in the phone browser (https) */
+let stream=null,raf=0,lastSeen=0,cur=null,busy=false,det=null;
+async function startLive(){
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false})}catch(e){toast("Camera blocked. Use a photo instead.");$("#photo").click();return}
+  const v=$("#vid");v.srcObject=stream;await v.play().catch(()=>{});$("#scan").classList.add("on");
+  if("BarcodeDetector" in window){try{det=new BarcodeDetector({formats:["qr_code"]})}catch(_){det=null}}
+  loop();
+}
+function stopLive(){cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$("#scan").classList.remove("on");$("#ar").classList.remove("on");cur=null}
+function place(cx,cy){const v=$("#vid"),W=v.clientWidth,H=v.clientHeight,vw=v.videoWidth,vh=v.videoHeight;const s=Math.max(W/vw,H/vh);const x=cx*s+(W-vw*s)/2,y=cy*s+(H-vh*s)/2;const a=$("#ar");a.style.left=Math.max(150,Math.min(W-150,x))+"px";a.style.top=Math.max(a.offsetHeight+70,y)+"px"}
+function showAR(d){if(cur===d)return;cur=d;$("#ar").innerHTML=`<div class="plate float" style="background:${d.vc}">${d.v}</div><div class="hw">${d.w}</div><div style="color:#5a6f72">/${esc(d.uk)}/ · ${esc(d.pos)} · ${d.lv}</div><p>${esc(d.def)}</p><div class="row"><button class="btn solid" data-ar="say" type="button">${SPK}Hear</button><button class="btn" data-ar="open" type="button">Open all layers</button></div>`;$("#ar").classList.add("on")}
+$("#ar").addEventListener("click",e=>{const b=e.target.closest("[data-ar]");if(!b||!cur)return;if(b.dataset.ar==="say")say(cur.w,"en-GB");else{const w=cur.w;stopLive();tab="meaning";location.hash=w}});
+async function loop(){
+  raf=requestAnimationFrame(loop);const v=$("#vid");if(busy||v.readyState<2)return;busy=true;
+  try{let hit=null,cx=0,cy=0;
+    if(det){const r=await det.detect(v);if(r[0]){hit=r[0].rawValue;const p=r[0].cornerPoints;cx=p.reduce((a,q)=>a+q.x,0)/p.length;cy=Math.min(...p.map(q=>q.y))}}
+    else{const cv=$("#cv"),k=Math.min(1,640/v.videoWidth);cv.width=Math.round(v.videoWidth*k);cv.height=Math.round(v.videoHeight*k);cv.getContext("2d").drawImage(v,0,0,cv.width,cv.height);const r=decodeCanvas(cv);if(r){hit=r.data;const L=r.location;cx=(L.topLeftCorner.x+L.topRightCorner.x)/2/k;cy=Math.min(L.topLeftCorner.y,L.topRightCorner.y)/k}}
+    const d=wordFrom(hit);
+    if(d){lastSeen=performance.now();showAR(d);place(cx,cy);$("#scanMsg").textContent="Found: "+d.w}
+    else if(cur&&performance.now()-lastSeen>1500){$("#ar").classList.remove("on");cur=null;$("#scanMsg").textContent="Point the camera at a code on the printed page"}
+  }catch(_){}
+  busy=false;
+}
+if(canLive)$("#liveBtn").addEventListener("click",startLive);
+$("#closeScan").addEventListener("click",stopLive);
+
+route();
+}
+</script>
+<a href="/#tools" id="aa-back" style="position:fixed;bottom:12px;left:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(11,42,91,.88);color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);direction:ltr"><span style="font-size:13px">&#9664;</span> Al Asem tools</a>
+</body>
+</html>

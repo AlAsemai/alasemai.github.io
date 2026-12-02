@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bone Mnemonics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, calm, a little cinematic — like a reel on an X-ray light box
+   IDEA: a radiograph viewer; each word of a mnemonic lights one bone
+   PICTURE: glowing schematic X-ray of the region, labels on leader lines
+   COLOUR and TYPE: deep film-black blue, pale bone glow, one coral accent; Outfit + Inter
+   LAYOUT: phone-first column: region chips, headline, mnemonic, film, info card, controls */
+:root{color-scheme:dark;--bg:#08101c;--ink:#eaf2ff;--mut:#9fb3cc;--acc:#e0754f;--acc2:#ffb08a;--bone:rgba(196,222,255,.14);--edge:rgba(210,232,255,.7)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 70% at 50% 25%,#16273f 0,#08101c 65%) fixed,#08101c;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.app{max-width:620px;margin:0 auto;padding:12px 14px 28px;display:flex;flex-direction:column;gap:10px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#cfe0f5;font:600 13px Inter,sans-serif;cursor:pointer}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.head{text-align:center;font:800 clamp(22px,6vw,30px)/1.1 Outfit,sans-serif;margin:4px 0 0}.head span{color:#f08a5d}
+.mn{text-align:center;font:700 clamp(19px,5.4vw,27px)/1.4 Outfit,sans-serif;min-height:2.9em;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:0 .3em}
+.wd{opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;color:#fff}
+.wd.on{opacity:1;transform:none}.wd.past{color:#d6e2f2}
+.cap{background:var(--acc);color:#fff;border-radius:4px;padding:0 .1em;margin-right:1px}
+.stage{display:flex;justify-content:center;touch-action:manipulation}
+#sv{width:100%;max-height:58vh;display:block;overflow:hidden}
+.bone{fill:var(--bone);stroke:var(--edge);stroke-width:1.1;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .35s,stroke .35s}
+.bone.ln{fill:none;stroke:rgba(200,228,255,.58);stroke-linecap:round;vector-effect:none}
+.bone.dash{stroke-dasharray:4 3}
+.bone.hl{fill:rgba(224,117,79,.5);stroke:var(--acc2)}.bone.ln.hl{stroke:rgba(224,117,79,.8)}
+.bone.cur{fill:rgba(244,134,90,.9);stroke:#ffd2b8}.bone.ln.cur{stroke:#f4865a}
+.bone.ok{fill:rgba(70,200,120,.75);stroke:#a6ffc6}.bone.ln.ok{stroke:#46c878}
+.bone.bad{fill:rgba(230,70,70,.7);stroke:#ffb0b0}.bone.ln.bad{stroke:#e64646}
+.hole{fill:#050a13;stroke:rgba(205,230,255,.3);stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}
+.deco{fill:none;stroke:rgba(205,230,255,.28);stroke-dasharray:4 3;vector-effect:non-scaling-stroke;pointer-events:none}
+.dtxt{fill:var(--mut);pointer-events:none}
+.lbl rect{fill:var(--acc)}.lbl.cur rect{fill:#f4865a}.lbl text{fill:#fff;font-family:Inter,sans-serif;font-weight:600}
+.lead{stroke:#f6a585;stroke-width:1.2;vector-effect:non-scaling-stroke}.dot{fill:#fff}
+.lbl.ok rect{fill:#2f9e5f}.lbl.bad rect{fill:#c94040}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;min-height:76px}
+.card b{font:700 18px Outfit,sans-serif;display:block}.card p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.ctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.btn{min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc)}
+.btn:focus-visible,.tab:focus-visible,.seg button:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.seg{display:flex;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:3px}
+.seg button{min-height:40px;padding:0 14px;border:0;border-radius:9px;background:none;color:#cfe0f5;font:600 14px Inter,sans-serif;cursor:pointer}
+.seg button.on{background:rgba(255,255,255,.14);color:#fff}
+.snd{min-height:44px;padding:0 14px}.vsel{min-height:44px;max-width:170px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:#13213a;color:var(--ink);font:14px Inter,sans-serif;padding:0 8px}
+.dots{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.18)}.dots i.on{background:var(--acc)}
+.foot{color:var(--mut);font-size:13px;text-align:center}
+@media (prefers-reduced-motion:reduce){.wd,.bone{transition:none}}
+</style>
+
+<meta name="description" content="Learn bone names and positions with one memorable sentence per region and animated diagrams.">
+<link rel="canonical" href="https://alasemai.com/tools/bone-mnemonics.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Al Asem">
+<meta property="og:title" content="Bone Mnemonics · Al Asem"><meta property="og:description" content="Learn bone names and positions with one memorable sentence per region and animated diagrams.">
+<meta property="og:url" content="https://alasemai.com/tools/bone-mnemonics.html"><meta property="og:image" content="https://alasemai.com/tools/og/bone-mnemonics.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg">
+</head>
+<body>
+<div class="app">
+  <nav class="tabs" id="tabs" aria-label="Body region"></nav>
+  <h1 class="head" id="head"></h1>
+  <div class="mn" id="mn" aria-live="polite"></div>
+  <div class="stage"><svg id="sv" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic X-ray diagram"></svg></div>
+  <div class="dots" id="dots"></div>
+  <div class="card" id="card"><b id="cn"></b><p id="cp"></p></div>
+  <div class="ctl">
+    <button class="btn" id="prev" aria-label="Previous word">◀ Back</button>
+    <button class="btn pri" id="play">Play</button>
+    <button class="btn" id="next" aria-label="Next word">Next ▶</button>
+    <button class="btn" id="all">Show all</button>
+  </div>
+  <div class="row">
+    <div class="seg" id="seg"><button data-m="learn" class="on">Learn</button><button data-m="explore">Explore</button><button data-m="quiz">Quiz</button></div>
+    <div class="row" style="gap:6px"><select id="vsel" class="vsel" hidden aria-label="Choose voice"></select><button class="btn snd" id="snd" aria-pressed="false">Voice: off</button></div>
+  </div>
+  <p class="foot">Schematic diagrams for memorising names and positions — not drawn to scale.</p>
+</div>
+<script>
+{
+/* ---------- drawing helpers ---------- */
+const A=(t,n)=>` data-t="${t}" data-n="${n}"`;
+const E=(cx,cy,rx,ry,t,n,r=0,c='')=>`<ellipse class="bone ${c}" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"${r?` transform="rotate(${r} ${cx} ${cy})"`:''}${A(t,n)}/>`;
+const P=(d,t,n,c='')=>`<path class="bone ${c}" d="${d}"${A(t,n)}/>`;
+const L=(x1,y1,x2,y2,w,t,n)=>`<path class="bone ln" d="M${x1},${y1} L${x2},${y2}" stroke-width="${w}"${A(t,n)}/>`;
+const C=(d,w,t,n)=>`<path class="bone ln" d="${d}" stroke-width="${w}"${A(t,n)}/>`;
+const R=(x,y,w,h,t,n)=>`<rect class="bone" x="${x}" y="${y}" width="${w}" height="${h}" rx="2.5"${A(t,n)}/>`;
+const H=(cx,cy,rx,ry,r=0)=>`<ellipse class="hole" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"${r?` transform="rotate(${r} ${cx} ${cy})"`:''}/>`;
+const T=(x,y,s,txt,a='middle')=>`<text class="dtxt" x="${x}" y="${y}" font-size="${s}" text-anchor="${a}">${txt}</text>`;
+
+/* ---------- diagrams ---------- */
+function hand(){
+  let s=P('M140,520 L142,360 C142,345 150,338 160,338 C170,338 176,345 176,358 L174,520 Z','ulna','Ulna');
+  s+=P('M188,520 L190,365 C190,345 200,336 225,334 C250,333 268,338 272,350 L262,372 C255,380 250,400 248,520 Z','radius','Radius');
+  const mc=[[272,282,305,228],[232,268,240,160],[200,256,203,150],[172,264,168,158],[158,272,135,175]];
+  mc.forEach((m,i)=>s+=L(...m,i?12:13,'metacarpals',`Metacarpal ${i+1}`));
+  const ph=[[[308,222,330,182],[332,177,345,150]],[[241,154,245,105],[246,99,248,72],[248,66,249,50]],[[203,144,204,90],[204,84,205,55],[205,49,205,30]],[[167,152,162,100],[161,94,158,65],[158,59,157,42]],[[134,169,122,128],[121,122,115,98],[114,92,111,78]]];
+  ph.forEach(f=>f.forEach((p,j)=>s+=L(...p,10-j*1.5,'phalanges','Phalanx')));
+  s+=E(248,318,24,15,'scaphoid','Scaphoid',-25)+E(205,322,19,16,'lunate','Lunate')+E(167,316,17,14,'triquetrum','Triquetrum',20)
+   +E(165,284,18,20,'hamate','Hamate')+E(200,280,17,24,'capitate','Capitate')+E(232,286,13,16,'trapezoid','Trapezoid')+E(262,296,16,17,'trapezium','Trapezium',-30)
+   +E(149,306,9,9,'pisiform','Pisiform');
+  return s+T(210,510,11,'Radius &amp; ulna below · thumb on the right');
+}
+function foot(){
+  let s='';
+  const mt=[[158,262,150,170,16],[186,265,180,160,12],[210,268,205,165,12],[240,302,228,175,12],[258,308,252,190,12]];
+  mt.forEach((m,i)=>s+=L(...m,'metatarsals',`Metatarsal ${i+1}`));
+  const ph=[[[150,163,146,120],[146,114,145,88]],[[180,153,177,120],[177,115,176,98],[176,93,175,82]],[[205,158,203,128],[203,123,202,108],[202,103,202,93]],[[228,168,226,140],[226,135,225,122],[225,117,225,108]],[[252,183,250,160],[250,155,249,144],[249,139,249,131]]];
+  ph.forEach((f,i)=>f.forEach((p,j)=>s+=L(...p,(i?9:13)-j*1.5,'phalanges','Phalanx')));
+  s+=E(225,432,38,50,'calcaneus','Calcaneus')+E(200,365,35,30,'talus','Talus')+E(245,330,22,28,'cuboid','Cuboid')
+   +E(180,315,30,13,'navicular','Navicular',-10)+E(160,285,13,20,'medcun','Medial cuneiform')+E(186,283,11,15,'intcun','Intermediate cuneiform')+E(210,288,12,17,'latcun','Lateral cuneiform');
+  return s+T(205,500,11,'Right foot from above · big toe on the left');
+}
+function skullLat(){
+  let s=P('M95,225 C80,170 95,100 190,58 L178,140 L165,210 L120,215 Z','frontal cranial','Frontal')
+   +P('M190,58 C230,50 280,60 310,90 L325,180 L300,215 C270,175 210,170 165,210 L178,140 Z','parietal cranial','Parietal')
+   +P('M310,90 C342,120 357,170 352,215 C347,252 322,278 292,282 L300,215 L325,180 Z','occipital cranial','Occipital')
+   +P('M165,210 C210,170 270,175 300,215 L292,278 L262,284 L245,268 L205,262 L170,250 Z','temporal cranial','Temporal')
+   +P('M120,215 L165,210 L170,250 L135,255 Z','sphenoid cranial','Sphenoid (greater wing)')
+   +P('M76,290 L118,286 L142,292 L198,300 L196,322 L150,334 L92,340 L74,316 Z','face','Maxilla')
+   +P('M120,262 L178,262 L240,258 L240,268 L180,282 L142,292 L118,286 Z','face','Zygomatic')
+   +P('M92,345 L150,340 L198,330 L208,272 L222,268 L232,276 L224,345 C218,380 170,392 138,388 L104,382 C90,374 86,360 92,345 Z','face','Mandible')
+   +P('M90,240 L72,282 L82,286 L100,250 Z','face','Nasal')
+   +H(106,252,18,22)+H(262,240,8,9)
+   +E(111,250,7,9,'ethmoid cranial','Ethmoid (orbital plate)')+E(99,263,4.5,5.5,'face','Lacrimal');
+  return s+T(205,415,11,'Left side view · face on the left');
+}
+function skullAnt(){
+  let s=P('M90,185 C80,70 320,70 310,185 L292,198 C272,166 228,166 212,182 L188,182 C172,166 128,166 108,198 Z','cranium','Frontal (cranial)')
+   +P('M134,242 L182,236 L182,314 L218,314 L218,236 L266,242 L270,282 L256,322 L144,322 L130,282 Z','maxilla','Maxilla')
+   +H(150,207,36,32)+H(250,207,36,32)
+   +P('M182,240 C164,270 164,300 184,312 L216,312 C236,300 236,270 218,240 Z','','','hole').replace('class="bone hole"','class="hole"')
+   +P('M188,180 L212,180 L217,234 L183,234 Z','nasal','Nasal')
+   +R(197,256,6,54,'vomer','Vomer')
+   +E(183,291,8,5.5,'conchae','Inferior nasal concha')+E(217,291,8,5.5,'conchae','Inferior nasal concha')
+   +E(174,205,6,11,'ethmoidF','Ethmoid')+E(226,205,6,11,'ethmoidF','Ethmoid')
+   +E(170,228,5,6,'lacrimal','Lacrimal')+E(230,228,5,6,'lacrimal','Lacrimal')
+   +E(140,196,12,9,'sphenoidF','Sphenoid')+E(260,196,12,9,'sphenoidF','Sphenoid')
+   +P('M92,225 L126,232 L136,266 L106,272 L88,250 Z','zygomatic','Zygomatic')+P('M308,225 L274,232 L264,266 L294,272 L312,250 Z','zygomatic','Zygomatic')
+   +P('M186,313 L214,313 L214,320 L186,320 Z','palatine','Palatine (behind, in the hard palate)','dash')
+   +P('M108,262 L128,264 L146,332 L254,332 L272,264 L292,262 L300,332 C292,392 242,420 200,420 C158,420 108,392 100,332 Z','mandible','Mandible');
+  for(let i=0;i<10;i++)s+=`<rect class="hole" x="${152+i*10}" y="323" width="7" height="12" rx="2"/>`;
+  return s+T(200,438,11,'Front view');
+}
+function spine(){
+  const x=y=>y<125?200-10*Math.sin(Math.PI*(y-30)/95):y<318?200+16*Math.sin(Math.PI*(y-125)/193):200-14*Math.sin(Math.PI*Math.min(1,(y-318)/100));
+  let y=30,s='';
+  [['cervical','C',7,11,24],['thoracic','T',12,13,30],['lumbar','L',5,17,40]].forEach(([t,k,n,h,w])=>{
+    for(let i=1;i<=n;i++){const c=x(y+h/2),nm=k+i+(k=='C'&&i==1?' (atlas)':k=='C'&&i==2?' (axis)':'');
+      s+=L(c+w/2-2,y+h*.35,c+w/2+w*.45,y+h*.95,k=='L'?6:4,t,nm)+R(c-w/2,y,w,h,t,nm);y+=h+2.5;}
+  });
+  const c=x(y);
+  s+=P(`M${c-24},${y+2} L${c+22},${y+2} C${c+30},${y+25} ${c+28},${y+45} ${c+14},${y+60} L${c+4},${y+62} C${c-8},${y+45} ${c-18},${y+25} ${c-24},${y+2} Z`,'sacrum','Sacrum');
+  [[4,68,4],[1,75,3.5],[-3,81,3],[-7,86,2.5]].forEach(([dx,dy,r])=>s+=E(c+dx,y+dy,r,r,'coccyx','Coccyx'));
+  return s+T(110,470,11,'Side view','middle')+T(110,486,11,'front ← → back','middle');
+}
+function ear(){
+  return `<ellipse class="deco" cx="70" cy="150" rx="10" ry="80"/>`+T(70,250,12,'Eardrum')
+   +P('M95,95 C95,70 135,68 140,92 C143,108 132,122 122,126 L150,230 L142,232 L108,128 C98,122 95,110 95,95 Z','malleus','Malleus')
+   +P('M150,95 C160,75 200,78 205,100 L265,95 L267,103 L210,118 L238,200 L230,204 L190,128 C165,128 148,115 150,95 Z','incus','Incus')
+   +P('M236,200 L252,203 L325,228 C335,232 338,246 330,252 L300,258 L250,222 L236,212 Z','stapes','Stapes')+H(292,234,17,6,22)
+   +E(322,254,22,6,'stapes','Stapes (footplate)',20)
+   +T(330,278,12,'Oval window');
+}
+function skeleton(){
+  const side=()=>{
+    let s=P('M128,152 L162,162 L156,238 L138,212 Z','scapula shoulder','Scapula');
+    [[166,30],[176,40],[187,48],[199,54],[212,58],[225,60],[238,61]].forEach(([y,h],i)=>s+=C(`M191,${y} Q${200-h},${y+2} ${200-h},${y-18}`,4,'ribs rib-true',`Rib ${i+1} (true)`));
+    [[190,250,60],[186,260,58],[181,270,55]].forEach(([sx,y,h],i)=>s+=C(`M${sx},${y} Q${200-h},${y+4} ${200-h},${y-18}`,4,'ribs rib-false',`Rib ${i+8} (false)`));
+    [[282,50],[290,44]].forEach(([y,h],i)=>s+=C(`M${200-h+18},${y} Q${200-h},${y-2} ${200-h+2},${y-18}`,4,'ribs rib-float',`Rib ${i+11} (floating)`));
+    s+=C('M190,156 C175,148 150,158 128,150',7,'clavicle shoulder','Clavicle');
+    s+=E(132,166,12,12,'humerus arm','Humerus')+L(130,172,112,318,12,'humerus arm','Humerus');
+    s+=L(104,328,94,450,7,'radius arm','Radius')+L(118,326,110,450,7,'ulna arm','Ulna');
+    [[93,460],[99,460],[105,460],[111,460],[94,469],[100,469],[106,469],[112,469]].forEach(([x,y])=>s+=E(x,y,3.4,3.4,'carpals arm','Carpals'));
+    s+=L(90,474,80,498,3,'metacarpals arm','Metacarpals');
+    for(let i=0;i<4;i++)s+=L(96+i*5.5,476,92+i*8,510,3,'metacarpals arm','Metacarpals');
+    s+=L(79,501,75,512,2.6,'hphal arm','Phalanges (hand)')+L(74,515,71,524,2.4,'hphal arm','Phalanges (hand)');
+    for(let i=0;i<4;i++){const x=92+i*8;[[513,526],[529,539],[542,549]].forEach(([a,b],j)=>s+=L(x-j*.4,a,x-j*.4-.4,b,2.6-j*.4,'hphal arm','Phalanges (hand)'));}
+    s+=P('M192,350 C170,326 132,330 126,356 C124,378 140,392 160,396 L184,378 Z','hip ilium','Ilium (hip bone)')
+     +P('M146,392 L162,396 L168,414 L160,428 L146,420 Z','hip ischium','Ischium (hip bone)')
+     +P('M162,396 L194,400 L194,414 L168,414 Z','hip pubis','Pubis (hip bone)');
+    s+=E(160,402,11,11,'femur leg','Femur')+L(160,404,146,422,9,'femur leg','Femur')+L(146,420,168,598,14,'femur leg','Femur');
+    s+=E(170,610,9,12,'patella leg','Patella')+L(154,630,156,770,5,'fibula leg','Fibula')+L(172,626,172,772,12,'tibia leg','Tibia');
+    s+=E(166,784,15,8,'tarsals leg','Tarsals');
+    for(let i=0;i<5;i++){const a=180-i*6,b=184-i*8;s+=L(a,791,b,806,2.6,'metatarsals leg','Metatarsals')+L(b,810,b+.3,820,2.2,'fphal leg','Phalanges (foot)');}
+    return s;
+  };
+  let c='';
+  for(let i=0;i<7;i++)c+=R(194,113+i*6,12,5,'spine cervical','Cervical vertebra');
+  for(let i=0;i<12;i++)c+=R(193,160+i*10,14,9,'spine thoracic','Thoracic vertebra');
+  for(let i=0;i<5;i++)c+=R(190,283+i*12,20,11,'spine lumbar','Lumbar vertebra');
+  c+=P('M184,345 L216,345 L208,392 L192,392 Z','spine sacrum','Sacrum')+P('M195,394 L205,394 L200,408 Z','spine coccyx','Coccyx');
+  const sd=side();
+  let s=c+sd+`<g transform="translate(400,0) scale(-1,1)">${sd}</g>`;
+  s+=E(200,62,40,48,'skull','Skull')+H(185,60,9,8)+H(215,60,9,8)+H(200,78,4,6)
+   +P('M172,88 C175,112 188,122 200,122 C212,122 225,112 228,88 L222,92 C215,108 185,108 178,92 Z','skull','Mandible')
+   +P('M188,131 C194,127 206,127 212,131 L210,134 C204,131 196,131 190,134 Z','hyoid','Hyoid')
+   +P('M189,158 L211,158 L208,182 L192,182 Z','sternum manubrium','Manubrium (sternum)')
+   +P('M192,184 L208,184 L209,250 L200,256 L191,250 Z','sternum sbody','Body of sternum')
+   +P('M195,257 L205,257 L200,272 Z','sternum xiphoid','Xiphoid process (sternum)');
+  return s;
+}
+const DIA={hand,foot,skullLat,skullAnt,spine,ear,skeleton};
+
+/* ---------- regions & mnemonics ---------- */
+const S=(w,t,n,note)=>({w,t,n,note});
+const REG=[
+ {id:'wrist',tab:'Wrist',head:'8 wrist bones. <span>1 sentence.</span>',d:'hand',vb:[30,20,360,510],lx:135,rx:285,steps:[
+  S('So','scaphoid','Scaphoid','Most commonly fractured carpal; tender in the anatomical snuffbox.'),
+  S('Long','lunate','Lunate','Most commonly dislocated carpal bone.'),
+  S('To','triquetrum','Triquetrum','Pyramid-shaped; the pisiform sits on its front.'),
+  S('Pinky,','pisiform','Pisiform','A sesamoid bone inside the flexor carpi ulnaris tendon.'),
+  S('Here','hamate','Hamate','Its hook forms a border of Guyon’s canal.'),
+  S('Comes','capitate','Capitate','The largest carpal bone, in the centre of the wrist.'),
+  S('The','trapezoid','Trapezoid','Smallest bone of the distal row.'),
+  S('Thumb','trapezium','Trapezium','Saddle joint with the thumb metacarpal — “trapeziUM by the thUMb”.')]},
+ {id:'ankle',tab:'Ankle',head:'7 ankle bones. <span>4 words.</span>',d:'foot',vb:[-15,70,395,440],lx:150,rx:272,mid:215,steps:[
+  S('Tiger','talus','Talus','Carries body weight from the tibia to the foot; no muscles attach to it.'),
+  S('Cubs','calcaneus','Calcaneus','The heel bone — largest tarsal.'),
+  S('Need','navicular','Navicular','Boat-shaped; its tuberosity receives tibialis posterior.'),
+  S('M','medcun','Medial cuneiform','Largest of the three cuneiforms.'),
+  S('I','intcun','Intermed. cuneiform','Smallest cuneiform (also called the middle cuneiform).'),
+  S('L','latcun','Lateral cuneiform','Sits between the intermediate cuneiform and the cuboid.'),
+  S('K','cuboid','Cuboid','Lateral side; grooved by the fibularis longus tendon.')]},
+ {id:'cranium',tab:'Skull',head:'8 cranial bones. <span>PEST OF 6.</span>',d:'skullLat',vb:[-75,30,590,400],lx:68,rx:350,mid:210,steps:[
+  S('P','parietal','Parietal','Paired — roof and upper sides of the skull.'),
+  S('E','ethmoid','Ethmoid','Cribriform plate lets the olfactory nerves through.'),
+  S('S','sphenoid','Sphenoid','Butterfly-shaped; the sella turcica holds the pituitary.'),
+  S('T','temporal','Temporal','Paired — houses the middle and inner ear.'),
+  S('O','occipital','Occipital','Foramen magnum lets the spinal cord pass.'),
+  S('F','frontal','Frontal','Forehead and the roofs of the orbits.'),
+  S('6','cranial','8 bones','Parietal and temporal are paired: 6 names, 8 bones.')]},
+ {id:'face',tab:'Face',head:'14 facial bones. <span>1 sentence.</span>',d:'skullAnt',vb:[-120,55,650,395],lx:72,rx:318,pick:'alt',steps:[
+  S('Virgil','vomer','Vomer','Lower, back part of the nasal septum.'),
+  S('Can','conchae','Inf. nasal conchae','Scroll-shaped bones on the side walls of the nose (paired).'),
+  S('Not','nasal','Nasal','Form the bridge of the nose (paired).'),
+  S('Make','maxilla','Maxilla','Upper jaw; holds the upper teeth and the maxillary sinus (paired).'),
+  S('My','mandible','Mandible','Lower jaw — the only movable skull bone.'),
+  S('Pet','palatine','Palatine','Back of the hard palate; best seen from below (paired).'),
+  S('Zebra','zygomatic','Zygomatic','The cheekbone (paired).'),
+  S('Laugh','lacrimal','Lacrimal','Smallest facial bone, front of the medial orbit wall (paired).')]},
+ {id:'spine',tab:'Spine',head:'33 vertebrae. <span>3 meals.</span>',d:'spine',vb:[45,10,310,500],lx:160,rx:250,steps:[
+  S('Breakfast at 7,','cervical','Cervical C1–C7','Neck. C1 is the atlas, C2 the axis.'),
+  S('Lunch at 12,','thoracic','Thoracic T1–T12','Each one articulates with a pair of ribs.'),
+  S('Dinner at 5,','lumbar','Lumbar L1–L5','Largest bodies; carry the most weight.'),
+  S('Snack: 5 fused,','sacrum','Sacrum','Five vertebrae fused into one bone.'),
+  S('Coffee: 4 tiny','coccyx','Coccyx','Usually 4 (3–5) small fused vertebrae — the tailbone.')]},
+ {id:'arm',tab:'Upper limb',head:'32 bones per side. <span>1 sentence.</span>',d:'skeleton',vb:[-95,120,330,450],lx:68,side:'left',pick:'left',steps:[
+  S('Some','scapula','Scapula','Shoulder blade; its glenoid cavity meets the humerus.'),
+  S('Crooks','clavicle','Clavicle','Collarbone — one of the most often fractured bones.'),
+  S('Have','humerus','Humerus','The upper-arm bone.'),
+  S('Underestimated','ulna','Ulna','Medial forearm bone (little-finger side).'),
+  S('Royal','radius','Radius','Lateral forearm bone (thumb side).'),
+  S('Canadian','carpals','Carpals','8 wrist bones — see the Wrist tab.'),
+  S('Mounted','metacarpals','Metacarpals','5 bones of the palm.'),
+  S('Police','hphal','Phalanges','14 finger bones: 2 in the thumb, 3 in each finger.')]},
+ {id:'leg',tab:'Lower limb',head:'31 bones per side. <span>1 sentence.</span>',d:'skeleton',vb:[-70,325,330,505],lx:122,side:'left',pick:'left',steps:[
+  S('Healthy','hip','Hip bone','Ilium, ischium and pubis fused into one bone.'),
+  S('Feet','femur','Femur','Longest and strongest bone in the body.'),
+  S('Pound','patella','Patella','Kneecap — the largest sesamoid bone.'),
+  S('The','tibia','Tibia','Medial, weight-bearing shin bone.'),
+  S('Floor','fibula','Fibula','Thin lateral bone, mainly for muscle attachment.'),
+  S('Through','tarsals','Tarsals','7 ankle bones — see the Ankle tab.'),
+  S('Many','metatarsals','Metatarsals','5 bones of the foot.'),
+  S('Paces','fphal','Phalanges','14 toe bones: 2 in the big toe, 3 in each other toe.')]},
+ {id:'ribs',tab:'Ribs',head:'24 ribs. <span>7 – 3 – 2.</span>',d:'skeleton',vb:[-40,135,330,180],lx:125,side:'left',pick:'left',steps:[
+  S('True 7,','rib-true','True ribs 1–7','Join the sternum directly by their own costal cartilage.'),
+  S('False 3,','rib-false','False ribs 8–10','Join the sternum indirectly through the cartilage above.'),
+  S('Floating 2','rib-float','Floating ribs 11–12','No front attachment at all.')]},
+ {id:'sternum',tab:'Sternum',head:'1 sternum. <span>3 parts.</span>',d:'skeleton',vb:[115,145,170,140],lx:182,rx:218,side:'alt',steps:[
+  S('Many','manubrium','Manubrium','Joins the clavicles and rib 1; the sternal angle marks rib 2.'),
+  S('Big','sbody','Body','Ribs 3–7 attach along its sides.'),
+  S('X-rays','xiphoid','Xiphoid process','Cartilage in youth, slowly turns to bone.')]},
+ {id:'ear',tab:'Ear',head:'6 ear bones. <span>3 words.</span>',d:'ear',vb:[-40,50,460,240],lx:80,rx:345,mid:215,steps:[
+  S('Many','malleus','Malleus','The hammer — attached to the eardrum.'),
+  S('Ideas','incus','Incus','The anvil — the middle link.'),
+  S('Stick','stapes','Stapes','The stirrup — smallest bone in the body; sits in the oval window.')]},
+ {id:'all',tab:'All 206',head:'206 bones. <span>10 groups.</span>',d:'skeleton',vb:[-75,0,550,830],lx:85,rx:315,mid:200,pick:'alt',steps:[
+  S('Skull 22','skull','Skull · 22','8 cranial + 14 facial.'),
+  S('+ Ears 6','skull','Ear ossicles · 6','Malleus, incus, stapes inside each ear.'),
+  S('+ Hyoid 1','hyoid','Hyoid · 1','U-shaped neck bone that touches no other bone.'),
+  S('+ Spine 26','spine','Spine · 26','24 vertebrae + sacrum + coccyx.'),
+  S('+ Sternum 1','sternum','Sternum · 1','Manubrium, body and xiphoid process.'),
+  S('+ Ribs 24','ribs','Ribs · 24','12 pairs.'),
+  S('+ Shoulders 4','shoulder','Shoulder girdle · 4','2 clavicles + 2 scapulae.'),
+  S('+ Arms 60','arm','Arms & hands · 60','30 per side.'),
+  S('+ Hips 2','hip','Hip bones · 2','Each = ilium + ischium + pubis.'),
+  S('+ Legs 60','leg','Legs & feet · 60','30 per side.')]}
+];
+
+/* ---------- state ---------- */
+const $=id=>document.getElementById(id),sv=$('sv');
+let reg=REG[0],idx=-1,mode='learn',timer=null,voice=false,quiz=null;
+
+$('tabs').innerHTML=REG.map(r=>`<button class="tab" data-r="${r.id}">${r.tab}</button>`).join('');
+const DEFS=`<defs><filter id="gl" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+
+function load(id){
+  stop();reg=REG.find(r=>r.id===id)||REG[0];idx=-1;quiz=null;
+  try{localStorage.setItem('bm-reg',reg.id)}catch(e){}
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.r===reg.id));
+  $('head').innerHTML=reg.head;
+  $('mn').innerHTML=reg.steps.map((s,i)=>{const k=s.w.search(/[A-Za-z0-9]/);return `<span class="wd" data-i="${i}">${s.w.slice(0,k)}<span class="cap">${s.w[k]}</span>${s.w.slice(k+1)}</span>`}).join('');
+  $('dots').innerHTML=reg.steps.map(()=>'<i></i>').join('');
+  sv.setAttribute('viewBox',reg.vb.join(' '));
+  sv.innerHTML=DEFS+`<g filter="url(#gl)">${DIA[reg.d]()}</g><g id="lb"></g>`;
+  if(mode==='quiz')newQ();else{show();if(mode==='learn')play();}
+}
+const bones=()=>[...sv.querySelectorAll('.bone')];
+const match=t=>bones().filter(e=>e.dataset.t.split(' ').includes(t));
+function toSvg(x,y){const p=sv.createSVGPoint();p.x=x;p.y=y;return p.matrixTransform(sv.getScreenCTM().inverse());}
+function center(els,i){
+  let pts=els.map(e=>{const r=e.getBoundingClientRect(),a=toSvg(r.left,r.top),b=toSvg(r.right,r.bottom);return{e,x1:a.x,y1:a.y,x2:b.x,y2:b.y,cx:(a.x+b.x)/2}});
+  const p=reg.pick==='alt'?(i%2?'right':'left'):reg.pick;
+  if(p){const f=pts.filter(q=>Math.abs(q.cx-200)<6||(p==='left'?q.cx<200:q.cx>200));if(f.length)pts=f;}
+  const x1=Math.min(...pts.map(q=>q.x1)),x2=Math.max(...pts.map(q=>q.x2)),y1=Math.min(...pts.map(q=>q.y1)),y2=Math.max(...pts.map(q=>q.y2));
+  return{x:(x1+x2)/2,y:(y1+y2)/2};
+}
+function labels(list){
+  const g=sv.querySelector('#lb');g.innerHTML='';
+  const ctm=sv.getScreenCTM();if(!ctm)return;
+  const sc=ctm.a,fs=12.5/sc,h=fs*1.75,gap=4/sc,[vx,vy,vw,vh]=reg.vb;
+  const mid=reg.mid??((reg.lx+(reg.rx??reg.lx))/2);
+  const items=[];
+  list.forEach(o=>{const els=match(o.t);if(!els.length)return;const a=center(els,o.i);
+    const side=reg.side==='alt'?(o.i%2?'right':'left'):reg.side||(a.x<mid?'left':'right');items.push({...o,a,side,y:a.y});});
+  for(const side of ['left','right']){
+    const L=items.filter(o=>o.side===side).sort((p,q)=>p.a.y-q.a.y),st=h+gap;
+    L.forEach((o,k)=>{o.y=Math.max(o.a.y,vy+h/2);if(k)o.y=Math.max(o.y,L[k-1].y+st);});
+    const over=L.length?L[L.length-1].y-(vy+vh-h/2):0;
+    if(over>0)for(let k=L.length-1;k>=0;k--){const lim=k===L.length-1?vy+vh-h/2:L[k+1].y-st;L[k].y=Math.min(L[k].y,lim);}
+  }
+  const NS='http://www.w3.org/2000/svg',el=(n,at)=>{const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);return e};
+  items.forEach(({text,cls,a,side,y})=>{
+    const lg=el('g',{class:'lbl '+(cls||'')});g.appendChild(lg);
+    const tx=el('text',{'font-size':fs,y:y+fs*.36});tx.textContent=text;lg.appendChild(tx);
+    const w=tx.getComputedTextLength()+fs*1.1,ex=side==='left'?reg.lx:reg.rx,rx=side==='left'?ex-w:ex;
+    tx.setAttribute('x',rx+fs*.55);
+    lg.insertBefore(el('rect',{x:rx,y:y-h/2,width:w,height:h,rx:h*.22}),tx);
+    lg.insertBefore(el('line',{class:'lead',x1:ex,y1:y,x2:a.x,y2:a.y}),lg.firstChild);
+    lg.appendChild(el('circle',{class:'dot',cx:a.x,cy:a.y,r:2.6/sc}));
+  });
+  // current label on top
+  const c=g.querySelector('.lbl.cur');if(c)g.appendChild(c);
+}
+function clear(){bones().forEach(e=>e.classList.remove('hl','cur','ok','bad'));}
+function card(n,p){$('cn').textContent=n;$('cp').textContent=p;}
+function show(){
+  clear();
+  document.querySelectorAll('.wd').forEach((w,i)=>{w.classList.toggle('on',i<=idx);w.classList.toggle('past',i<idx)});
+  document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i<=idx));
+  const list=[];
+  reg.steps.forEach((s,i)=>{if(i>idx)return;match(s.t).forEach(e=>{e.classList.add('hl');if(i===idx)e.classList.add('cur')});list.push({t:s.t,text:s.n,i,cls:i===idx?'cur':''})});
+  labels(list);
+  if(idx>=0){const s=reg.steps[idx];card(s.n,s.note);}
+  else card(mode==='explore'?'Tap any bone':'Press Play',mode==='explore'?'Its name and a key fact appear here.':'Each word of the mnemonic lights up one bone.');
+  $('play').textContent=timer?'Pause':idx>=reg.steps.length-1?'Replay':'Play';
+}
+const TTS=('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined';
+let vEn=null;
+const PREF=[/Sonia.*Natural/i,/Libby.*Natural/i,/Ryan.*Natural/i,/Maisie.*Natural/i,/Thomas.*Natural/i,/Google UK English Female/i,/Google UK English Male/i,/Daniel/i,/Serena/i,/Kate/i,/Arthur/i,/Martha/i,/Oliver/i,/Stephanie/i,/Hazel/i,/George/i,/Susan/i];
+let voices=[];
+function score(v){let i=PREF.findIndex(r=>r.test(v.name));let sc=i<0?0:100-i;if(/en[-_]GB/i.test(v.lang))sc+=50;if(/natural|neural|enhanced|premium|online/i.test(v.name))sc+=30;if(!v.localService)sc+=5;return sc;}
+function pickVoice(){
+  try{voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>score(b)-score(a));}catch(e){voices=[]}
+  let saved=null;try{saved=localStorage.getItem('bm-voice')}catch(e){}
+  vEn=voices.find(v=>v.name===saved)||voices[0]||null;
+  const sel=$('vsel');if(sel){sel.innerHTML=voices.map(v=>`<option${v===vEn?' selected':''}>${v.name.replace(/[<&]/g,'')}</option>`).join('');sel.hidden=!voices.length;}
+}
+if(TTS){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
+function say(t){
+  if(!voice||!TTS)return;
+  try{
+    const go=()=>{const u=new SpeechSynthesisUtterance(t);if(vEn){u.voice=vEn;u.lang=vEn.lang}else u.lang='en-GB';u.rate=.88;u.pitch=1;speechSynthesis.resume();speechSynthesis.speak(u)};
+    if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,80)}else go();
+  }catch(e){}
+}
+function step(d){idx=Math.max(-1,Math.min(reg.steps.length-1,idx+d));show();if(d>0&&idx>=0){const s=reg.steps[idx];say(s.w.replace(/[,:]/g,'')+'. '+s.n.replace('·',''));}}
+function play(){
+  if(mode!=='learn')setMode('learn');
+  if(idx>=reg.steps.length-1)idx=-1;
+  stop();timer=setInterval(()=>{if(idx>=reg.steps.length-1){stop();show();return}step(1)},voice?2100:1150);
+  step(1);
+}
+function stop(){if(timer){clearInterval(timer);timer=null;}$('play').textContent='Play';}
+function setMode(m){
+  mode=m;stop();document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  if(m==='quiz'){quiz={score:0,total:0};newQ();}else{idx=m==='explore'?-1:idx;show();}
+}
+function newQ(){
+  quiz=quiz||{score:0,total:0};idx=-1;clear();sv.querySelector('#lb').innerHTML='';
+  document.querySelectorAll('.wd').forEach(w=>w.classList.remove('on'));
+  const pool=reg.steps.filter(s=>s.t!==quiz.last&&match(s.t).length);
+  const s=pool[Math.floor(Math.random()*pool.length)];quiz.target=s;quiz.last=s.t;quiz.lock=false;
+  card('Tap: '+s.n,`Score ${quiz.score} / ${quiz.total}`);say('Find the '+s.n.replace('·',''));
+}
+sv.addEventListener('click',ev=>{
+  const b=ev.target.closest('.bone');if(!b)return;
+  const tags=b.dataset.t.split(' ');
+  if(mode==='quiz'){
+    if(quiz.lock)return;quiz.lock=true;quiz.total++;
+    const s=quiz.target,right=tags.includes(s.t);if(right)quiz.score++;
+    clear();match(s.t).forEach(e=>e.classList.add(right?'ok':'hl'));if(!right)match(tags[tags.length-1]).forEach(e=>e.classList.add('bad'));
+    labels([{t:s.t,text:s.n,i:0,cls:right?'ok':''}]);
+    card(right?'Correct — '+s.n:'That was '+b.dataset.n,(right?'':'The '+s.n+' is shown in orange. ')+`Score ${quiz.score} / ${quiz.total}`);
+    say(right?'Correct':'That was the '+b.dataset.n);
+    setTimeout(newQ,right?1300:2400);return;
+  }
+  stop();
+  const st=reg.steps.find(s=>tags.includes(s.t)&&reg.id!=='all')||reg.steps.find(s=>tags.includes(s.t));
+  clear();
+  const same=bones().filter(e=>e.dataset.n===b.dataset.n);same.forEach(e=>e.classList.add('hl','cur'));
+  const tmp='__sel';same.forEach(e=>e.dataset.t+=' '+tmp);
+  labels([{t:tmp,text:b.dataset.n,i:b.getBoundingClientRect().left>sv.getBoundingClientRect().left+sv.getBoundingClientRect().width/2?1:0,cls:'cur'}]);
+  same.forEach(e=>e.dataset.t=e.dataset.t.replace(' '+tmp,''));
+  card(b.dataset.n,st?(st.n!==b.dataset.n?st.n+' — ':'')+st.note:'');say(b.dataset.n);
+});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)load(b.dataset.r)});
+$('play').onclick=()=>timer?(stop(),show()):play();
+$('next').onclick=()=>{if(mode!=='learn')setMode('learn');stop();step(1)};
+$('prev').onclick=()=>{if(mode!=='learn')setMode('learn');stop();step(-1)};
+$('all').onclick=()=>{if(mode!=='learn')setMode('learn');stop();idx=reg.steps.length-1;show()};
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)});
+$('snd').onclick=()=>{
+  if(!TTS){$('snd').textContent='Voice: not available';card('No voice in this browser','This app\'s built-in browser has no text-to-speech. Open the page in Chrome or Safari to hear the words.');return;}
+  voice=!voice;$('snd').textContent='Voice: '+(voice?'on':'off');$('snd').setAttribute('aria-pressed',voice);
+  if(!voice){try{speechSynthesis.cancel()}catch(e){}}else{pickVoice();say('Voice on');setTimeout(()=>{if(voice&&!vEn&&!speechSynthesis.speaking)card('Voice may be silent','Your device reports no speech voices. Check that a text-to-speech engine is installed (Android: Settings → Accessibility → Text-to-speech), or open the page in Chrome.');},1500);}
+};
+$('vsel').onchange=e=>{vEn=voices.find(v=>v.name===e.target.value)||vEn;try{localStorage.setItem('bm-voice',vEn.name)}catch(_){}voice=true;$('snd').textContent='Voice: on';say('Scaphoid. Lunate. Triquetrum.');};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click();});
+const ro=new ResizeObserver(()=>{if(mode!=='quiz')show()});ro.observe(sv);
+let start='wrist';try{start=localStorage.getItem('bm-reg')||'wrist'}catch(e){}
+load(start);
+}
+</script>
+<a href="/#tools" id="aa-back" style="position:fixed;bottom:12px;left:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(11,42,91,.88);color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);direction:ltr"><span style="font-size:13px">&#9664;</span> Al Asem tools</a>
+</body>
+</html>
