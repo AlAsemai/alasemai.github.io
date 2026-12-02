@@ -411,7 +411,9 @@
 .tbody p{color:var(--ink-soft);font-size:15.5px}
 .tbody .ticks{margin:4px 0 6px;font-size:14.5px}
 .tmeta{font-size:13px;color:var(--ink-soft)}
-.tbody .btn{margin-top:auto;align-self:flex-start}
+.tbtns{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.tbuy{background:#fff;color:var(--teal);border:1px solid var(--line)}
+.tbuy.paid{background:#ffc94a;color:#06193a;border-color:#ffc94a}
 .tmore{margin-top:30px;color:var(--ink-soft)}
 .px-more{text-align:center;margin-top:26px}
 #v-tools .tools-hero+section{padding-top:12px}
@@ -778,6 +780,36 @@ html[lang="en"] .shop-l.en,html[lang="ar"] .shop-l.ar,html[lang="es"] .shop-l.es
 <div class="price">$30+</div>
 <a class="btn btn-leaf" href="https://alasem.gumroad.com/l/illogu"><span class="shop-l en">Get it</span><span class="shop-l ar">احصل عليه</span><span class="shop-l es">Obtener</span></a>
 </article>
+<!-- shop-new -->
+<article class="shopcard">
+<div class="sic">💊</div>
+<h3>Pharmacology II Study Kit</h3>
+<p><span class="shop-l en">Eight chapters with lessons, flashcards, quizzes and matching games, a final exam and a drug finder covering 117 drugs. Works offline.</span><span class="shop-l ar">ثمانية فصول بدروس وبطاقات مراجعة واختبارات وألعاب توصيل، واختبار نهائي وباحث عن 117 دواءً. يعمل دون إنترنت.</span><span class="shop-l es">Ocho capítulos con lecciones, tarjetas, cuestionarios y juegos, examen final y buscador de 117 fármacos. Funciona sin conexión.</span></p>
+<div class="price"><span class="shop-l en">$9+</span><span class="shop-l ar">9$+</span><span class="shop-l es">9 $+</span></div>
+<a class="btn btn-leaf" href="https://alasem.gumroad.com/l/pharmacology-kit"><span class="shop-l en">Get the kit</span><span class="shop-l ar">احصل على الحقيبة</span><span class="shop-l es">Obtener</span></a>
+</article>
+<article class="shopcard">
+<div class="sic">🦴</div>
+<h3>Bone Mnemonics</h3>
+<p><span class="shop-l en">Eleven body regions, one memorable sentence each, animated diagrams and quiz mode. Works offline.</span><span class="shop-l ar">إحدى عشرة منطقة في الجسم، لكل منها جملة سهلة الحفظ، مع رسوم متحركة ووضع اختبار. يعمل دون إنترنت.</span><span class="shop-l es">Once regiones, una frase fácil de recordar para cada una, diagramas animados y modo cuestionario. Funciona sin conexión.</span></p>
+<div class="price"><span class="shop-l en">$7+</span><span class="shop-l ar">7$+</span><span class="shop-l es">7 $+</span></div>
+<a class="btn btn-leaf" href="https://alasem.gumroad.com/l/bone-mnemonics"><span class="shop-l en">Get it</span><span class="shop-l ar">احصل عليه</span><span class="shop-l es">Obtener</span></a>
+</article>
+<article class="shopcard">
+<div class="sic">⚡</div>
+<h3>Energy Lab · مختبر الطاقة</h3>
+<p><span class="shop-l en">A complete interactive physics unit on energy in Arabic: simulation, calculations, a matching game and a self-test.</span><span class="shop-l ar">وحدة فيزياء تفاعلية كاملة عن الطاقة: محاكاة، وحسابات، ولعبة توصيل، واختبار ذاتي.</span><span class="shop-l es">Unidad interactiva completa de física sobre la energía (en árabe): simulación, cálculos, juego y autoevaluación.</span></p>
+<div class="price"><span class="shop-l en">Student $7 · Classroom $19</span><span class="shop-l ar">للطالب 7$ · للصف 19$</span><span class="shop-l es">Alumno 7 $ · Aula 19 $</span></div>
+<a class="btn btn-leaf" href="https://alasem.gumroad.com/l/energy-lab"><span class="shop-l en">Get it</span><span class="shop-l ar">احصل عليه</span><span class="shop-l es">Obtener</span></a>
+</article>
+<article class="shopcard">
+<div class="sic">🩺</div>
+<h3>Medical Student Bundle</h3>
+<p><span class="shop-l en">Pharmacology II Study Kit and Bone Mnemonics together, for less than buying them separately.</span><span class="shop-l ar">حقيبة علم الأدوية 2 وحِيَل حفظ العظام معًا، بسعر أقل من شرائهما منفصلين.</span><span class="shop-l es">Farmacología II y Mnemotecnia de huesos juntos, por menos que por separado.</span></p>
+<div class="price"><span class="shop-l en">$12+ (save $4)</span><span class="shop-l ar">12$+ (وفّر 4$)</span><span class="shop-l es">12 $+ (ahorra 4 $)</span></div>
+<a class="btn btn-leaf" href="https://alasem.gumroad.com/l/medical-student-bundle"><span class="shop-l en">Get the bundle</span><span class="shop-l ar">احصل على الحزمة</span><span class="shop-l es">Obtener el pack</span></a>
+</article>
+<!-- /shop-new -->
 </div>
 </div></section>
 <script src="https://gumroad.com/js/gumroad.js"></script>
@@ -842,18 +874,18 @@ html[lang="en"] .shop-l.en,html[lang="ar"] .shop-l.ar,html[lang="es"] .shop-l.es
   <p><span class="tl en">Photograph a lesson page or paste its text, and get a ready-made quiz game in minutes.</span><span class="tl ar">صوّر صفحة الدرس أو الصق نصّه، واحصل على لعبة أسئلة جاهزة خلال دقائق.</span><span class="tl es">Fotografía una página de la lección o pega su texto y obtén un juego de preguntas listo en minutos.</span></p>
   <ul class="ticks"><li><span class="tl en">Live class game: students join with a QR code on the board</span><span class="tl ar">لعبة صفية مباشرة: ينضم الطلاب عبر رمز QR على السبورة</span><span class="tl es">Juego en vivo: los alumnos se unen con un código QR en la pizarra</span></li><li><span class="tl en">Solo game: each student plays and sends their score on WhatsApp</span><span class="tl ar">لعبة فردية: يلعب الطالب وحده ويرسل نتيجته عبر واتساب</span><span class="tl es">Juego individual: cada alumno juega y envía su puntuación por WhatsApp</span></li><li><span class="tl en">Arabic or English, 5–20 questions, your level and timer</span><span class="tl ar">بالعربية أو الإنجليزية، من 5 إلى 20 سؤالًا، بالمستوى والوقت الذي تختاره</span><span class="tl es">En árabe o inglés, de 5 a 20 preguntas, con tu nivel y tu tiempo</span></li></ul>
   <div class="tmeta"><span class="tl en">Interface</span><span class="tl ar">لغة الواجهة</span><span class="tl es">Interfaz</span>: AR · EN</div>
-  <a class="btn btn-leaf" href="tools/lesson-game-maker.html" target="_blank" rel="noopener"><span class="tl en">Request access</span><span class="tl ar">اطلب الوصول</span><span class="tl es">Solicitar acceso</span></a>
+  <div class="tbtns"><a class="btn btn-leaf" href="tools/lesson-game-maker.html" target="_blank" rel="noopener"><span class="tl en">Request access</span><span class="tl ar">اطلب الوصول</span><span class="tl es">Solicitar acceso</span></a></div>
  </div>
 </article>
 <article class="tcard" data-cat="students">
- <a class="tshot" href="tools/energy-lab.html" target="_blank" rel="noopener"><img src="tools/img/energy-lab.jpg" alt="Energy Lab" loading="lazy" width="960" height="600"><span class="tpill"><span class="tl en">Free</span><span class="tl ar">مجاني</span><span class="tl es">Gratis</span></span></a>
+ <a class="tshot" href="tools/energy-lab.html" target="_blank" rel="noopener"><img src="tools/img/energy-lab.jpg" alt="Energy Lab" loading="lazy" width="960" height="600"><span class="tpill"><span class="tl en">Free demo</span><span class="tl ar">نسخة تجريبية مجانية</span><span class="tl es">Demo gratis</span></span></a>
  <div class="tbody">
   <div class="ttag"><span>⚡</span><span class="tl en">Science students</span><span class="tl ar">لطلاب العلوم</span><span class="tl es">Estudiantes de ciencias</span></div>
   <h3><span class="tl en">Energy Lab</span><span class="tl ar">مختبر الطاقة</span><span class="tl es">Laboratorio de energía</span></h3>
   <p><span class="tl en">An interactive physics unit on energy. Drop a ball and watch potential energy turn into kinetic energy while the total stays the same.</span><span class="tl ar">وحدة فيزياء تفاعلية عن الطاقة. أسقِط الكرة وشاهد طاقة الوضع تتحوّل إلى طاقة حركة بينما يبقى المجموع ثابتًا.</span><span class="tl es">Una unidad interactiva de física sobre la energía. Deja caer una pelota y observa cómo la energía potencial se convierte en cinética mientras el total se mantiene.</span></p>
   <ul class="ticks"><li><span class="tl en">Energy types, transformations and transfer</span><span class="tl ar">أنواع الطاقة وتحوّلاتها وطرق انتقالها</span><span class="tl es">Tipos, transformaciones y transferencia de energía</span></li><li><span class="tl en">Step-by-step energy calculations</span><span class="tl ar">حسابات الطاقة خطوة بخطوة</span><span class="tl es">Cálculos de energía paso a paso</span></li><li><span class="tl en">Matching game and self-test</span><span class="tl ar">لعبة توصيل واختبار ذاتي</span><span class="tl es">Juego de emparejar y autoevaluación</span></li></ul>
   <div class="tmeta"><span class="tl en">Interface</span><span class="tl ar">لغة الواجهة</span><span class="tl es">Interfaz</span>: AR</div>
-  <a class="btn btn-leaf" href="tools/energy-lab.html" target="_blank" rel="noopener"><span class="tl en">Open the tool</span><span class="tl ar">افتح الأداة</span><span class="tl es">Abrir la herramienta</span></a>
+  <div class="tbtns"><a class="btn btn-leaf" href="tools/energy-lab.html" target="_blank" rel="noopener"><span class="tl en">Try the free demo</span><span class="tl ar">جرّب النسخة المجانية</span><span class="tl es">Probar la demo</span></a><a class="btn tbuy paid" href="https://alasem.gumroad.com/l/energy-lab" target="_blank" rel="noopener"><span class="tl en">Get the full version</span><span class="tl ar">احصل على النسخة الكاملة</span><span class="tl es">Versión completa</span> · $7</a></div>
  </div>
 </article>
 <article class="tcard" data-cat="students">
@@ -864,7 +896,7 @@ html[lang="en"] .shop-l.en,html[lang="ar"] .shop-l.ar,html[lang="es"] .shop-l.es
   <p><span class="tl en">A 3D human body atlas. Rotate and zoom real anatomical models and tap a tag to learn each part.</span><span class="tl ar">أطلس ثلاثي الأبعاد لجسم الإنسان. دوّر النماذج التشريحية وكبّرها، واضغط على أي وسم لتتعرّف على الجزء.</span><span class="tl es">Un atlas 3D del cuerpo humano. Gira y amplía modelos anatómicos reales y toca una etiqueta para conocer cada parte.</span></p>
   <ul class="ticks"><li><span class="tl en">Heart, lungs, kidney, stomach, liver, brain, skull and skeleton</span><span class="tl ar">القلب والرئتان والكلية والمعدة والكبد والدماغ والجمجمة والهيكل العظمي</span><span class="tl es">Corazón, pulmones, riñón, estómago, hígado, cerebro, cráneo y esqueleto</span></li><li><span class="tl en">Function, location, size, key facts and a clinical note for each organ</span><span class="tl ar">الوظيفة والموقع والحجم وأهم الحقائق وملاحظة سريرية لكل عضو</span><span class="tl es">Función, ubicación, tamaño, datos clave y una nota clínica por órgano</span></li><li><span class="tl en">Built-in quiz · English and Arabic</span><span class="tl ar">اختبار مدمج · بالعربية والإنجليزية</span><span class="tl es">Cuestionario integrado · inglés y árabe</span></li></ul>
   <div class="tmeta"><span class="tl en">Interface</span><span class="tl ar">لغة الواجهة</span><span class="tl es">Interfaz</span>: EN · AR</div>
-  <a class="btn btn-leaf" href="tools/ismail-app.html" target="_blank" rel="noopener"><span class="tl en">Open the 3D atlas</span><span class="tl ar">افتح الأطلس</span><span class="tl es">Abrir el atlas 3D</span></a>
+  <div class="tbtns"><a class="btn btn-leaf" href="tools/ismail-app.html" target="_blank" rel="noopener"><span class="tl en">Open the 3D atlas</span><span class="tl ar">افتح الأطلس</span><span class="tl es">Abrir el atlas 3D</span></a></div>
  </div>
 </article>
 <article class="tcard" data-cat="students">
@@ -875,7 +907,7 @@ html[lang="en"] .shop-l.en,html[lang="ar"] .shop-l.ar,html[lang="es"] .shop-l.es
   <p><span class="tl en">Twenty everyday English words, each in four layers: meaning, sound, picture and use in context.</span><span class="tl ar">عشرون كلمة إنجليزية يومية، لكل كلمة أربع طبقات: المعنى والصوت والصورة والاستخدام في السياق.</span><span class="tl es">Veinte palabras cotidianas del inglés, cada una en cuatro capas: significado, sonido, imagen y uso en contexto.</span></p>
   <ul class="ticks"><li><span class="tl en">The story of each word, from Latin, Greek or Old English to today</span><span class="tl ar">قصة كل كلمة من اللاتينية أو اليونانية أو الإنجليزية القديمة حتى اليوم</span><span class="tl es">La historia de cada palabra, del latín, el griego o el inglés antiguo hasta hoy</span></li><li><span class="tl en">Its neighbours in French, Spanish and Arabic, including false friends</span><span class="tl ar">مقابلاتها في الفرنسية والإسبانية والعربية، مع الأصدقاء المخادعين</span><span class="tl es">Sus vecinas en francés, español y árabe, incluidos los falsos amigos</span></li><li><span class="tl en">Scan a printed page with your phone camera to open a word</span><span class="tl ar">امسح الصفحة المطبوعة بكاميرا الهاتف لتفتح الكلمة</span><span class="tl es">Escanea una página impresa con la cámara del móvil para abrir una palabra</span></li></ul>
   <div class="tmeta"><span class="tl en">Interface</span><span class="tl ar">لغة الواجهة</span><span class="tl es">Interfaz</span>: EN · <span class="tl en">Pilot · 20 words</span><span class="tl ar">نسخة تجريبية · 20 كلمة</span><span class="tl es">Piloto · 20 palabras</span></div>
-  <a class="btn btn-leaf" href="tools/4d-dictionary.html" target="_blank" rel="noopener"><span class="tl en">Open the tool</span><span class="tl ar">افتح الأداة</span><span class="tl es">Abrir la herramienta</span></a>
+  <div class="tbtns"><a class="btn btn-leaf" href="tools/4d-dictionary.html" target="_blank" rel="noopener"><span class="tl en">Open the tool</span><span class="tl ar">افتح الأداة</span><span class="tl es">Abrir la herramienta</span></a><a class="btn tbuy" href="https://alasem.gumroad.com/l/4d-dictionary" target="_blank" rel="noopener"><span class="tl en">Download free (offline)</span><span class="tl ar">تنزيل مجاني (دون إنترنت)</span><span class="tl es">Descargar gratis (sin conexión)</span></a></div>
  </div>
 </article>
 <article class="tcard" data-cat="research">
@@ -886,7 +918,7 @@ html[lang="en"] .shop-l.en,html[lang="ar"] .shop-l.ar,html[lang="es"] .shop-l.es
   <p><span class="tl en">Type your research topic and get a complete proposal draft to start from.</span><span class="tl ar">اكتب موضوع بحثك واحصل على مسودة مقترح كاملة تبدأ منها.</span><span class="tl es">Escribe tu tema de investigación y obtén un borrador completo de propuesta para empezar.</span></p>
   <ul class="ticks"><li><span class="tl en">Problem statement, variables, questions and hypotheses</span><span class="tl ar">مشكلة البحث والمتغيرات والأسئلة والفرضيات</span><span class="tl es">Planteamiento del problema, variables, preguntas e hipótesis</span></li><li><span class="tl en">Methodology for quantitative, qualitative or mixed designs</span><span class="tl ar">منهجية تناسب التصميم الكمي أو النوعي أو المختلط</span><span class="tl es">Metodología para diseños cuantitativos, cualitativos o mixtos</span></li><li><span class="tl en">Undergraduate, Master&#x27;s or PhD level · English or Arabic</span><span class="tl ar">لمستوى البكالوريوس أو الماجستير أو الدكتوراه · بالعربية أو الإنجليزية</span><span class="tl es">Nivel de grado, máster o doctorado · inglés o árabe</span></li></ul>
   <div class="tmeta"><span class="tl en">Interface</span><span class="tl ar">لغة الواجهة</span><span class="tl es">Interfaz</span>: EN · AR</div>
-  <a class="btn btn-leaf" href="tools/research-proposal-builder.html" target="_blank" rel="noopener"><span class="tl en">Request access</span><span class="tl ar">اطلب الوصول</span><span class="tl es">Solicitar acceso</span></a>
+  <div class="tbtns"><a class="btn btn-leaf" href="tools/research-proposal-builder.html" target="_blank" rel="noopener"><span class="tl en">Request access</span><span class="tl ar">اطلب الوصول</span><span class="tl es">Solicitar acceso</span></a></div>
  </div>
 </article>
 <article class="tcard" data-cat="research">
@@ -897,29 +929,29 @@ html[lang="en"] .shop-l.en,html[lang="ar"] .shop-l.ar,html[lang="es"] .shop-l.es
   <p><span class="tl en">Everything a young person needs to start remote work training AI, in one free page.</span><span class="tl ar">كل ما يحتاجه الشاب ليبدأ العمل عن بُعد في تدريب الذكاء الاصطناعي، في صفحة واحدة مجانية.</span><span class="tl es">Todo lo que un joven necesita para empezar a trabajar en remoto entrenando IA, en una sola página gratuita.</span></p>
   <ul class="ticks"><li><span class="tl en">Build an English CV from your own details</span><span class="tl ar">أنشئ سيرة ذاتية بالإنجليزية من بياناتك</span><span class="tl es">Crea un CV en inglés con tus datos</span></li><li><span class="tl en">See which AI-training platforms are open in your country</span><span class="tl ar">اعرف منصات تدريب الذكاء الاصطناعي المتاحة في بلدك</span><span class="tl es">Descubre qué plataformas de entrenamiento de IA están abiertas en tu país</span></li><li><span class="tl en">Practise real tasks (annotation, labelling, transcription) and learn to avoid scams</span><span class="tl ar">تدرّب على مهام حقيقية (التعليق التوضيحي والتصنيف والتفريغ الصوتي) وتعلّم تجنّب الاحتيال</span><span class="tl es">Practica tareas reales (anotación, etiquetado, transcripción) y aprende a evitar estafas</span></li></ul>
   <div class="tmeta"><span class="tl en">Interface</span><span class="tl ar">لغة الواجهة</span><span class="tl es">Interfaz</span>: EN</div>
-  <a class="btn btn-leaf" href="tools/ai-platform-readiness.html" target="_blank" rel="noopener"><span class="tl en">Open the tool</span><span class="tl ar">افتح الأداة</span><span class="tl es">Abrir la herramienta</span></a>
+  <div class="tbtns"><a class="btn btn-leaf" href="tools/ai-platform-readiness.html" target="_blank" rel="noopener"><span class="tl en">Open the tool</span><span class="tl ar">افتح الأداة</span><span class="tl es">Abrir la herramienta</span></a><a class="btn tbuy" href="https://alasem.gumroad.com/l/ai-readiness-toolkit" target="_blank" rel="noopener"><span class="tl en">Download free (offline)</span><span class="tl ar">تنزيل مجاني (دون إنترنت)</span><span class="tl es">Descargar gratis (sin conexión)</span></a></div>
  </div>
 </article>
 <article class="tcard" data-cat="students">
- <a class="tshot" href="tools/bone-mnemonics.html" target="_blank" rel="noopener"><img src="tools/img/bone-mnemonics.jpg" alt="Bone Mnemonics" loading="lazy" width="960" height="600"><span class="tpill"><span class="tl en">Free</span><span class="tl ar">مجاني</span><span class="tl es">Gratis</span></span></a>
+ <a class="tshot" href="tools/bone-mnemonics.html" target="_blank" rel="noopener"><img src="tools/img/bone-mnemonics.jpg" alt="Bone Mnemonics" loading="lazy" width="960" height="600"><span class="tpill"><span class="tl en">Free demo</span><span class="tl ar">نسخة تجريبية مجانية</span><span class="tl es">Demo gratis</span></span></a>
  <div class="tbody">
   <div class="ttag"><span>🦴</span><span class="tl en">Medical &amp; health students</span><span class="tl ar">لطلاب الطب والعلوم الصحية</span><span class="tl es">Estudiantes de medicina y salud</span></div>
   <h3><span class="tl en">Bone Mnemonics</span><span class="tl ar">حِيَل حفظ العظام</span><span class="tl es">Mnemotecnia de huesos</span></h3>
   <p><span class="tl en">Learn bone names and positions with one memorable sentence per region and animated diagrams.</span><span class="tl ar">احفظ أسماء العظام ومواقعها بجملة واحدة سهلة لكل منطقة ورسوم متحركة.</span><span class="tl es">Aprende el nombre y la posición de los huesos con una frase fácil de recordar por región y diagramas animados.</span></p>
   <ul class="ticks"><li><span class="tl en">Wrist, ankle, skull, face, spine, upper and lower limb, ribs</span><span class="tl ar">الرسغ والكاحل والجمجمة والوجه والعمود الفقري والطرفان العلوي والسفلي والأضلاع</span><span class="tl es">Muñeca, tobillo, cráneo, cara, columna, miembros superior e inferior, costillas</span></li><li><span class="tl en">Learn, explore and quiz modes</span><span class="tl ar">أوضاع التعلّم والاستكشاف والاختبار</span><span class="tl es">Modos aprender, explorar y cuestionario</span></li><li><span class="tl en">Optional read-aloud voice</span><span class="tl ar">قراءة صوتية اختيارية</span><span class="tl es">Lectura en voz alta opcional</span></li></ul>
   <div class="tmeta"><span class="tl en">Interface</span><span class="tl ar">لغة الواجهة</span><span class="tl es">Interfaz</span>: EN</div>
-  <a class="btn btn-leaf" href="tools/bone-mnemonics.html" target="_blank" rel="noopener"><span class="tl en">Open the tool</span><span class="tl ar">افتح الأداة</span><span class="tl es">Abrir la herramienta</span></a>
+  <div class="tbtns"><a class="btn btn-leaf" href="tools/bone-mnemonics.html" target="_blank" rel="noopener"><span class="tl en">Try the free demo</span><span class="tl ar">جرّب النسخة المجانية</span><span class="tl es">Probar la demo</span></a><a class="btn tbuy paid" href="https://alasem.gumroad.com/l/bone-mnemonics" target="_blank" rel="noopener"><span class="tl en">Get the full version</span><span class="tl ar">احصل على النسخة الكاملة</span><span class="tl es">Versión completa</span> · $7</a></div>
  </div>
 </article>
 <article class="tcard" data-cat="students">
- <a class="tshot" href="tools/pharmacology-study-kit.html" target="_blank" rel="noopener"><img src="tools/img/pharmacology-study-kit.jpg" alt="Pharmacology II Study Kit" loading="lazy" width="960" height="600"><span class="tpill"><span class="tl en">Free</span><span class="tl ar">مجاني</span><span class="tl es">Gratis</span></span></a>
+ <a class="tshot" href="tools/pharmacology-study-kit.html" target="_blank" rel="noopener"><img src="tools/img/pharmacology-study-kit.jpg" alt="Pharmacology II Study Kit" loading="lazy" width="960" height="600"><span class="tpill"><span class="tl en">Free demo</span><span class="tl ar">نسخة تجريبية مجانية</span><span class="tl es">Demo gratis</span></span></a>
  <div class="tbody">
   <div class="ttag"><span>💊</span><span class="tl en">Pharmacy students</span><span class="tl ar">لطلاب الصيدلة</span><span class="tl es">Estudiantes de farmacia</span></div>
   <h3><span class="tl en">Pharmacology II Study Kit</span><span class="tl ar">حقيبة مذاكرة علم الأدوية 2</span><span class="tl es">Kit de estudio de Farmacología II</span></h3>
   <p><span class="tl en">Pharmacology II, one capsule at a time: eight chapters, each with a lesson, flashcards, a quiz and a matching game.</span><span class="tl ar">علم الأدوية 2 كبسولةً كبسولة: ثمانية فصول، لكل فصل درس وبطاقات مراجعة واختبار ولعبة توصيل.</span><span class="tl es">Farmacología II, cápsula a cápsula: ocho capítulos, cada uno con lección, tarjetas, cuestionario y juego de emparejar.</span></p>
   <ul class="ticks"><li><span class="tl en">Respiratory drugs, antihistamines, gastrointestinal drugs and more</span><span class="tl ar">أدوية الجهاز التنفسي ومضادات الهيستامين وأدوية الجهاز الهضمي وغيرها</span><span class="tl es">Fármacos respiratorios, antihistamínicos, gastrointestinales y más</span></li><li><span class="tl en">Mixed final exam and a quick drug finder</span><span class="tl ar">اختبار نهائي شامل وباحث سريع عن الأدوية</span><span class="tl es">Examen final mixto y buscador rápido de fármacos</span></li><li><span class="tl en">Score 80% to complete a chapter; progress saved on your device</span><span class="tl ar">حقّق 80% لتُنهي الفصل، ويُحفظ تقدّمك على جهازك</span><span class="tl es">Supera el 80 % para completar un capítulo; el progreso se guarda en tu dispositivo</span></li></ul>
   <div class="tmeta"><span class="tl en">Interface</span><span class="tl ar">لغة الواجهة</span><span class="tl es">Interfaz</span>: EN</div>
-  <a class="btn btn-leaf" href="tools/pharmacology-study-kit.html" target="_blank" rel="noopener"><span class="tl en">Open the tool</span><span class="tl ar">افتح الأداة</span><span class="tl es">Abrir la herramienta</span></a>
+  <div class="tbtns"><a class="btn btn-leaf" href="tools/pharmacology-study-kit.html" target="_blank" rel="noopener"><span class="tl en">Try the free demo</span><span class="tl ar">جرّب النسخة المجانية</span><span class="tl es">Probar la demo</span></a><a class="btn tbuy paid" href="https://alasem.gumroad.com/l/pharmacology-kit" target="_blank" rel="noopener"><span class="tl en">Get the full version</span><span class="tl ar">احصل على النسخة الكاملة</span><span class="tl es">Versión completa</span> · $9</a></div>
  </div>
 </article>
 </div>
