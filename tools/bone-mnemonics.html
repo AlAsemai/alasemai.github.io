@@ -54,7 +54,18 @@ body{margin:0;background:radial-gradient(120% 70% at 50% 25%,#16273f 0,#08101c 6
 .foot{color:var(--mut);font-size:13px;text-align:center}
 @media (prefers-reduced-motion:reduce){.wd,.bone{transition:none}}
 </style>
-
+<style id="aa-demo">
+.aa-bar{position:sticky;top:0;z-index:2147482000;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:9px 14px;
+background:#0b2a5b;color:#fff;font:600 14px/1.4 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;text-align:center}
+.aa-bar a{background:#ffc94a;color:#06193a;padding:6px 14px;border-radius:999px;text-decoration:none;font-weight:800;white-space:nowrap}
+.aa-lock{max-width:560px;margin:40px auto;padding:30px 26px;border-radius:18px;background:#fff;color:#0f1c2e;text-align:center;
+box-shadow:0 20px 50px -24px rgba(6,25,58,.45);border:1px solid rgba(15,28,46,.1);font-family:Inter,"IBM Plex Sans Arabic",system-ui,sans-serif}
+.aa-lock .ic{font-size:34px}.aa-lock h2{margin:8px 0 8px;font-size:24px;line-height:1.3}.aa-lock p{color:#4a5a70;margin:0 0 18px;line-height:1.6}
+.aa-lock a.buy{display:inline-block;background:#1f5fbf;color:#fff;padding:12px 24px;border-radius:12px;text-decoration:none;font-weight:700}
+.aa-lock a.back{display:inline-block;margin-inline-start:10px;color:#1f5fbf;font-weight:600}
+.aa-modal{position:fixed;inset:0;background:rgba(6,25,58,.55);z-index:2147482500;display:flex;align-items:center;justify-content:center;padding:16px}
+.aa-modal .aa-lock{margin:0;position:relative}.aa-modal .x{position:absolute;top:8px;inset-inline-end:12px;border:0;background:none;font-size:22px;cursor:pointer;color:#4a5a70}
+</style>
 <meta name="description" content="Learn bone names and positions with one memorable sentence per region and animated diagrams.">
 <link rel="canonical" href="https://alasemai.com/tools/bone-mnemonics.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Al Asem">
@@ -64,6 +75,7 @@ body{margin:0;background:radial-gradient(120% 70% at 50% 25%,#16273f 0,#08101c 6
 <link rel="icon" href="/favicon.svg">
 </head>
 <body>
+<div class="aa-bar"><span>Free demo: Wrist, Ankle and the full skeleton. Unlock 8 more regions.</span><a href="https://alasem.gumroad.com/l/bone-mnemonics" target="_blank" rel="noopener">Full version · $7</a></div>
 <div class="app">
   <nav class="tabs" id="tabs" aria-label="Body region"></nav>
   <h1 class="head" id="head"></h1>
@@ -229,59 +241,6 @@ const REG=[
   S('I','intcun','Intermed. cuneiform','Smallest cuneiform (also called the middle cuneiform).'),
   S('L','latcun','Lateral cuneiform','Sits between the intermediate cuneiform and the cuboid.'),
   S('K','cuboid','Cuboid','Lateral side; grooved by the fibularis longus tendon.')]},
- {id:'cranium',tab:'Skull',head:'8 cranial bones. <span>PEST OF 6.</span>',d:'skullLat',vb:[-75,30,590,400],lx:68,rx:350,mid:210,steps:[
-  S('P','parietal','Parietal','Paired — roof and upper sides of the skull.'),
-  S('E','ethmoid','Ethmoid','Cribriform plate lets the olfactory nerves through.'),
-  S('S','sphenoid','Sphenoid','Butterfly-shaped; the sella turcica holds the pituitary.'),
-  S('T','temporal','Temporal','Paired — houses the middle and inner ear.'),
-  S('O','occipital','Occipital','Foramen magnum lets the spinal cord pass.'),
-  S('F','frontal','Frontal','Forehead and the roofs of the orbits.'),
-  S('6','cranial','8 bones','Parietal and temporal are paired: 6 names, 8 bones.')]},
- {id:'face',tab:'Face',head:'14 facial bones. <span>1 sentence.</span>',d:'skullAnt',vb:[-120,55,650,395],lx:72,rx:318,pick:'alt',steps:[
-  S('Virgil','vomer','Vomer','Lower, back part of the nasal septum.'),
-  S('Can','conchae','Inf. nasal conchae','Scroll-shaped bones on the side walls of the nose (paired).'),
-  S('Not','nasal','Nasal','Form the bridge of the nose (paired).'),
-  S('Make','maxilla','Maxilla','Upper jaw; holds the upper teeth and the maxillary sinus (paired).'),
-  S('My','mandible','Mandible','Lower jaw — the only movable skull bone.'),
-  S('Pet','palatine','Palatine','Back of the hard palate; best seen from below (paired).'),
-  S('Zebra','zygomatic','Zygomatic','The cheekbone (paired).'),
-  S('Laugh','lacrimal','Lacrimal','Smallest facial bone, front of the medial orbit wall (paired).')]},
- {id:'spine',tab:'Spine',head:'33 vertebrae. <span>3 meals.</span>',d:'spine',vb:[45,10,310,500],lx:160,rx:250,steps:[
-  S('Breakfast at 7,','cervical','Cervical C1–C7','Neck. C1 is the atlas, C2 the axis.'),
-  S('Lunch at 12,','thoracic','Thoracic T1–T12','Each one articulates with a pair of ribs.'),
-  S('Dinner at 5,','lumbar','Lumbar L1–L5','Largest bodies; carry the most weight.'),
-  S('Snack: 5 fused,','sacrum','Sacrum','Five vertebrae fused into one bone.'),
-  S('Coffee: 4 tiny','coccyx','Coccyx','Usually 4 (3–5) small fused vertebrae — the tailbone.')]},
- {id:'arm',tab:'Upper limb',head:'32 bones per side. <span>1 sentence.</span>',d:'skeleton',vb:[-95,120,330,450],lx:68,side:'left',pick:'left',steps:[
-  S('Some','scapula','Scapula','Shoulder blade; its glenoid cavity meets the humerus.'),
-  S('Crooks','clavicle','Clavicle','Collarbone — one of the most often fractured bones.'),
-  S('Have','humerus','Humerus','The upper-arm bone.'),
-  S('Underestimated','ulna','Ulna','Medial forearm bone (little-finger side).'),
-  S('Royal','radius','Radius','Lateral forearm bone (thumb side).'),
-  S('Canadian','carpals','Carpals','8 wrist bones — see the Wrist tab.'),
-  S('Mounted','metacarpals','Metacarpals','5 bones of the palm.'),
-  S('Police','hphal','Phalanges','14 finger bones: 2 in the thumb, 3 in each finger.')]},
- {id:'leg',tab:'Lower limb',head:'31 bones per side. <span>1 sentence.</span>',d:'skeleton',vb:[-70,325,330,505],lx:122,side:'left',pick:'left',steps:[
-  S('Healthy','hip','Hip bone','Ilium, ischium and pubis fused into one bone.'),
-  S('Feet','femur','Femur','Longest and strongest bone in the body.'),
-  S('Pound','patella','Patella','Kneecap — the largest sesamoid bone.'),
-  S('The','tibia','Tibia','Medial, weight-bearing shin bone.'),
-  S('Floor','fibula','Fibula','Thin lateral bone, mainly for muscle attachment.'),
-  S('Through','tarsals','Tarsals','7 ankle bones — see the Ankle tab.'),
-  S('Many','metatarsals','Metatarsals','5 bones of the foot.'),
-  S('Paces','fphal','Phalanges','14 toe bones: 2 in the big toe, 3 in each other toe.')]},
- {id:'ribs',tab:'Ribs',head:'24 ribs. <span>7 – 3 – 2.</span>',d:'skeleton',vb:[-40,135,330,180],lx:125,side:'left',pick:'left',steps:[
-  S('True 7,','rib-true','True ribs 1–7','Join the sternum directly by their own costal cartilage.'),
-  S('False 3,','rib-false','False ribs 8–10','Join the sternum indirectly through the cartilage above.'),
-  S('Floating 2','rib-float','Floating ribs 11–12','No front attachment at all.')]},
- {id:'sternum',tab:'Sternum',head:'1 sternum. <span>3 parts.</span>',d:'skeleton',vb:[115,145,170,140],lx:182,rx:218,side:'alt',steps:[
-  S('Many','manubrium','Manubrium','Joins the clavicles and rib 1; the sternal angle marks rib 2.'),
-  S('Big','sbody','Body','Ribs 3–7 attach along its sides.'),
-  S('X-rays','xiphoid','Xiphoid process','Cartilage in youth, slowly turns to bone.')]},
- {id:'ear',tab:'Ear',head:'6 ear bones. <span>3 words.</span>',d:'ear',vb:[-40,50,460,240],lx:80,rx:345,mid:215,steps:[
-  S('Many','malleus','Malleus','The hammer — attached to the eardrum.'),
-  S('Ideas','incus','Incus','The anvil — the middle link.'),
-  S('Stick','stapes','Stapes','The stirrup — smallest bone in the body; sits in the oval window.')]},
  {id:'all',tab:'All 206',head:'206 bones. <span>10 groups.</span>',d:'skeleton',vb:[-75,0,550,830],lx:85,rx:315,mid:200,pick:'alt',steps:[
   S('Skull 22','skull','Skull · 22','8 cranial + 14 facial.'),
   S('+ Ears 6','skull','Ear ossicles · 6','Malleus, incus, stapes inside each ear.'),
@@ -300,6 +259,10 @@ const $=id=>document.getElementById(id),sv=$('sv');
 let reg=REG[0],idx=-1,mode='learn',timer=null,voice=false,quiz=null;
 
 $('tabs').innerHTML=REG.map(r=>`<button class="tab" data-r="${r.id}">${r.tab}</button>`).join('');
+$('tabs').insertAdjacentHTML('beforeend',["Skull", "Face", "Spine", "Upper limb", "Lower limb", "Ribs", "Sternum", "Ear"].map(n=>`<button class="tab aa-lk" data-lock="${n}">🔒 ${n}</button>`).join(''));
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.aa-lk');if(!b)return;e.stopImmediatePropagation();e.preventDefault();const n=b.dataset.lock;
+const m=document.createElement('div');m.className='aa-modal';m.innerHTML=`<div class="aa-lock"><div class="ic">🔒</div><h2>${n} is in the full version</h2><p>This free demo includes the Wrist, the Ankle and the full-skeleton overview. The full version unlocks the skull, face, spine, upper and lower limb, ribs, sternum and ear, each with its own sentence, diagram and quiz.</p><a class="buy" href="https://alasem.gumroad.com/l/bone-mnemonics" target="_blank" rel="noopener">Get the full kit · $7</a></div>`;m.querySelector('.aa-lock').insertAdjacentHTML('afterbegin','<button class="x" aria-label="Close">×</button>');
+m.addEventListener('click',ev=>{if(ev.target===m||ev.target.classList.contains('x'))m.remove()});document.body.appendChild(m);},true);
 const DEFS=`<defs><filter id="gl" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
 
 function load(id){
