@@ -1041,7 +1041,7 @@ var TOOLS=[
    english_level:{type:"string",enum:["A2","B1","B2","C1","C2"]},hours_per_week:{type:"number"},
    languages:{type:"array",items:{type:"string"},description:"Languages and Arabic dialects in English, e.g. 'Emirati Arabic', 'French'"},
    skills:{type:"array",items:{type:"string"},description:"Skills in English, e.g. 'Translation', 'Python'"},
-   has_computer:{type:"boolean"},has_smartphone:{type:"boolean"},
+   has_computer:{type:"boolean",description:"Only if the user said it"},has_smartphone:{type:"boolean",description:"Only if the user said it"},
    add_experience:{type:"object",properties:{title:{type:"string"},org:{type:"string"},period:{type:"string"},description:{type:"string"}}},
    accommodations:{type:"array",items:{type:"string",enum:["short steps","plain language","text only","read aloud","voice input","larger text","high contrast","screen reader friendly","keyboard only","extra time","frequent breaks","captions"]},description:"Practical adjustments the user asked for. Never record a diagnosis, condition or disability."}}}}},
  {type:"function",function:{name:"profile_status",description:"Get the saved profile, what is still missing, readiness checks and practice scores.",parameters:{type:"object",properties:{}}}},
@@ -1073,12 +1073,12 @@ function runTool(name,args){
     if(args.field){var f=fuzzy(args.field,FIELDS);p.field=f||"other";done.push("field")}
     if(args.english_level&&ENG_MAP[args.english_level]){p.eng=ENG_MAP[args.english_level];done.push("English level")}
     if(args.hours_per_week){p.hours=String(Math.max(1,Math.min(80,Math.round(+args.hours_per_week)||0)));done.push("hours")}
-    if(Array.isArray(args.languages)){args.languages.forEach(function(l){if(/^arabic$/i.test(String(l).trim()))return;var id=fuzzy(l,LANG_PAIRS);if(id){if(p.langs.indexOf(id)<0)p.langs.push(id)}else (unk.languages=unk.languages||[]).push(l)});done.push("languages")}
-    if(Array.isArray(args.skills)){args.skills.forEach(function(s){var id=fuzzy(s,SKILL_PAIRS);if(id){if(p.skills.indexOf(id)<0)p.skills.push(id)}else (unk.skills=unk.skills||[]).push(s)});done.push("skills")}
+    if(Array.isArray(args.languages)){args.languages.forEach(function(l){if(/^arabic$/i.test(String(l).trim()))return;var id=fuzzy(l,LANG_PAIRS);if(id){if(p.langs.indexOf(id)<0)p.langs.push(id)}else (unk.languages=unk.languages||[]).push(l)});if(args.languages.length)done.push("languages")}
+    if(Array.isArray(args.skills)){args.skills.forEach(function(s){var id=fuzzy(s,SKILL_PAIRS);if(id){if(p.skills.indexOf(id)<0)p.skills.push(id)}else (unk.skills=unk.skills||[]).push(s)});if(args.skills.length)done.push("skills")}
     if(typeof args.has_computer==="boolean"){p.laptop=args.has_computer;done.push("computer")}
     if(typeof args.has_smartphone==="boolean"){p.mobile=args.has_smartphone;done.push("smartphone")}
     if(args.add_experience&&(args.add_experience.title||args.add_experience.org)){var x=args.add_experience;p.exps=p.exps||[];p.exps.push({title:String(x.title||"").slice(0,80),org:String(x.org||"").slice(0,80),period:String(x.period||"").slice(0,40),desc:String(x.description||"").slice(0,400)});done.push("experience")}
-    if(Array.isArray(args.accommodations)){var OK=["short steps","plain language","text only","read aloud","voice input","larger text","high contrast","screen reader friendly","keyboard only","extra time","frequent breaks","captions"];A.needs=args.accommodations.map(function(x){return String(x)}).filter(function(x,i,a){return OK.indexOf(x)>=0&&a.indexOf(x)===i});done.push("adjustments (private)")}
+    if(Array.isArray(args.accommodations)){var OK=["short steps","plain language","text only","read aloud","voice input","larger text","high contrast","screen reader friendly","keyboard only","extra time","frequent breaks","captions"];A.needs=args.accommodations.map(function(x){return String(x)}).filter(function(x,i,a){return OK.indexOf(x)>=0&&a.indexOf(x)===i});if(A.needs.length)done.push("adjustments (private)")}
     p.example=false;store.set("profile",p);try{fillForm();renderCv()}catch(e){}
     out={saved:done,not_recognised:unk};
     if(unk.languages)out.language_options=LANG_PAIRS.map(function(x){return x[1]});
@@ -1127,7 +1127,7 @@ function sysPrompt(){
   "4. Train: use assign_practice for weak areas until 3 tasks are passed at 80%+. Run mock interviews when asked or before an interview: ask 3-5 questions one by one, then give feedback and call record_interview_result.",
   "5. Follow up: when the user reports news, call log_application_event, then replan (other platforms after a rejection, more practice after a failed test).",
   "Rules:",
-  "- Reply in the user's language and style: Arabic (match their dialect when they write in dialect) or English. Keep replies short: 2-6 sentences or a short list. Plain words.",
+  "- Reply in the user's language and style: Arabic (match their dialect when they write in dialect) or English. Keep replies short: 2-6 sentences or a short list. Plain words. Plain text only: no markdown headings, tables or asterisks.",
   "- The user stays in control. You never create accounts, apply or send messages for them; you prepare and they act.",
   "- Honesty: never add skills, languages or experience the user did not state. Never help cheat a test. Never suggest a VPN or registering from another country. Never promise income or acceptance.",
   "- Privacy: never ask for passport or ID numbers, bank details, passwords or codes. Identity checks happen only on the platform's official site. If the user offers them, tell them not to share them here.",
@@ -1178,7 +1178,7 @@ async function coachTurn(text){
 
 /* ---------- chat view ---------- */
 function greet(){if(!A.msgs.length){A.msgs.push({role:"assistant",content:"Hello! I'm your Eternity Employability coach. I'll help you get your first paid remote job training AI, step by step, and stay with you until you're working.\n\nYou can write in Arabic or English. Let's start: what's your name, and which country do you live in?\n\nمرحبًا! يمكنك الكتابة بالعربية أو بلهجتك."});aSave()}}
-function bubble(cls,text){var d=document.createElement("div");d.className="msg "+cls;d.textContent=text;if(/[؀-ۿ]/.test(text)&&!/[a-z]{4}/i.test(text.slice(0,40)))d.dir="rtl";return d}
+function bubble(cls,text){var d=document.createElement("div");d.className="msg "+cls;if(/\bai\b/.test(cls)&&text.indexOf("**")>=0){String(text).replace(/^#+\s*/gm,"").split("**").forEach(function(seg,i){if(!seg)return;if(i%2){var b=document.createElement("b");b.textContent=seg;d.appendChild(b)}else d.appendChild(document.createTextNode(seg))})}else d.textContent=String(text).replace(/^#+\s*/gm,"");if(/[؀-ۿ]/.test(text)&&!/[a-z]{4}/i.test(text.slice(0,40)))d.dir="rtl";return d}
 function uiCard(ui){
   var d=document.createElement("div");d.className="msg tool";
   if(typeof ui==="string"){d.textContent="✓ "+ui;return d}
