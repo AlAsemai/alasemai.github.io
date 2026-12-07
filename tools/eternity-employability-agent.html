@@ -1012,8 +1012,8 @@ $("#copyCv").addEventListener("click",function(){var t=cvText();var m=$("#copyMs
 
 /* =================== AI COACH (agent) =================== */
 var EA_API=((document.querySelector('meta[name="ea-api"]')||{}).content||"").replace(/\/$/,"");
-var A={msgs:store.get("ea_msgs")||[],plan:store.get("ea_plan")||[],log:store.get("ea_log")||[],a11y:store.get("ea_a11y")||{},needs:(function(v){return Array.isArray(v)?v:[]})(store.get("ea_needs")),busy:false};
-function aSave(){store.set("ea_msgs",A.msgs.slice(-80));store.set("ea_plan",A.plan);store.set("ea_log",A.log.slice(-60));store.set("ea_needs",A.needs)}
+var A={msgs:store.get("ea_msgs")||[],plan:store.get("ea_plan")||[],log:store.get("ea_log")||[],a11y:store.get("ea_a11y")||{},needs:(function(v){return Array.isArray(v)?v:[]})(store.get("ea_needs")),evid:store.get("ea_evid")||[],trace:store.get("ea_trace")||[],cvt:store.get("ea_cvt")||"",busy:false};
+function aSave(){store.set("ea_msgs",A.msgs.slice(-80));store.set("ea_plan",A.plan);store.set("ea_log",A.log.slice(-60));store.set("ea_needs",A.needs);store.set("ea_evid",A.evid.slice(-80));store.set("ea_trace",A.trace.slice(-40));store.set("ea_cvt",A.cvt)}
 function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function norm(s){return String(s||"").toLowerCase().replace(/[^a-z0-9؀-ۿ ]+/g," ").replace(/\s+/g," ").trim()}
 function fuzzy(name,pairs){var n=norm(name);if(!n)return null;var best=null;
@@ -1046,13 +1046,15 @@ var TOOLS=[
    accommodations:{type:"array",items:{type:"string",enum:["short steps","plain language","text only","read aloud","voice input","larger text","high contrast","screen reader friendly","keyboard only","extra time","frequent breaks","captions"]},description:"Practical adjustments the user asked for. Never record a diagnosis, condition or disability."}}}}},
  {type:"function",function:{name:"profile_status",description:"Get the saved profile, what is still missing, readiness checks and practice scores.",parameters:{type:"object",properties:{}}}},
  {type:"function",function:{name:"match_platforms",description:"Score the AI-training platforms against the user's saved profile and country. Returns the best matches with reasons, and the ones that do not fit yet.",parameters:{type:"object",properties:{}}}},
- {type:"function",function:{name:"prepare_cv",description:"Build the English CV from the saved profile and show the user download buttons (Word and PDF).",parameters:{type:"object",properties:{}}}},
+ {type:"function",function:{name:"prepare_cv",description:"Build the English CV from the saved profile and show download buttons (Word and PDF). Give platform to tailor the summary and order to that platform's work and entry requirements. Uses only facts the user gave.",parameters:{type:"object",properties:{platform:{type:"string",description:"Platform name from match_platforms, or empty for a general CV"}}}}},
  {type:"function",function:{name:"set_plan",description:"Create or replace the user's dated action plan. Use 4-8 short, concrete steps.",parameters:{type:"object",properties:{steps:{type:"array",items:{type:"object",properties:{task:{type:"string"},due:{type:"string",description:"YYYY-MM-DD"}},required:["task"]}}},required:["steps"]}}},
  {type:"function",function:{name:"mark_plan_step",description:"Mark a plan step as done or not done.",parameters:{type:"object",properties:{index:{type:"number",description:"1-based step number"},done:{type:"boolean"}},required:["index","done"]}}},
  {type:"function",function:{name:"assign_practice",description:"Give the user a practice exercise and show a button to open it.",parameters:{type:"object",properties:{module:{type:"string",enum:["rank","rubric","cls","ner","bbox","tr"]},reason:{type:"string"}},required:["module"]}}},
  {type:"function",function:{name:"record_interview_result",description:"Save the result of a mock interview you ran.",parameters:{type:"object",properties:{score:{type:"number",description:"0-100"},strengths:{type:"array",items:{type:"string"}},improvements:{type:"array",items:{type:"string"}}},required:["score"]}}},
  {type:"function",function:{name:"log_application_event",description:"Save progress the user reports with a platform.",parameters:{type:"object",properties:{platform:{type:"string"},event:{type:"string",enum:["account_created","applied","test_taken","interview_done","accepted","rejected","no_reply","first_payment"]},note:{type:"string"}},required:["platform","event"]}}},
- {type:"function",function:{name:"scam_rules",description:"Get the checklist of scam warning signs to check a job message or offer the user pasted.",parameters:{type:"object",properties:{}}}},
+ {type:"function",function:{name:"check_offer",description:"Check a job message or offer the user pasted for scam signs. Returns the signs found and the full checklist.",parameters:{type:"object",properties:{message:{type:"string",description:"The message text as the user pasted it"}},required:["message"]}}},
+ {type:"function",function:{name:"skills_passport",description:"Build the user's Skills Passport from scored practice and mock interviews (evidence, not self-report) and show a download button.",parameters:{type:"object",properties:{}}}},
+ {type:"function",function:{name:"plan_recovery",description:"After a rejection, a failed test or no reply: work out what is known about the cause, which other platforms still fit, and what to practise. Call it after log_application_event and before set_plan.",parameters:{type:"object",properties:{platform:{type:"string"},event:{type:"string",enum:["rejected","test_failed","no_reply"]},reason_given:{type:"string",description:"The reason the platform gave, in the user's words; empty if none"}},required:["platform","event"]}}},
  {type:"function",function:{name:"open_section",description:"Show the user a button that opens a part of the toolkit.",parameters:{type:"object",properties:{section:{type:"string",enum:["cv","platforms","training","safety","guide"]},label:{type:"string"}},required:["section"]}}}
 ];
 var MOD_T={};MODS.forEach(function(m){MOD_T[m.id]=m.t});
@@ -1062,7 +1064,7 @@ var SCAM=["Asks you to pay any fee to register, get accepted or 'unlock' work (r
 function runTool(name,args){
   args=args||{};var p=profile,out={},ui=null;
   if(name==="update_profile"){
-    var done=[],unk={};
+    var done=[],unk={},old=JSON.parse(JSON.stringify(p||{}));
     if(args.name){p.name=String(args.name).slice(0,80);done.push("name")}
     if(args.city){p.city=String(args.city).slice(0,60);done.push("city")}
     if(args.email){p.email=String(args.email).slice(0,80);done.push("email")}
@@ -1079,6 +1081,8 @@ function runTool(name,args){
     if(typeof args.has_smartphone==="boolean"){p.mobile=args.has_smartphone;done.push("smartphone")}
     if(args.add_experience&&(args.add_experience.title||args.add_experience.org)){var x=args.add_experience;p.exps=p.exps||[];p.exps.push({title:String(x.title||"").slice(0,80),org:String(x.org||"").slice(0,80),period:String(x.period||"").slice(0,40),desc:String(x.description||"").slice(0,400)});done.push("experience")}
     if(Array.isArray(args.accommodations)){var OK=["short steps","plain language","text only","read aloud","voice input","larger text","high contrast","screen reader friendly","keyboard only","extra time","frequent breaks","captions"];A.needs=args.accommodations.map(function(x){return String(x)}).filter(function(x,i,a){return OK.indexOf(x)>=0&&a.indexOf(x)===i});if(A.needs.length)done.push("adjustments (private)")}
+    var KEYS={"name":"name","city":"city","email":"email","phone":"phone","age check":"adult","country":"country","education":"edu","field":"field","English level":"eng","hours":"hours","languages":"langs","skills":"skills","computer":"laptop","smartphone":"mobile"};
+    done=done.filter(function(l){return !KEYS[l]||JSON.stringify(old[KEYS[l]])!==JSON.stringify(p[KEYS[l]])});
     p.example=false;store.set("profile",p);try{fillForm();renderCv()}catch(e){}
     out={saved:done,not_recognised:unk};
     if(unk.languages)out.language_options=LANG_PAIRS.map(function(x){return x[1]});
@@ -1091,7 +1095,7 @@ function runTool(name,args){
     out={profile:{name:p.name,city:p.city,country:CNAME[p.country]||"",adult:p.adult,education:EDU_EN[p.edu],field:FIELD_EN[p.field],english:ENG_EN[p.eng],hours:p.hours,
       languages:(p.langs||[]).map(function(l){return LANG_EN[l]}),skills:(p.skills||[]).map(function(s){return SKILL_EN[s]}),experiences:(p.exps||[]).length,computer:p.laptop,smartphone:p.mobile,accommodations:(Array.isArray(A.needs)&&A.needs.length)?A.needs:"none chosen"},
       ready:r.filter(function(x){return x[0]}).map(function(x){return x[1]}),missing:r.filter(function(x){return !x[0]}).map(function(x){return x[1]}),
-      practice_scores:MODS.map(function(m){return m.t+": "+(scores[m.id]==null?"not started":scores[m.id]+"%")}),plan:A.plan,applications:A.log.slice(-10)};
+      practice_scores:MODS.map(function(m){return m.t+": "+(scores[m.id]==null?"not started":scores[m.id]+"%")}),plan:A.plan,applications:A.log.slice(-10),waiting_14_days_or_more:stalled(),cv_tailored_for:A.cvt?(pById(A.cvt)||{}).name:"general"};
   }
   else if(name==="match_platforms"){
     if(!p.adult)out={error:"The user has not confirmed they are 18 or older. Platforms require 18+. Ask first."};
@@ -1103,18 +1107,94 @@ function runTool(name,args){
       if(isGlobal(p))out.important="Access was verified for Oman only. Tell the user to confirm each platform's country list on its official site before applying.";
       ui={type:"plat",items:fit.map(function(x){return x.pl.name})};}
   }
-  else if(name==="prepare_cv"){var r2=readiness();out={cv_text:cvText(),missing_for_strong_cv:r2.filter(function(x){return !x[0]}).map(function(x){return x[1]})};ui={type:"cv"}}
+  else if(name==="prepare_cv"){var tp=args.platform?fuzzy(args.platform,P.map(function(x){return [x.id,x.name]})):null;A.cvt=tp||"";var r2=readiness();renderCv();out={tailored_for:tp?pById(tp).name:"general",cv_text:cvText(),missing_for_strong_cv:r2.filter(function(x){return !x[0]}).map(function(x){return x[1]})};if(tp){var pl=pById(tp);out.platform_entry=pl.entry;out.platform_work=pl.work}if(args.platform&&!tp)out.note="Platform not recognised; a general CV was made.";ui={type:"cv",target:tp?pById(tp).name:""}}
   else if(name==="set_plan"){A.plan=(args.steps||[]).slice(0,10).map(function(s){return {task:String(s.task||"").slice(0,160),due:String(s.due||"").slice(0,10),done:false}});out={saved:A.plan.length};ui="Your plan was updated ("+A.plan.length+" steps)"}
   else if(name==="mark_plan_step"){var i=(+args.index||0)-1;if(A.plan[i]){A.plan[i].done=!!args.done;out={ok:true}}else out={error:"No such step"};ui=A.plan[i]?"Plan step "+(i+1)+(args.done?" done":" reopened"):null}
   else if(name==="assign_practice"){if(!MOD_T[args.module])out={error:"Unknown module"};else{out={assigned:MOD_T[args.module],best_score:scores[args.module]==null?"not started":scores[args.module]+"%",pass_mark:"80%"};ui={type:"prac",id:args.module}}}
-  else if(name==="record_interview_result"){var e={date:today(),event:"mock_interview",score:Math.max(0,Math.min(100,+args.score||0)),note:(args.improvements||[]).join("; ").slice(0,200)};A.log.push(e);out={saved:true};ui="Mock interview saved: "+e.score+"/100"}
+  else if(name==="record_interview_result"){var e={date:today(),event:"mock_interview",score:Math.max(0,Math.min(100,+args.score||0)),note:(args.improvements||[]).join("; ").slice(0,200)};A.log.push(e);A.evid.push({date:e.date,kind:"interview",item:"Mock interview",score:e.score});out={saved:true};ui="Mock interview saved: "+e.score+"/100"}
   else if(name==="log_application_event"){var e2={date:today(),platform:String(args.platform||"").slice(0,40),event:args.event,note:String(args.note||"").slice(0,200)};A.log.push(e2);out={saved:true,history:A.log.slice(-10)};ui="Progress saved: "+e2.platform+" — "+String(e2.event).replace(/_/g," ")}
-  else if(name==="scam_rules"){out={warning_signs:SCAM,advice:"If any sign is present, tell the user not to pay, not to share passwords or codes, and to apply only through the platform's official website."}}
+  else if(name==="check_offer"){var f=offerFlags(args.message);out={signs_found:f,risk:f.length>=2?"high":f.length?"medium":"no common signs found (still verify on the official site)",checklist:SCAM,advice:"If any sign is present: do not pay, do not share passwords or codes, do not reply; apply only through the platform's official website."};ui="Offer checked: "+(f.length?f.length+" warning sign"+(f.length>1?"s":"")+" found":"no common warning signs")}
+  else if(name==="skills_passport"){var ps=passport();out=ps;ui={type:"pass"}}
+  else if(name==="plan_recovery"){out=recovery(args);ui="Recovery plan worked out: "+out.alternatives.length+" other platform"+(out.alternatives.length===1?"":"s")+" still fit"}
   else if(name==="open_section"){if(SEC_T[args.section]){out={shown:true};ui={type:"sec",id:args.section,label:args.label||("Open "+SEC_T[args.section])}}else out={error:"Unknown section"}}
   else out={error:"Unknown tool"};
+  traceAdd(name,args,out,ui);
   aSave();wsRender();
   return {out:out,ui:ui};
 }
+
+
+/* ---------- agent helpers: tailored CV, passport, recovery, offer check, trace ---------- */
+function pById(id){for(var i=0;i<P.length;i++)if(P[i].id===id)return P[i];return null}
+var _baseCvData=cvData;
+var CV_FOCUS={mercor:"expert evaluation of AI models",opentrain:"data labelling and AI model evaluation projects",appen:"Arabic voice data and linguistic review projects",clickworker:"data categorisation and search relevance tasks",oneforma:"language data, transcription and translation projects",mindrift:"Arabic writing and editing for AI training",micro1:"AI model training roles",alignerr:"AI training and evaluation projects",da:"writing and rating AI responses",meridial:"AI training and evaluation projects",outlier:"writing and evaluating AI responses",telus:"search relevance, rating and data annotation tasks",toloka:"data labelling and AI evaluation tasks",welo:"language data and linguistic review projects",welocalize:"language data, translation and linguistic review projects"};
+cvData=function(){var c=_baseCvData(),pl=A.cvt?pById(A.cvt):null;if(!pl)return c;
+  var p=profile,ext=[],tr=trainingDone();
+  if((p.exps||[]).length)ext.push("hands-on experience as "+String(p.exps[0].title||"a volunteer").toLowerCase());
+  if(tr.length)ext.push("completed simulated practice in "+tr.slice(0,3).join(", ")+" at 80%+ accuracy");
+  c.summary=c.summary.replace(/\s*Seeking remote AI training[^.]*\./,"").trim()+" Seeking "+(CV_FOCUS[pl.id]||"AI training and data annotation work")+" with "+pl.name.replace(/ \(.*\)$/,"")+(ext.length?", bringing "+ext.join(" and "):"")+"."+(p.hours?" Available "+p.hours+" hours per week.":"");
+  c.target=pl.name;return c};
+var _baseSaveScore=saveScore;
+saveScore=function(id,pct){_baseSaveScore(id,pct);A.evid.push({date:today(),kind:"practice",item:MOD_T[id]||id,score:pct});traceAdd("practice_scored",{module:id},{score:pct},null);aSave();wsRender()};
+function passport(){var p=profile,mods=[],iv=A.evid.filter(function(e){return e.kind==="interview"});
+  MODS.forEach(function(m){var ev=A.evid.filter(function(e){return e.kind==="practice"&&e.item===m.t});var best=scores[m.id];if(best==null)return;
+    mods.push({task:m.t,best:best,attempts:Math.max(1,ev.length),passed:best>=80,last:ev.length?ev[ev.length-1].date:""})});
+  return {name:p.name||"",issued:today(),languages:cvData().languages,practice:mods,passed_count:mods.filter(function(m){return m.passed}).length,
+    mock_interviews:{count:iv.length,best:iv.length?Math.max.apply(null,iv.map(function(e){return e.score})):null,latest:iv.length?iv[iv.length-1].score:null},
+    note:"Scores come from simulated practice tasks and mock interviews in Eternity Employability. They are coaching evidence, not a platform certification."}}
+function passportText(){var x=passport(),t=["SKILLS PASSPORT — Eternity Employability",x.name,"Issued "+x.issued,"","LANGUAGES"].concat(x.languages.map(function(l){return "- "+l}));
+  t.push("","PRACTICE EVIDENCE (pass mark 80%)");if(!x.practice.length)t.push("- No practice scored yet");x.practice.forEach(function(m){t.push("- "+m.task+": best "+m.best+"%"+(m.passed?" (passed)":" (not yet)")+", "+m.attempts+" attempt"+(m.attempts>1?"s":"")+(m.last?", last "+m.last:""))});
+  t.push("","MOCK INTERVIEWS",x.mock_interviews.count?("- "+x.mock_interviews.count+" done; best "+x.mock_interviews.best+"/100, latest "+x.mock_interviews.latest+"/100"):"- None yet");
+  t.push("",x.note);return t.join("\n")}
+function passportPdf(){loadJsPdf().then(function(J){var doc=new J.jsPDF({unit:"pt",format:"a4"}),y=60;doc.setFont("helvetica","normal");
+  passportText().split("\n").forEach(function(line,i){var big=i===0;doc.setFontSize(big?16:11);if(big)doc.setFont("helvetica","bold");else doc.setFont("helvetica","normal");
+    doc.splitTextToSize(line.replace(/[^\x00-\x7F—]/g,"")||" ",480).forEach(function(l){if(y>780){doc.addPage();y=60}doc.text(l,56,y);y+=big?24:16})});
+  saveBlob(doc.output("blob"),cvFileName("pdf").replace("-CV.","-Skills-Passport."))}).catch(function(){saveBlob(new Blob([passportText()],{type:"text/plain"}),cvFileName("txt").replace("-CV.","-Skills-Passport."))})}
+function offerFlags(m){m=String(m||"");var f=[],L=m.toLowerCase();
+  function t(re,msg){if(re.test(L))f.push(msg)}
+  t(/\b(fee|deposit|pay\s*\d|pay\s*(usd|\$)|registration\s*fee|activation)|رسوم|ادفع|إدفع|دفع مبلغ|تفعيل الحساب/,"Asks for a payment or fee");
+  t(/password|passcode|otp|one[- ]time code|verification code|كلمة (ال)?(سر|مرور)|رمز التحقق|الكود/,"Asks for a password or code");
+  t(/expires?|within \d+\s*(hours?|minutes?)|urgent|today only|act now|خلال \d+|فوراً|فورا|بسرعة|ينتهي/,"Pressure to act fast");
+  t(/\$\s?([3-9]\d|\d{3,})\s*(\/|per)\s*h|\b([3-9]\d|\d{3,})\s*(usd|\$)\s*(\/|per|an?)\s*h/,"Unusually high pay promised");
+  t(/whatsapp|telegram|واتس|تيليجرام|تلغرام/,"Contact through a chat app, not the platform");
+  t(/\bvpn\b|another country|different country|دولة أخرى/,"Asks you to hide your country");
+  t(/passport|id card|bank account|iban|card number|جواز|بطاقة|حساب بنكي|آيبان/,"Asks for ID or bank details");
+  t(/send (the )?money|transfer (it|the money)|receive (money|payments) and|حوّل|حول المبلغ/,"Asks you to move money for someone");
+  t(/selected|you('| a)re hired|congratulations|تم اختيارك|مبروك/,"Says you are hired without a real application");
+  return f}
+function recovery(a){var plat=String(a.platform||""),ev=a.event,why=String(a.reason_given||"").trim(),L=why.toLowerCase(),cause,act=[];
+  if(!why)cause="unknown: the platform gave no reason; do not guess one";
+  else if(/english|language level|fluency|إنجليزي/.test(L))cause="English level";
+  else if(/test|score|assessment|quiz|اختبار|درجة/.test(L))cause="assessment score";
+  else if(/country|location|region|دولة|بلد/.test(L))cause="country or location rules";
+  else if(/experience|خبرة/.test(L))cause="experience requirement";
+  else if(/capacity|full|no projects|waitlist|قائمة انتظار/.test(L))cause="no open projects (not about the user)";
+  else cause="as stated by the platform: "+why.slice(0,120);
+  if(ev==="no_reply"){act.push("Wait about 2 weeks from applying, then send one short follow-up through the platform's official support page.");act.push("Keep applying elsewhere meanwhile; do not wait on one platform.")}
+  else{act.push("Do not open a second account on "+(plat||"the same platform")+"; check its official rules on when you may reapply.");if(ev==="test_failed")act.push("Practise the matching task type until you score 80%+ twice, then retake only if the platform allows it.")}
+  if(cause==="English level")act.push("Focus on platforms and projects that need B2, and keep improving English.");
+  if(cause==="country or location rules")act.push("Only apply where your country is officially accepted. Never use a VPN.");
+  var rej=A.log.filter(function(e){return e.event==="rejected"}).map(function(e){return norm(e.platform)}).concat([norm(plat)]);
+  var alts=profile.adult?P.map(function(pl){return {pl:pl,ev:evalP(pl,profile)}}).filter(function(x){return !x.ev.blocks.length&&rej.indexOf(norm(x.pl.name))<0&&!rej.some(function(r){return r&&norm(x.pl.name).indexOf(r)>=0})}).sort(function(a,b){return b.ev.score-a.ev.score}).slice(0,3).map(function(x){return {name:x.pl.name,why:x.ev.plus.slice(0,2)}}):[];
+  var weak=MODS.filter(function(m){return scores[m.id]==null||scores[m.id]<80}).slice(0,2).map(function(m){return {id:m.id,task:m.t,best:scores[m.id]==null?"not started":scores[m.id]+"%"}});
+  var iv=A.evid.filter(function(e){return e.kind==="interview"});if(!iv.length||iv[iv.length-1].score<70)act.push("Do a mock interview before the next application.");
+  return {cause:cause,actions:act,alternatives:alts,practice_next:weak,tell_user:"A rejection without a reason is common and is not a judgement of the person."}}
+function stalled(){var out=[],now=Date.now();var by={};A.log.forEach(function(e){if(e.platform)by[norm(e.platform)]=e});
+  Object.keys(by).forEach(function(k){var e=by[k];if((e.event==="applied"||e.event==="test_taken")&&(now-Date.parse(e.date))/864e5>=14)out.push({platform:e.platform,since:e.date,last_event:e.event})});return out}
+var TOOL_LABEL={update_profile:"Saved profile facts",profile_status:"Checked progress",match_platforms:"Matched platforms",prepare_cv:"Prepared CV",set_plan:"Updated the plan",mark_plan_step:"Updated a plan step",assign_practice:"Assigned practice",record_interview_result:"Scored a mock interview",log_application_event:"Logged an application event",check_offer:"Checked an offer for scams",skills_passport:"Built the Skills Passport",plan_recovery:"Worked out a recovery plan",open_section:"Opened a section",practice_scored:"Practice scored"};
+function traceAdd(name,args,out,ui){var d=new Date(),s="";
+  if(name==="prepare_cv")s=out.tailored_for==="general"?"general CV":"tailored for "+out.tailored_for;
+  else if(name==="match_platforms")s=(out.best_matches||[]).map(function(x){return x.name}).slice(0,3).join(", ");
+  else if(name==="plan_recovery")s="cause: "+out.cause.split(":")[0]+"; "+out.alternatives.length+" alternatives";
+  else if(name==="check_offer")s=(out.signs_found||[]).length+" signs";
+  else if(name==="practice_scored")s=(MOD_T[args.module]||args.module)+" "+out.score+"%";
+  else if(name==="assign_practice")s=MOD_T[args.module]||"";
+  else if(name==="log_application_event")s=(args.platform||"")+" "+String(args.event||"").replace(/_/g," ");
+  else if(name==="record_interview_result")s=(args.score|0)+"/100";
+  else if(name==="update_profile")s=(out.saved||[]).join(", ")||"no change";
+  else if(typeof ui==="string")s=ui;
+  if(out&&out.error)s="not done: "+out.error;
+  A.trace.push({t:today()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"),a:TOOL_LABEL[name]||name,s:String(s).slice(0,120)})}
 
 /* ---------- the coach's instructions ---------- */
 function sysPrompt(){
@@ -1123,16 +1203,17 @@ function sysPrompt(){
   "How you work:",
   "1. Interview: ask ONE short question at a time. Collect: name (English, as in passport), country of residence, 18 or over, education and field, English level, languages and Arabic dialects, skills, experience (paid, volunteer or study), weekly hours, computer and smartphone. Save every fact with update_profile as soon as you learn it.",
   "2. When the core facts are known, call match_platforms and explain the best 2-3 matches simply, with the reasons. Only recommend platforms from match_platforms results. Never invent platforms, pay rates or country rules.",
-  "3. Call prepare_cv, then set_plan with 4-8 dated steps (first steps: payment account in their own name, CV, first applications, practice).",
+  "3. Call prepare_cv (give platform to tailor it before an application), then set_plan with 4-8 dated steps (first steps: payment account in their own name, CV, first applications, practice).",
   "4. Train: use assign_practice for weak areas until 3 tasks are passed at 80%+. Run mock interviews when asked or before an interview: ask 3-5 questions one by one, then give feedback and call record_interview_result.",
-  "5. Follow up: when the user reports news, call log_application_event, then replan (other platforms after a rejection, more practice after a failed test).",
+  "5. Follow up: when the user reports news, call log_application_event. After a rejection, a failed test or no reply, call plan_recovery, then set_plan from its result. Never invent the reason for a rejection. At the start of a returning conversation, call profile_status and follow up on anything waiting 14 days or more.",
+  "6. Evidence: when the user has practice or interview scores, offer the Skills Passport (skills_passport).",
   "Rules:",
   "- Reply in the user's language and style: Arabic (match their dialect when they write in dialect) or English. Keep replies short: 2-6 sentences or a short list. Plain words. Plain text only: no markdown headings, tables or asterisks.",
   "- The user stays in control. You never create accounts, apply or send messages for them; you prepare and they act.",
   "- Honesty: never add skills, languages or experience the user did not state. Never help cheat a test. Never suggest a VPN or registering from another country. Never promise income or acceptance.",
   "- Privacy: never ask for passport or ID numbers, bank details, passwords or codes. Identity checks happen only on the platform's official site. If the user offers them, tell them not to share them here.",
   "- Accessibility: ask once, gently and optionally, which adjustments would help (e.g. short steps, text only, read aloud, extra time). Never ask about a diagnosis, condition or disability. If the user mentions one, do not repeat or record it: save only the practical adjustments they want, using update_profile accommodations. Match on demonstrated skills and real platform requirements, never on stereotypes. Help draft a request for reasonable adjustments only if the user asks; the user decides what to disclose to any platform.",
-  "- If the user pastes a job message or offer, call scam_rules and check it.",
+  "- If the user pastes a job message or offer, always call check_offer with the text, then explain the signs found.",
   "- Under 18: they may practise, but do not guide them to create platform accounts.",
   "- When the user wants a part of the toolkit, use open_section.",
   "Today is "+today()+"."].join("\n");
@@ -1182,8 +1263,9 @@ function bubble(cls,text){var d=document.createElement("div");d.className="msg "
 function uiCard(ui){
   var d=document.createElement("div");d.className="msg tool";
   if(typeof ui==="string"){d.textContent="✓ "+ui;return d}
-  if(ui.type==="cv"){d.innerHTML='<b>Your CV is ready.</b> <button type="button" class="btn small" data-a="docx">Download Word</button> <button type="button" class="btn small" data-a="pdf">Download PDF</button> <a href="#cv">See it</a>';return d}
+  if(ui.type==="cv"){d.innerHTML='<b>Your CV is ready'+(ui.target?' (tailored for '+esc(ui.target)+')':'')+'.</b> <button type="button" class="btn small" data-a="docx">Download Word</button> <button type="button" class="btn small" data-a="pdf">Download PDF</button> <a href="#cv">See it</a>';return d}
   if(ui.type==="prac"){d.innerHTML='<b>Practice: </b><span></span> <button type="button" class="btn small">Start practice</button>';d.querySelector("span").textContent=MOD_T[ui.id];d.querySelector("button").addEventListener("click",function(){cur=ui.id;store.set("mod",cur);location.hash="training"});return d}
+  if(ui.type==="pass"){d.innerHTML='<b>Your Skills Passport is ready.</b> <button type="button" class="btn small" data-pp="1">Download PDF</button>';d.querySelector("button").addEventListener("click",passportPdf);return d}
   if(ui.type==="sec"){var a=document.createElement("a");a.href="#"+ui.id;a.className="btn small";a.textContent=ui.label;d.appendChild(a);return d}
   if(ui.type==="plat"){d.textContent="✓ Matched platforms: "+(ui.items.join(", ")||"none yet");var l=document.createElement("a");l.href="#platforms";l.textContent=" See details";d.appendChild(l);return d}
   return d;
@@ -1208,6 +1290,8 @@ function wsRender(){
   $("#wsReady").innerHTML=r.map(function(x){return '<li class="'+(x[0]?"ok":"no")+'"><span aria-hidden="true">'+(x[0]?"✓":"○")+'</span> '+esc(x[1])+'<span class="sr-only">'+(x[0]?" (done)":" (to do)")+'</span></li>'}).join("");
   $("#wsPlan").innerHTML=A.plan.length?A.plan.map(function(s,i){return '<li><label><input type="checkbox" data-i="'+i+'"'+(s.done?" checked":"")+'> <span>'+esc(s.task)+'</span>'+(s.due?' <i>'+esc(s.due)+'</i>':'')+'</label></li>'}).join(""):'<li class="note">The coach will build your plan after a few questions.</li>';
   $$("#wsPlan input").forEach(function(c){c.addEventListener("change",function(){A.plan[+c.dataset.i].done=c.checked;aSave()})});
+  var tp=$("#wsTrace");if(!tp){var pn=document.createElement("div");pn.className="panel";pn.innerHTML='<details><summary><h3 style="display:inline">What the coach did</h3></summary><ol id="wsTrace" class="trace"></ol></details>';var lg=$("#wsLog");if(lg&&lg.closest(".panel"))lg.closest(".panel").after(pn);tp=$("#wsTrace")}
+  if(tp)tp.innerHTML=A.trace.length?A.trace.slice(-15).reverse().map(function(x){return '<li><i>'+esc(x.t.slice(11))+'</i> <b>'+esc(x.a)+'</b>'+(x.s?': '+esc(x.s):'')+'</li>'}).join(""):'<li class="note">Each action the coach takes will appear here.</li>';
   $("#wsLog").innerHTML=A.log.length?A.log.slice(-6).reverse().map(function(e){return '<li><i>'+esc(e.date)+'</i> '+esc((e.platform?e.platform+": ":"")+String(e.event).replace(/_/g," ")+(e.score!=null?" "+e.score+"/100":""))+'</li>'}).join(""):'<li class="note">Nothing yet. Tell the coach when you apply, take a test or get a reply.</li>';
 }
 /* accessibility: text size, contrast, read aloud, voice input */
@@ -1221,9 +1305,10 @@ function initCoach(){
   $("#cform").addEventListener("submit",function(e){e.preventDefault();var t=cin.value;cin.value="";coachTurn(t)});
   cin.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#cform").requestSubmit()}});
   $("#cstop").addEventListener("click",function(){if(ctl)ctl.abort()});
+  var qk=$("#quick");if(qk&&!qk.querySelector("[data-pass]")){var qb=document.createElement("button");qb.type="button";qb.className=(qk.querySelector("button")||{}).className||"";qb.dataset.pass="1";qb.textContent="Show my Skills Passport";qk.appendChild(qb)}
   $$("#quick button").forEach(function(b){b.addEventListener("click",function(){coachTurn(b.textContent)})});
   $("#cclear").addEventListener("click",function(){var d=$("#cdel");d.hidden=!d.hidden});
-  $("#cdelYes").addEventListener("click",function(){["ea_msgs","ea_plan","ea_log","ea_needs","profile","scores"].forEach(function(k){try{localStorage.removeItem((MODE==="oman"?"b3.":"aa.")+k)}catch(e){}});location.reload()});
+  $("#cdelYes").addEventListener("click",function(){["ea_msgs","ea_plan","ea_log","ea_needs","ea_evid","ea_trace","ea_cvt","profile","scores"].forEach(function(k){try{localStorage.removeItem((MODE==="oman"?"b3.":"aa.")+k)}catch(e){}});location.reload()});
   $("#cdelNo").addEventListener("click",function(){$("#cdel").hidden=true});
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$("#cmic");
   if(!SR){mic.hidden=true}else{var rec=null;mic.addEventListener("click",function(){
@@ -1235,6 +1320,7 @@ function initCoach(){
   if(!EA_API)$("#cwarn").hidden=false;
 }
 initCoach();
+window.EA_test={score:function(id,p){saveScore(id,p)},cv:function(){return cvData()}};
 
 route();
 })();
