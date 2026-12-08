@@ -1043,6 +1043,10 @@ var TOOLS=[
    skills:{type:"array",items:{type:"string"},description:"Skills in English, e.g. 'Translation', 'Python'"},
    has_computer:{type:"boolean",description:"Only if the user said it"},has_smartphone:{type:"boolean",description:"Only if the user said it"},
    add_experience:{type:"object",properties:{title:{type:"string"},org:{type:"string"},period:{type:"string"},description:{type:"string"}}},
+   experiences:{type:"array",description:"Use when importing a CV or listing several jobs: every role, most relevant to AI-training work first. Each description = 1-3 short achievement lines separated by ' | ', only facts the user or CV gave.",items:{type:"object",properties:{title:{type:"string"},org:{type:"string"},period:{type:"string"},description:{type:"string"}}}},
+   replace_experiences:{type:"boolean",description:"true when experiences is the complete list (e.g. from an uploaded CV)"},
+   education_details:{type:"array",items:{type:"string"},description:"Each qualification as one line, e.g. 'PhD in Curricula and Methods (TEFL), University name, 2021'. Only as stated."},
+   certifications:{type:"array",items:{type:"string"},description:"Certificates and tests as stated, e.g. 'IELTS Academic 7.0 (2024)'"},
    accommodations:{type:"array",items:{type:"string",enum:["short steps","plain language","text only","read aloud","voice input","larger text","high contrast","screen reader friendly","keyboard only","extra time","frequent breaks","captions"]},description:"Practical adjustments the user asked for. Never record a diagnosis, condition or disability."}}}}},
  {type:"function",function:{name:"profile_status",description:"Get the saved profile, what is still missing, readiness checks and practice scores.",parameters:{type:"object",properties:{}}}},
  {type:"function",function:{name:"match_platforms",description:"Score the AI-training platforms against the user's saved profile and country. Returns the best matches with reasons, and the ones that do not fit yet.",parameters:{type:"object",properties:{}}}},
@@ -1080,6 +1084,10 @@ function runTool(name,args){
     if(typeof args.has_computer==="boolean"){p.laptop=args.has_computer;done.push("computer")}
     if(typeof args.has_smartphone==="boolean"){p.mobile=args.has_smartphone;done.push("smartphone")}
     if(args.add_experience&&(args.add_experience.title||args.add_experience.org)){var x=args.add_experience;p.exps=p.exps||[];var nt=norm(x.title)+"|"+norm(x.org);var dup=p.exps.some(function(e){return norm(e.title)+"|"+norm(e.org)===nt});if(!dup)p.exps.push({title:String(x.title||"").slice(0,80),org:String(x.org||"").slice(0,80),period:String(x.period||"").slice(0,40),desc:String(x.description||"").slice(0,400)});if(!dup)done.push("experience")}
+    if(Array.isArray(args.experiences)&&args.experiences.length){var nx=args.experiences.filter(function(e){return e&&(e.title||e.org)}).slice(0,12).map(function(x){return {title:String(x.title||"").slice(0,90),org:String(x.org||"").slice(0,90),period:String(x.period||"").slice(0,40),desc:String(x.description||"").slice(0,600)}});
+      if(args.replace_experiences)p.exps=nx;else{p.exps=p.exps||[];nx.forEach(function(x){var k=norm(x.title)+"|"+norm(x.org);if(!p.exps.some(function(e){return norm(e.title)+"|"+norm(e.org)===k}))p.exps.push(x)})}done.push("experience ("+p.exps.length+")")}
+    if(Array.isArray(args.education_details)&&args.education_details.length){p.eduList=args.education_details.map(function(x){return String(x).slice(0,160)}).filter(Boolean).slice(0,6);done.push("education details")}
+    if(Array.isArray(args.certifications)&&args.certifications.length){p.certs=args.certifications.map(function(x){return String(x).slice(0,120)}).filter(Boolean).slice(0,8);done.push("certificates")}
     if(Array.isArray(args.accommodations)){var OK=["short steps","plain language","text only","read aloud","voice input","larger text","high contrast","screen reader friendly","keyboard only","extra time","frequent breaks","captions"];A.needs=args.accommodations.map(function(x){return String(x)}).filter(function(x,i,a){return OK.indexOf(x)>=0&&a.indexOf(x)===i});if(A.needs.length)done.push("adjustments (private)")}
     var KEYS={"name":"name","city":"city","email":"email","phone":"phone","age check":"adult","country":"country","education":"edu","field":"field","English level":"eng","hours":"hours","languages":"langs","skills":"skills","computer":"laptop","smartphone":"mobile"};
     done=done.filter(function(l){return !KEYS[l]||JSON.stringify(old[KEYS[l]])!==JSON.stringify(p[KEYS[l]])});
@@ -1126,11 +1134,11 @@ function runTool(name,args){
 
 /* ---------- agent helpers: tailored CV, passport, recovery, offer check, trace ---------- */
 function pById(id){for(var i=0;i<P.length;i++)if(P[i].id===id)return P[i];return null}
-var _baseCvData=cvData;
+var _rawCvData=cvData;var _baseCvData=function(){var c=_rawCvData(),p=profile;if(p.eduList&&p.eduList.length){c.edu=p.eduList.join("; ");var q=p.eduList[0].split(",")[0].trim();if(q&&p.field==="other")c.summary=c.summary.replace(/^[^,.]*?(?=(, based in|\.))/,"Holder of a "+q.replace(/^(a|an)\s+/i,""))}if(p.certs&&p.certs.length)c.edu+=(c.edu?". ":"")+"Certificates: "+p.certs.join("; ");c.exps=c.exps.map(function(x){return {title:x.title,org:x.org,period:x.period,desc:String(x.desc||"").split(/\s*\|\s*/).filter(Boolean).join(" • ")}});return c};
 var CV_FOCUS={mercor:"expert evaluation of AI models",opentrain:"data labelling and AI model evaluation projects",appen:"Arabic voice data and linguistic review projects",clickworker:"data categorisation and search relevance tasks",oneforma:"language data, transcription and translation projects",mindrift:"Arabic writing and editing for AI training",micro1:"AI model training roles",alignerr:"AI training and evaluation projects",da:"writing and rating AI responses",meridial:"AI training and evaluation projects",outlier:"writing and evaluating AI responses",telus:"search relevance, rating and data annotation tasks",toloka:"data labelling and AI evaluation tasks",welo:"language data and linguistic review projects",welocalize:"language data, translation and linguistic review projects"};
 cvData=function(){var c=_baseCvData(),pl=A.cvt?pById(A.cvt):null;if(!pl)return c;
   var p=profile,ext=[],tr=trainingDone();
-  if((p.exps||[]).length)ext.push("hands-on experience as "+String(p.exps[0].title||"a volunteer").toLowerCase());
+  if((p.exps||[]).length){var e0=p.exps[0];ext.push("experience as "+(e0.title||"a volunteer")+(e0.org?" at "+e0.org:""))}
   if(tr.length)ext.push("completed simulated practice in "+tr.slice(0,3).join(", ")+" at 80%+ accuracy");
   c.summary=c.summary.replace(/\s*Seeking remote AI training[^.]*\./,"").trim()+" Seeking "+(CV_FOCUS[pl.id]||"AI training and data annotation work")+" with "+pl.name.replace(/ \(.*\)$/,"")+(ext.length?", bringing "+ext.join(" and "):"")+"."+(p.hours?" Available "+p.hours+" hours per week.":"");
   c.target=pl.name;return c};
@@ -1181,7 +1189,7 @@ function recovery(a){var plat=String(a.platform||""),ev=a.event,why=String(a.rea
   return {cause:cause,actions:act,alternatives:alts,practice_next:weak,tell_user:"A rejection without a reason is common and is not a judgement of the person."}}
 function stalled(){var out=[],now=Date.now();var by={};A.log.forEach(function(e){if(e.platform)by[norm(e.platform)]=e});
   Object.keys(by).forEach(function(k){var e=by[k];if((e.event==="applied"||e.event==="test_taken")&&(now-Date.parse(e.date))/864e5>=14)out.push({platform:e.platform,since:e.date,last_event:e.event})});return out}
-var TOOL_LABEL={update_profile:"Saved profile facts",profile_status:"Checked progress",match_platforms:"Matched platforms",prepare_cv:"Prepared CV",set_plan:"Updated the plan",mark_plan_step:"Updated a plan step",assign_practice:"Assigned practice",record_interview_result:"Scored a mock interview",log_application_event:"Logged an application event",check_offer:"Checked an offer for scams",skills_passport:"Built the Skills Passport",plan_recovery:"Worked out a recovery plan",open_section:"Opened a section",practice_scored:"Practice scored"};
+var TOOL_LABEL={update_profile:"Saved profile facts",profile_status:"Checked progress",match_platforms:"Matched platforms",prepare_cv:"Prepared CV",set_plan:"Updated the plan",mark_plan_step:"Updated a plan step",assign_practice:"Assigned practice",record_interview_result:"Scored a mock interview",log_application_event:"Logged an application event",check_offer:"Checked an offer for scams",skills_passport:"Built the Skills Passport",plan_recovery:"Worked out a recovery plan",open_section:"Opened a section",practice_scored:"Practice scored",cv_uploaded:"Read the uploaded CV"};
 function traceAdd(name,args,out,ui){var d=new Date(),s="";
   if(name==="prepare_cv")s=out.tailored_for==="general"?"general CV":"tailored for "+out.tailored_for;
   else if(name==="match_platforms")s=(out.best_matches||[]).map(function(x){return x.name}).slice(0,3).join(", ");
@@ -1192,16 +1200,47 @@ function traceAdd(name,args,out,ui){var d=new Date(),s="";
   else if(name==="log_application_event")s=(args.platform||"")+" "+String(args.event||"").replace(/_/g," ");
   else if(name==="record_interview_result")s=(args.score|0)+"/100";
   else if(name==="update_profile")s=(out.saved||[]).join(", ")||"no change";
+  else if(name==="cv_uploaded")s=out.chars+" characters, contact numbers removed";
   else if(typeof ui==="string")s=ui;
   if(out&&out.error)s="not done: "+out.error;
   A.trace.push({t:today()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"),a:TOOL_LABEL[name]||name,s:String(s).slice(0,120)})}
+
+
+if(typeof SKILL_EN!=="undefined"&&SKILL_EN.excel)SKILL_EN.excel="Microsoft Excel";
+/* ---------- CV upload: read the file in the browser, redact, hand the text to the coach ---------- */
+function loadScriptOnce(src,test){if(test())return Promise.resolve();return new Promise(function(res,rej){var sc=document.createElement("script");sc.src=src;sc.onload=function(){res()};sc.onerror=function(){rej(new Error("load"))};document.head.appendChild(sc)})}
+async function cvFileText(f){var n=(f.name||"").toLowerCase();
+  if(/\.(txt|md)$/.test(n))return await f.text();
+  if(/\.pdf$/.test(n)){await loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",function(){return !!window.pdfjsLib});
+    pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    var doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,out=[];
+    for(var i=1;i<=Math.min(doc.numPages,6);i++){var pg=await doc.getPage(i),tc=await pg.getTextContent(),line="",last=null;
+      tc.items.forEach(function(it){var y=it.transform?Math.round(it.transform[5]):0;if(last!==null&&Math.abs(y-last)>2){out.push(line);line=""}line+=(line&&!/\s$/.test(line)?" ":"")+it.str;last=y});out.push(line)}
+    return out.join("\n")}
+  if(/\.docx$/.test(n)){await loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js",function(){return !!window.JSZip});
+    var z=await JSZip.loadAsync(await f.arrayBuffer()),x=await z.file("word/document.xml").async("string");
+    return x.replace(/<w:tab\/>/g," ").replace(/<\/w:p>/g,"\n").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'")}
+  throw new Error("type")}
+function redactCv(t){var p=profile,em=t.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
+  if(em&&!p.email){p.email=em[0];store.set("profile",p)}
+  return t.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,"[email saved on device]")
+   .replace(/\b[A-Z]{2}\d{2}[A-Z0-9]{10,30}\b/g,"[bank number removed]")
+   .replace(/\+?\d[\d\s().-]{7,}\d/g,function(m){var d=m.replace(/\D/g,"");if(d.length<8||/^\s*\(?(19|20)\d\d\)?\s*[-–\/]\s*\(?(19|20)\d\d\)?\s*$/.test(m))return m;return "[number removed]"})
+   .replace(/[ \t]+/g," ").replace(/\n{3,}/g,"\n\n").trim()}
+async function uploadCv(f){if(!f||A.busy)return;var note=function(t){A.msgs.push({role:"note",content:t});aSave();renderLog()};
+  if(f.size>8e6)return note("That file is too large. Please upload a CV under 8 MB.");
+  var t;try{t=await cvFileText(f)}catch(e){return note(e&&e.message==="type"?"Please upload your CV as PDF, Word (.docx) or text.":"I could not read that file. If it is a scanned image, please upload a PDF or Word file with selectable text.")}
+  t=redactCv(t||"");if(t.length<80)return note("I could not find text in that file. If it is a scanned image, please upload a PDF or Word file with selectable text.");
+  traceAdd("cv_uploaded",{},{chars:t.length},null);
+  await coachTurn("[[CV:"+String(f.name).slice(0,60).replace(/\]/g,"")+"]]\nHere is my CV. Please read it, save my details, and make my CV stronger for AI-training platforms.\n\n"+t.slice(0,6500))}
 
 /* ---------- the coach's instructions ---------- */
 function sysPrompt(){
   return ["You are the Eternity Employability Agent, a warm, practical coach that helps young Arabic speakers and people with disabilities get their first paid remote work on AI-training platforms (data annotation, rating and writing AI answers, transcription, voice data, expert evaluation).",
   "Goal: move the user step by step from no job to a first paid project, and keep following up until they are working.",
   "How you work:",
-  "1. Interview: ask ONE short question at a time. Collect: name (English, as in passport), country of residence, 18 or over, education and field, English level, languages and Arabic dialects, skills, experience (paid, volunteer or study), weekly hours, computer and smartphone. Save every fact with update_profile as soon as you learn it.",
+  "0. If the user has a CV, they can press Upload my CV. A message starting [[CV:...]] is their uploaded CV: call update_profile ONCE with everything it states (name, country, education level and field, education_details with institution and year, certifications, english_level only if stated or clearly implied by a test score, languages, skills, and experiences = every role with title, org, period and 1-3 achievement lines, replace_experiences true, most relevant to AI-training work first: AI data, annotation, rating, translation, localisation, writing, teaching, research). Copy facts exactly; never add or upgrade anything. Then say in 2-3 lines what you saved, ask only for what is still missing, and call prepare_cv (tailored if a platform is known).",
+  "1. Interview: ask ONE short question at a time. Collect: name (English, as in passport), country of residence, 18 or over, education and field, English level, languages and Arabic dialects, skills, experience (paid, volunteer or study; for each: organisation, dates and 1-2 concrete things they did or achieved), weekly hours, computer and smartphone. Save every fact with update_profile as soon as you learn it.",
   "2. When the core facts are known, call match_platforms and explain the best 2-3 matches simply, with the reasons. Only recommend platforms from match_platforms results. Never invent platforms, pay rates or country rules.",
   "3. Call prepare_cv (give platform to tailor it before an application), then set_plan with 4-8 dated steps (first steps: payment account in their own name, CV, first applications, practice).",
   "4. Train: use assign_practice for weak areas until 3 tasks are passed at 80%+. Run mock interviews when asked or before an interview: ask 3-5 questions one by one, then give feedback and call record_interview_result.",
@@ -1239,7 +1278,7 @@ var ctl=null;
 async function coachTurn(text){
   if(A.busy||!text.trim())return;
   A.busy=true;setBusy(true);
-  A.msgs.push({role:"user",content:text.trim().slice(0,2000)});aSave();renderLog();
+  A.msgs.push({role:"user",content:text.trim().slice(0,/^\[\[CV:/.test(text)?7000:2000)});aSave();renderLog();
   ctl=new AbortController();
   try{
     for(var step=0;step<6;step++){
@@ -1259,7 +1298,7 @@ async function coachTurn(text){
 
 /* ---------- chat view ---------- */
 function greet(){if(!A.msgs.length){A.msgs.push({role:"assistant",content:"Hello! I'm your Eternity Employability coach. I'll help you get your first paid remote job training AI, step by step, and stay with you until you're working.\n\nYou can write in Arabic or English. Let's start: what's your name, and which country do you live in?\n\nمرحبًا! يمكنك الكتابة بالعربية أو بلهجتك."});aSave()}}
-function bubble(cls,text){var d=document.createElement("div");d.className="msg "+cls;if(/\bai\b/.test(cls)&&text.indexOf("**")>=0){String(text).replace(/^#+\s*/gm,"").split("**").forEach(function(seg,i){if(!seg)return;if(i%2){var b=document.createElement("b");b.textContent=seg;d.appendChild(b)}else d.appendChild(document.createTextNode(seg))})}else d.textContent=String(text).replace(/^#+\s*/gm,"");if(/[؀-ۿ]/.test(text)&&!/[a-z]{4}/i.test(text.slice(0,40)))d.dir="rtl";return d}
+function bubble(cls,text){var d=document.createElement("div");d.className="msg "+cls;var cvm=/^\[\[CV:([^\]]*)\]\]/.exec(String(text));if(cvm){d.textContent="📄 CV uploaded: "+cvm[1];return d}if(/\bai\b/.test(cls)&&text.indexOf("**")>=0){String(text).replace(/^#+\s*/gm,"").split("**").forEach(function(seg,i){if(!seg)return;if(i%2){var b=document.createElement("b");b.textContent=seg;d.appendChild(b)}else d.appendChild(document.createTextNode(seg))})}else d.textContent=String(text).replace(/^#+\s*/gm,"");if(/[؀-ۿ]/.test(text)&&!/[a-z]{4}/i.test(text.slice(0,40)))d.dir="rtl";return d}
 function uiCard(ui){
   var d=document.createElement("div");d.className="msg tool";
   if(typeof ui==="string"){d.textContent="✓ "+ui;return d}
@@ -1305,6 +1344,7 @@ function initCoach(){
   $("#cform").addEventListener("submit",function(e){e.preventDefault();var t=cin.value;cin.value="";coachTurn(t)});
   cin.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#cform").requestSubmit()}});
   $("#cstop").addEventListener("click",function(){if(ctl)ctl.abort()});
+  var qk0=$("#quick");if(qk0&&!qk0.querySelector("[data-cvup]")){var ub=document.createElement("button");ub.type="button";ub.className=(qk0.querySelector("button")||{}).className||"";ub.dataset.cvup="1";ub.textContent="Upload my CV (PDF / Word)";var fi=document.createElement("input");fi.type="file";fi.accept=".pdf,.docx,.txt";fi.hidden=true;fi.setAttribute("aria-label","Choose your CV file");fi.addEventListener("change",function(){var f=fi.files&&fi.files[0];fi.value="";uploadCv(f)});ub.addEventListener("click",function(){fi.click()});qk0.insertBefore(fi,qk0.firstChild);qk0.insertBefore(ub,qk0.firstChild)}
   var qk=$("#quick");if(qk&&!qk.querySelector("[data-pass]")){var qb=document.createElement("button");qb.type="button";qb.className=(qk.querySelector("button")||{}).className||"";qb.dataset.pass="1";qb.textContent="Show my Skills Passport";qk.appendChild(qb)}
   $$("#quick button").forEach(function(b){b.addEventListener("click",function(){coachTurn(b.textContent)})});
   $("#cclear").addEventListener("click",function(){var d=$("#cdel");d.hidden=!d.hidden});
