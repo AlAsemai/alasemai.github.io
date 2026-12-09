@@ -198,6 +198,20 @@ footer{color:var(--muted);font-size:12px;padding:0 0 30px}
 .ws li i{color:var(--muted);font-style:normal;font-size:12px}
 .ws label{display:flex;gap:7px;align-items:baseline;cursor:pointer}
 .meter{height:8px;background:var(--line);margin:4px 0 10px}.meter i{display:block;height:100%;background:var(--accent)}
+dialog.ee{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:0;max-width:560px;width:calc(100% - 24px)}
+dialog.ee::backdrop{background:rgba(0,0,0,.45)}
+dialog.ee .dh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+dialog.ee .dh h2{font-size:18px;margin:0}
+dialog.ee .db{padding:14px 16px;display:grid;gap:10px;font-size:14px;max-height:70vh;overflow:auto}
+dialog.ee .db label{display:grid;gap:4px;font-weight:600}
+dialog.ee *{box-sizing:border-box}
+dialog.ee .db textarea,dialog.ee .db select,dialog.ee .db input[type=text]{font:inherit;width:100%;max-width:100%;padding:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+dialog.ee .db fieldset{border:1px solid var(--line);padding:8px 10px}
+dialog.ee .db fieldset label{display:inline-flex;gap:5px;font-weight:400;margin-inline-end:12px}
+dialog.ee .df{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+dialog.ee pre{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);padding:8px;font-size:12.5px;margin:0}
+dialog.ee ul{margin:0;padding-inline-start:18px;display:grid;gap:4px}
+#helpRow{display:flex;flex-wrap:wrap;gap:6px}
 #a11y{display:flex;flex-wrap:wrap;gap:6px}
 #a11y button{border:1px solid var(--line);background:var(--panel);padding:5px 10px;font-size:13px;cursor:pointer;min-height:36px}
 #a11y button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
@@ -288,6 +302,10 @@ footer{color:var(--muted);font-size:12px;padding:0 0 30px}
         <div class="panel"><h3>Ready to apply: <span id="wsPct">0%</span></h3><div class="meter" aria-hidden="true"><i id="wsBar" style="width:0"></i></div><ul id="wsReady"></ul></div>
         <div class="panel"><h3>Your plan</h3><ul id="wsPlan"></ul></div>
         <div class="panel"><h3>Applications and results</h3><ul id="wsLog"></ul></div>
+        <div class="panel"><h3>Help and feedback</h3><div id="helpRow">
+          <button type="button" class="btn small" id="mentorBtn">Talk to a human mentor</button>
+          <button type="button" class="btn small ghost" id="pilotBtn">Send my pilot report</button>
+          <button type="button" class="btn small ghost" id="privBtn">Privacy and safety</button></div></div>
         <p class="note">Your chat and profile are kept only in this browser. Never share ID numbers, bank details or passwords here.</p>
       </aside>
     </div>
@@ -534,6 +552,56 @@ footer{color:var(--muted);font-size:12px;padding:0 0 30px}
 
 </main>
 <footer class="wrap" id="foot">Platform status is based on official pages and published listings up to 5 November 2026 and changes often. Check each listing's country conditions before applying. Platforms named here are examples, not university partners or endorsements. No job placement or earnings are guaranteed.</footer>
+<p class="wrap note" style="margin-top:0"><a href="#" id="privLink">Privacy and safety</a> · <a href="#" id="mentorLink">Talk to a human mentor</a></p>
+
+<dialog class="ee" id="dlgMentor" aria-labelledby="dmT">
+  <div class="dh"><h2 id="dmT">Talk to a human mentor</h2><button type="button" class="btn small ghost" data-close>Close</button></div>
+  <div class="db">
+    <p>A person from the Al Asem team reads every message and replies by email within 2 working days. The coach is an AI: if something it said looks wrong, tell us here.</p>
+    <label for="dmReason">What do you need help with?</label>
+    <select id="dmReason"><option>I'm stuck and don't know what to do next</option><option>Please review my CV</option><option>I think a job offer may be a scam</option><option>The coach gave me wrong or confusing information</option><option>I need an adjustment to use the coach</option><option>Something else</option></select>
+    <label for="dmText">Your message</label>
+    <textarea id="dmText" rows="4" placeholder="Write in Arabic or English. Do not include ID numbers, bank details or passwords."></textarea>
+    <label style="display:flex;gap:7px;font-weight:400"><input type="checkbox" id="dmSum" checked> Add my progress summary (no name, email or chat text), so the mentor can help faster</label>
+    <p class="note">Your email app opens with the message ready. You press Send yourself. If no email app opens, copy the message and send it to <b>hello@alasemai.com</b>.</p>
+  </div>
+  <div class="df"><button type="button" class="btn" id="dmSend">Open in my email</button><button type="button" class="btn ghost" id="dmCopy">Copy message</button><span class="note" id="dmMsg" role="status"></span></div>
+</dialog>
+
+<dialog class="ee" id="dlgPilot" aria-labelledby="dpT">
+  <div class="dh"><h2 id="dpT">Pilot report</h2><button type="button" class="btn small ghost" data-close>Close</button></div>
+  <div class="db">
+    <p>Thank you for testing the coach. This report helps us improve it. It contains <b>no name, email, phone or chat text</b>. You can see everything it contains below before you send it.</p>
+    <label for="dpCode">Your tester code (if you were given one)</label>
+    <input type="text" id="dpCode" maxlength="12" placeholder="e.g. T07">
+    <fieldset><legend>How useful was the coach for you?</legend>
+      <label><input type="radio" name="dpRate" value="1"> 1</label><label><input type="radio" name="dpRate" value="2"> 2</label><label><input type="radio" name="dpRate" value="3"> 3</label><label><input type="radio" name="dpRate" value="4"> 4</label><label><input type="radio" name="dpRate" value="5"> 5 (very useful)</label></fieldset>
+    <fieldset><legend>Are you closer to applying to a platform than before?</legend>
+      <label><input type="radio" name="dpCloser" value="yes"> Yes</label><label><input type="radio" name="dpCloser" value="partly"> Partly</label><label><input type="radio" name="dpCloser" value="no"> No</label></fieldset>
+    <fieldset><legend>Would you recommend it to a friend?</legend>
+      <label><input type="radio" name="dpRec" value="yes"> Yes</label><label><input type="radio" name="dpRec" value="maybe"> Maybe</label><label><input type="radio" name="dpRec" value="no"> No</label></fieldset>
+    <label for="dpBest">What helped you most?</label><textarea id="dpBest" rows="2" maxlength="400"></textarea>
+    <label for="dpHard">What was hard or confusing?</label><textarea id="dpHard" rows="2" maxlength="400"></textarea>
+    <p class="note">Please don't write your name or contact details in these boxes.</p>
+    <details><summary>See exactly what will be sent</summary><pre id="dpPrev"></pre></details>
+  </div>
+  <div class="df"><button type="button" class="btn" id="dpSend">Send by email</button><button type="button" class="btn ghost" id="dpDl">Download report file</button><button type="button" class="btn ghost" id="dpCopy">Copy</button><span class="note" id="dpMsg" role="status"></span></div>
+</dialog>
+
+<dialog class="ee" id="dlgPriv" aria-labelledby="dvT">
+  <div class="dh"><h2 id="dvT">Privacy and safety</h2><button type="button" class="btn small ghost" data-close>Close</button></div>
+  <div class="db">
+    <h3>What stays on your device</h3>
+    <ul><li>Your chat, profile, CV, plan and practice scores are saved only in this browser. We have no account for you.</li><li>"Delete my data" removes all of it from this browser at once.</li><li>Your email address and phone number stay on your device and are only used inside your CV file.</li></ul>
+    <h3>What is sent to get the coach's replies</h3>
+    <ul><li>Your messages, and the profile facts the coach needs, go through our server to OpenAI to produce each reply. Our server passes them on and does not save them.</li><li>OpenAI does not use data sent through its API to train its models.</li><li>An uploaded CV is read inside your browser. Phone numbers and bank or card numbers are removed before any text is sent.</li></ul>
+    <h3>What the coach will never do</h3>
+    <ul><li>Ask for ID or passport numbers, bank details, passwords or one-time codes.</li><li>Create accounts, apply or send messages for you. It prepares; you decide and act.</li><li>Ask about a diagnosis or disability. If you ask for an adjustment, it saves only the practical adjustment.</li><li>Promise you a job or income.</li></ul>
+    <h3>People in the loop</h3>
+    <ul><li>The coach is an AI and can make mistakes. Check important facts on each platform's official website.</li><li>You can reach a human mentor at any time with "Talk to a human mentor". The coach also offers this when you are stuck, when an offer looks like a scam, or when it is not sure.</li><li>Pilot reports contain no name, email, phone or chat text, and you see them before sending.</li></ul>
+    <p>Questions: <b>hello@alasemai.com</b></p>
+  </div>
+</dialog>
 
 <script>
 (function(){
@@ -1013,6 +1081,7 @@ $("#copyCv").addEventListener("click",function(){var t=cvText();var m=$("#copyMs
 /* =================== AI COACH (agent) =================== */
 var EA_API=((document.querySelector('meta[name="ea-api"]')||{}).content||"").replace(/\/$/,"");
 var A={msgs:store.get("ea_msgs")||[],plan:store.get("ea_plan")||[],log:store.get("ea_log")||[],a11y:store.get("ea_a11y")||{},needs:(function(v){return Array.isArray(v)?v:[]})(store.get("ea_needs")),evid:store.get("ea_evid")||[],trace:store.get("ea_trace")||[],cvt:store.get("ea_cvt")||"",busy:false};
+A.use=store.get("ea_use")||{};A.first=store.get("ea_first")||"";
 function aSave(){store.set("ea_msgs",A.msgs.slice(-80));store.set("ea_plan",A.plan);store.set("ea_log",A.log.slice(-60));store.set("ea_needs",A.needs);store.set("ea_evid",A.evid.slice(-80));store.set("ea_trace",A.trace.slice(-40));store.set("ea_cvt",A.cvt)}
 function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function norm(s){return String(s||"").toLowerCase().replace(/[^a-z0-9؀-ۿ ]+/g," ").replace(/\s+/g," ").trim()}
@@ -1059,6 +1128,7 @@ var TOOLS=[
  {type:"function",function:{name:"check_offer",description:"Check a job message or offer the user pasted for scam signs. Returns the signs found and the full checklist.",parameters:{type:"object",properties:{message:{type:"string",description:"The message text as the user pasted it"}},required:["message"]}}},
  {type:"function",function:{name:"skills_passport",description:"Build the user's Skills Passport from scored practice and mock interviews (evidence, not self-report) and show a download button.",parameters:{type:"object",properties:{}}}},
  {type:"function",function:{name:"plan_recovery",description:"After a rejection, a failed test or no reply: work out what is known about the cause, which other platforms still fit, and what to practise. Call it after log_application_event and before set_plan.",parameters:{type:"object",properties:{platform:{type:"string"},event:{type:"string",enum:["rejected","test_failed","no_reply"]},reason_given:{type:"string",description:"The reason the platform gave, in the user's words; empty if none"}},required:["platform","event"]}}},
+ {type:"function",function:{name:"request_mentor",description:"Offer the user a human mentor: shows a button that opens a ready message to the Al Asem team. Use when the user asks for a person, is stuck after two tries, is upset, an offer looks high-risk, or you are not sure of a fact.",parameters:{type:"object",properties:{reason:{type:"string",enum:["stuck","cv_review","scam","wrong_info","adjustment","other"]},summary:{type:"string",description:"One neutral line on what the user needs, without names or contact details"}},required:["reason"]}}},
  {type:"function",function:{name:"open_section",description:"Show the user a button that opens a part of the toolkit.",parameters:{type:"object",properties:{section:{type:"string",enum:["cv","platforms","training","safety","guide"]},label:{type:"string"}},required:["section"]}}}
 ];
 var MOD_T={};MODS.forEach(function(m){MOD_T[m.id]=m.t});
@@ -1124,8 +1194,10 @@ function runTool(name,args){
   else if(name==="check_offer"){var f=offerFlags(args.message);out={signs_found:f,risk:f.length>=2?"high":f.length?"medium":"no common signs found (still verify on the official site)",checklist:SCAM,advice:"If any sign is present: do not pay, do not share passwords or codes, do not reply; apply only through the platform's official website."};ui="Offer checked: "+(f.length?f.length+" warning sign"+(f.length>1?"s":"")+" found":"no common warning signs")}
   else if(name==="skills_passport"){var ps=passport();out=ps;ui={type:"pass"}}
   else if(name==="plan_recovery"){out=recovery(args);ui="Recovery plan worked out: "+out.alternatives.length+" other platform"+(out.alternatives.length===1?"":"s")+" still fit"}
+  else if(name==="request_mentor"){var RM={stuck:0,cv_review:1,scam:2,wrong_info:3,adjustment:4,other:5};out={shown:true,note:"A human mentor replies by email within 2 working days. The user sends the message themselves."};ui={type:"mentor",r:RM[args.reason]!=null?RM[args.reason]:5,s:String(args.summary||"").slice(0,200)}}
   else if(name==="open_section"){if(SEC_T[args.section]){out={shown:true};ui={type:"sec",id:args.section,label:args.label||("Open "+SEC_T[args.section])}}else out={error:"Unknown section"}}
   else out={error:"Unknown tool"};
+  A.use[name]=(A.use[name]||0)+1;store.set("ea_use",A.use);
   traceAdd(name,args,out,ui);
   aSave();wsRender();
   return {out:out,ui:ui};
@@ -1189,7 +1261,7 @@ function recovery(a){var plat=String(a.platform||""),ev=a.event,why=String(a.rea
   return {cause:cause,actions:act,alternatives:alts,practice_next:weak,tell_user:"A rejection without a reason is common and is not a judgement of the person."}}
 function stalled(){var out=[],now=Date.now();var by={};A.log.forEach(function(e){if(e.platform)by[norm(e.platform)]=e});
   Object.keys(by).forEach(function(k){var e=by[k];if((e.event==="applied"||e.event==="test_taken")&&(now-Date.parse(e.date))/864e5>=14)out.push({platform:e.platform,since:e.date,last_event:e.event})});return out}
-var TOOL_LABEL={update_profile:"Saved profile facts",profile_status:"Checked progress",match_platforms:"Matched platforms",prepare_cv:"Prepared CV",set_plan:"Updated the plan",mark_plan_step:"Updated a plan step",assign_practice:"Assigned practice",record_interview_result:"Scored a mock interview",log_application_event:"Logged an application event",check_offer:"Checked an offer for scams",skills_passport:"Built the Skills Passport",plan_recovery:"Worked out a recovery plan",open_section:"Opened a section",practice_scored:"Practice scored",cv_uploaded:"Read the uploaded CV"};
+var TOOL_LABEL={update_profile:"Saved profile facts",profile_status:"Checked progress",match_platforms:"Matched platforms",prepare_cv:"Prepared CV",set_plan:"Updated the plan",mark_plan_step:"Updated a plan step",assign_practice:"Assigned practice",record_interview_result:"Scored a mock interview",log_application_event:"Logged an application event",check_offer:"Checked an offer for scams",skills_passport:"Built the Skills Passport",plan_recovery:"Worked out a recovery plan",open_section:"Opened a section",request_mentor:"Offered a human mentor",practice_scored:"Practice scored",cv_uploaded:"Read the uploaded CV"};
 function traceAdd(name,args,out,ui){var d=new Date(),s="";
   if(name==="prepare_cv")s=out.tailored_for==="general"?"general CV":"tailored for "+out.tailored_for;
   else if(name==="match_platforms")s=(out.best_matches||[]).map(function(x){return x.name}).slice(0,3).join(", ");
@@ -1255,6 +1327,7 @@ function sysPrompt(){
   "- If the user pastes a job message or offer, always call check_offer with the text, then explain the signs found.",
   "- Under 18: they may practise, but do not guide them to create platform accounts.",
   "- When the user wants a part of the toolkit, use open_section.",
+  "- Human help: call request_mentor when the user asks for a person, is still stuck after two tries, seems upset, check_offer finds high risk, or you are not sure of a fact. Say a human mentor replies by email within 2 working days.",
   "Today is "+today()+"."].join("\n");
 }
 
@@ -1305,6 +1378,7 @@ function uiCard(ui){
   if(ui.type==="cv"){d.innerHTML='<b>Your CV is ready'+(ui.target?' (tailored for '+esc(ui.target)+')':'')+'.</b> <button type="button" class="btn small" data-a="docx">Download Word</button> <button type="button" class="btn small" data-a="pdf">Download PDF</button> <a href="#cv">See it</a>';return d}
   if(ui.type==="prac"){d.innerHTML='<b>Practice: </b><span></span> <button type="button" class="btn small">Start practice</button>';d.querySelector("span").textContent=MOD_T[ui.id];d.querySelector("button").addEventListener("click",function(){cur=ui.id;store.set("mod",cur);location.hash="training"});return d}
   if(ui.type==="pass"){d.innerHTML='<b>Your Skills Passport is ready.</b> <button type="button" class="btn small" data-pp="1">Download PDF</button>';d.querySelector("button").addEventListener("click",passportPdf);return d}
+  if(ui.type==="mentor"){d.innerHTML='<b>A human mentor can help with this.</b> ';var mb=document.createElement("button");mb.type="button";mb.className="btn small";mb.textContent="Talk to a human mentor";mb.addEventListener("click",function(){openMentor(ui.r,ui.s)});d.appendChild(mb);return d}
   if(ui.type==="sec"){var a=document.createElement("a");a.href="#"+ui.id;a.className="btn small";a.textContent=ui.label;d.appendChild(a);return d}
   if(ui.type==="plat"){d.textContent="✓ Matched platforms: "+(ui.items.join(", ")||"none yet");var l=document.createElement("a");l.href="#platforms";l.textContent=" See details";d.appendChild(l);return d}
   return d;
@@ -1348,7 +1422,7 @@ function initCoach(){
   var qk=$("#quick");if(qk&&!qk.querySelector("[data-pass]")){var qb=document.createElement("button");qb.type="button";qb.className=(qk.querySelector("button")||{}).className||"";qb.dataset.pass="1";qb.textContent="Show my Skills Passport";qk.appendChild(qb)}
   $$("#quick button").forEach(function(b){b.addEventListener("click",function(){coachTurn(b.textContent)})});
   $("#cclear").addEventListener("click",function(){var d=$("#cdel");d.hidden=!d.hidden});
-  $("#cdelYes").addEventListener("click",function(){["ea_msgs","ea_plan","ea_log","ea_needs","ea_evid","ea_trace","ea_cvt","profile","scores"].forEach(function(k){try{localStorage.removeItem((MODE==="oman"?"b3.":"aa.")+k)}catch(e){}});location.reload()});
+  $("#cdelYes").addEventListener("click",function(){["ea_msgs","ea_plan","ea_log","ea_needs","ea_evid","ea_trace","ea_cvt","ea_use","ea_first","profile","scores"].forEach(function(k){try{localStorage.removeItem((MODE==="oman"?"b3.":"aa.")+k)}catch(e){}});location.reload()});
   $("#cdelNo").addEventListener("click",function(){$("#cdel").hidden=true});
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$("#cmic");
   if(!SR){mic.hidden=true}else{var rec=null;mic.addEventListener("click",function(){
@@ -1361,6 +1435,62 @@ function initCoach(){
 }
 initCoach();
 window.EA_test={score:function(id,p){saveScore(id,p)},cv:function(){return cvData()}};
+
+/* ---------- pilot report, human mentor, privacy ---------- */
+var EE_MAIL="hello@alasemai.com";
+(function(){if(!A.first){var ds=[].concat(A.trace.map(function(x){return String(x.t||"").slice(0,10)}),A.evid.map(function(x){return x.date}),A.log.map(function(x){return x.date})).filter(Boolean).sort();A.first=ds[0]||today();store.set("ea_first",A.first)}})();
+function pilotData(extra){
+  var r=readiness(),done=r.filter(function(x){return x[0]}).length,users=A.msgs.filter(function(m){return m.role==="user"});
+  var days={};A.trace.forEach(function(x){if(x.t)days[String(x.t).slice(0,10)]=1});A.evid.forEach(function(x){if(x.date)days[x.date]=1});A.log.forEach(function(x){if(x.date)days[x.date]=1});
+  var ev={};A.log.forEach(function(e){ev[e.event]=(ev[e.event]||0)+1});
+  var plats=A.log.map(function(e){return e.platform}).filter(function(v,i,a){return v&&a.indexOf(v)===i});
+  var prac={};MODS.forEach(function(m){if(scores[m.id]!=null)prac[m.id]=scores[m.id]});
+  var iv=A.evid.filter(function(e){return e.kind==="interview"});
+  var a11y=Object.keys(A.a11y||{}).filter(function(k){return A.a11y[k]});
+  return Object.assign({report:"Eternity Employability Agent pilot report",version:1,date:today(),first_use:A.first,active_days:Object.keys(days).length,
+    country:profile.country||"",messages_sent:users.length,
+    wrote_in:{arabic:users.some(function(m){return /[؀-ۿ]/.test(m.content||"")}),english:users.some(function(m){return /[a-z]{3}/i.test(m.content||"")&&!/^\[\[CV:/.test(m.content||"")})},
+    cv_uploaded:!!A.use.cv_uploaded||A.trace.some(function(x){return x.a===TOOL_LABEL.cv_uploaded}),
+    cv_prepared:(A.use.prepare_cv||0)>0||A.trace.some(function(x){return x.a===TOOL_LABEL.prepare_cv}),
+    readiness_percent:Math.round(done/r.length*100),
+    plan_steps:{total:A.plan.length,done:A.plan.filter(function(s){return s.done}).length},
+    platforms_matched:(A.use.match_platforms||0)>0,application_events:ev,platforms_reported:plats,
+    practice_best_scores:prac,practice_passed_80:Object.keys(prac).filter(function(k){return prac[k]>=80}).length,
+    mock_interviews:{count:iv.length,best:iv.length?Math.max.apply(null,iv.map(function(e){return +e.score||0})):null},
+    offers_checked:A.use.check_offer||0,mentor_offered:A.use.request_mentor||0,
+    accessibility_used:a11y.concat(A.needs||[]),coach_actions:A.use},extra||{});
+}
+function pilotText(d){var L=["Eternity Employability Agent — pilot report","Date: "+d.date+(d.tester_code?"  |  Tester: "+d.tester_code:"")];
+  if(d.feedback){var f=d.feedback;L.push("Usefulness (1-5): "+(f.rating||"-")+"  |  Closer to applying: "+(f.closer||"-")+"  |  Would recommend: "+(f.recommend||"-"));if(f.helped_most)L.push("Helped most: "+f.helped_most);if(f.hard)L.push("Hard or confusing: "+f.hard)}
+  L.push("Using since "+d.first_use+", active on "+d.active_days+" day(s), "+d.messages_sent+" messages"+(d.country?", country "+d.country:""),
+    "Ready to apply: "+d.readiness_percent+"%  |  CV prepared: "+(d.cv_prepared?"yes":"no")+"  |  Plan: "+d.plan_steps.done+"/"+d.plan_steps.total+" steps",
+    "Applications: "+(Object.keys(d.application_events).map(function(k){return k.replace(/_/g," ")+" "+d.application_events[k]}).join(", ")||"none yet"),
+    "Practice passed (80%+): "+d.practice_passed_80+"  |  Mock interviews: "+d.mock_interviews.count,
+    "Accessibility used: "+(d.accessibility_used.join(", ")||"none"));
+  L.push("","DATA "+JSON.stringify(d));return L.join("\n")}
+function mailto(subj,body){var u="mailto:"+EE_MAIL+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);if(u.length>1900)u=u.slice(0,1900).replace(/%[0-9A-F]?$/i,"");location.href=u}
+function copyText(s,el){var ok=function(){el.textContent="Copied"},no=function(){el.textContent="Copy failed — select the text and copy it"};try{navigator.clipboard.writeText(s).then(ok,no)}catch(e){no()}}
+function dlg(id){var d=$(id);if(d&&d.showModal&&!d.open)d.showModal();else if(d)d.setAttribute("open","");return d}
+$$("dialog.ee [data-close]").forEach(function(b){b.addEventListener("click",function(){var d=b.closest("dialog");d.close?d.close():d.removeAttribute("open")})});
+function pilotForm(){var q=function(n){var x=document.querySelector('input[name="'+n+'"]:checked');return x?x.value:""};
+  var code=($("#dpCode").value||"").replace(/[^A-Za-z0-9_-]/g,"").slice(0,12);
+  return pilotData({tester_code:code,feedback:{rating:+q("dpRate")||null,closer:q("dpCloser"),recommend:q("dpRec"),helped_most:$("#dpBest").value.trim().slice(0,400),hard:$("#dpHard").value.trim().slice(0,400)}})}
+function pilotPrev(){$("#dpPrev").textContent=pilotText(pilotForm())}
+$("#pilotBtn").addEventListener("click",function(){$("#dpMsg").textContent="";pilotPrev();dlg("#dlgPilot")});
+$("#dlgPilot").addEventListener("input",pilotPrev);$("#dlgPilot").addEventListener("change",pilotPrev);
+$("#dpSend").addEventListener("click",function(){var d=pilotForm();mailto("Pilot report"+(d.tester_code?" "+d.tester_code:"")+" — "+d.date,pilotText(d));$("#dpMsg").textContent="Your email app should open. Press Send there."});
+$("#dpDl").addEventListener("click",function(){var d=pilotForm();saveBlob(new Blob([JSON.stringify(d,null,2)],{type:"application/json"}),"pilot-report-"+(d.tester_code||"tester")+"-"+d.date+".json");$("#dpMsg").textContent="Saved. Send the file to "+EE_MAIL+"."});
+$("#dpCopy").addEventListener("click",function(){copyText(pilotText(pilotForm()),$("#dpMsg"))});
+function mentorBody(){var b=$("#dmText").value.trim();var s=$("#dmReason").value;var t="Reason: "+s+"\n\n"+(b||"(no message)");if($("#dmSum").checked){var d=pilotData();t+="\n\n— Progress summary (no personal details) —\nReady to apply: "+d.readiness_percent+"%, plan "+d.plan_steps.done+"/"+d.plan_steps.total+", practice passed "+d.practice_passed_80+", applications: "+(Object.keys(d.application_events).map(function(k){return k.replace(/_/g," ")+" "+d.application_events[k]}).join(", ")||"none yet")+(d.country?", country "+d.country:"")}return t}
+function openMentor(r,s){$("#dmMsg").textContent="";if(r!=null)$("#dmReason").selectedIndex=r;if(s&&!$("#dmText").value)$("#dmText").value=s;dlg("#dlgMentor");$("#dmText").focus()}
+$("#mentorBtn").addEventListener("click",function(){openMentor()});
+$("#dmSend").addEventListener("click",function(){mailto("Mentor request — "+$("#dmReason").value,mentorBody());$("#dmMsg").textContent="Your email app should open. Press Send there."});
+$("#dmCopy").addEventListener("click",function(){copyText("To: "+EE_MAIL+"\n\n"+mentorBody(),$("#dmMsg"))});
+$("#privBtn").addEventListener("click",function(){dlg("#dlgPriv")});
+$("#privLink").addEventListener("click",function(e){e.preventDefault();dlg("#dlgPriv")});
+$("#mentorLink").addEventListener("click",function(e){e.preventDefault();openMentor()});
+window.EA_test.pilot=function(){return pilotData()};
+
 
 route();
 })();
