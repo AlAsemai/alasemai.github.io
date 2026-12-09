@@ -305,7 +305,9 @@ dialog.ee ul{margin:0;padding-inline-start:18px;display:grid;gap:4px}
         <div class="panel"><h3>Help and feedback</h3><div id="helpRow">
           <button type="button" class="btn small" id="mentorBtn">Talk to a human mentor</button>
           <button type="button" class="btn small ghost" id="pilotBtn">Send my pilot report</button>
-          <button type="button" class="btn small ghost" id="privBtn">Privacy and safety</button></div></div>
+          <button type="button" class="btn small ghost" id="privBtn">Privacy and safety</button>
+          <button type="button" class="btn small ghost" id="orgBtn">Join my organisation</button></div>
+          <p class="note" id="orgStatus" hidden></p></div>
         <p class="note">Your chat and profile are kept only in this browser. Never share ID numbers, bank details or passwords here.</p>
       </aside>
     </div>
@@ -588,17 +590,35 @@ dialog.ee ul{margin:0;padding-inline-start:18px;display:grid;gap:4px}
   <div class="df"><button type="button" class="btn" id="dpSend">Send by email</button><button type="button" class="btn ghost" id="dpDl">Download report file</button><button type="button" class="btn ghost" id="dpCopy">Copy</button><span class="note" id="dpMsg" role="status"></span></div>
 </dialog>
 
+<dialog class="ee" id="dlgOrg" aria-labelledby="doT">
+  <div class="dh"><h2 id="doT">Join my organisation</h2><button type="button" class="btn small ghost" data-close>Close</button></div>
+  <div class="db" id="orgJoinBox">
+    <p>If a university, programme or organisation is supporting you, you can share your <b>progress</b> with them so they can help you. This is optional.</p>
+    <label for="doCode">Organisation code</label>
+    <div style="display:flex;gap:8px"><input type="text" id="doCode" maxlength="12" placeholder="e.g. 7KQ2MD" style="text-transform:uppercase"><button type="button" class="btn small ghost" id="doCheck">Check</button></div>
+    <p class="note" id="doName" role="status"></p>
+    <label for="doMember">Your member ID (given by your organisation, not your name)</label>
+    <input type="text" id="doMember" maxlength="24" placeholder="e.g. Y014">
+    <div class="callout"><b>What they will see:</b> your member ID, country, how ready you are to apply, whether your CV is done, your plan progress, how many practice tasks you passed, and your application results (applied, test, interview, accepted, first payment).<br><b>What they will never see:</b> your name, email, phone, CV text or any of your chats.<br>You can stop sharing at any time.</div>
+    <label style="display:flex;gap:7px;font-weight:400"><input type="checkbox" id="doAgree"> I agree to share my progress with this organisation</label>
+  </div>
+  <div class="db" id="orgOnBox" hidden><p id="orgOnText"></p><p class="note">Your progress updates automatically while you use the coach. Your name, contact details and chats are never shared.</p></div>
+  <div class="df"><button type="button" class="btn" id="doJoin">Join and share progress</button><button type="button" class="btn ghost" id="doLeave" hidden>Stop sharing</button><span class="note" id="doMsg" role="status"></span></div>
+</dialog>
+
 <dialog class="ee" id="dlgPriv" aria-labelledby="dvT">
   <div class="dh"><h2 id="dvT">Privacy and safety</h2><button type="button" class="btn small ghost" data-close>Close</button></div>
   <div class="db">
     <h3>What stays on your device</h3>
     <ul><li>Your chat, profile, CV, plan and practice scores are saved only in this browser. We have no account for you.</li><li>"Delete my data" removes all of it from this browser at once.</li><li>Your email address and phone number stay on your device and are only used inside your CV file.</li></ul>
     <h3>What is sent to get the coach's replies</h3>
-    <ul><li>Your messages, and the profile facts the coach needs, go through our server to OpenAI to produce each reply. Our server passes them on and does not save them.</li><li>OpenAI does not use data sent through its API to train its models.</li><li>An uploaded CV is read inside your browser. Phone numbers and bank or card numbers are removed before any text is sent.</li></ul>
+    <ul><li>Your messages, and the profile facts the coach needs, go through our server to OpenAI to produce each reply. Our server passes them on and does not save them. It keeps only an anonymous daily count of requests, deleted after 2 days, to prevent misuse.</li><li>We ask OpenAI not to store the replies, and OpenAI does not use data sent through its API to train its models.</li><li>An uploaded CV is read inside your browser. Phone numbers and bank or card numbers are removed before any text is sent.</li></ul>
     <h3>What the coach will never do</h3>
     <ul><li>Ask for ID or passport numbers, bank details, passwords or one-time codes.</li><li>Create accounts, apply or send messages for you. It prepares; you decide and act.</li><li>Ask about a diagnosis or disability. If you ask for an adjustment, it saves only the practical adjustment.</li><li>Promise you a job or income.</li></ul>
     <h3>People in the loop</h3>
     <ul><li>The coach is an AI and can make mistakes. Check important facts on each platform's official website.</li><li>You can reach a human mentor at any time with "Talk to a human mentor". The coach also offers this when you are stuck, when an offer looks like a scam, or when it is not sure.</li><li>Pilot reports contain no name, email, phone or chat text, and you see them before sending.</li></ul>
+    <h3>Sharing with an organisation (optional)</h3>
+    <ul><li>Only if you choose "Join my organisation" and agree. Your organisation sees your member ID and progress numbers, never your name, contact details, CV text or chats.</li><li>"Stop sharing" or "Delete my data" removes your progress from our server.</li></ul>
     <p>Questions: <b>hello@alasemai.com</b></p>
   </div>
 </dialog>
@@ -1490,6 +1510,35 @@ $("#privBtn").addEventListener("click",function(){dlg("#dlgPriv")});
 $("#privLink").addEventListener("click",function(e){e.preventDefault();dlg("#dlgPriv")});
 $("#mentorLink").addEventListener("click",function(e){e.preventDefault();openMentor()});
 window.EA_test.pilot=function(){return pilotData()};
+
+/* ---------- organisation sharing (consented progress summary) ---------- */
+var ORG=store.get("ea_org")||null,orgLast="",orgAt=0,orgBusy=false;
+function orgApi(path,body){return fetch(EA_API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j.code||("http_"+r.status);return j})})}
+function orgSummary(){var d=pilotData(),e=d.application_events||{};return {r:d.readiness_percent,cv:d.cv_prepared?1:0,ps:d.plan_steps.done,pt:d.plan_steps.total,ap:e.applied||0,ts:e.test_taken||0,iv:e.interview_done||0,ac:e.accepted||0,rj:e.rejected||0,fp:e.first_payment||0,pr:d.practice_passed_80,mi:d.mock_interviews.count,d:d.active_days,x:d.accessibility_used.length?1:0,c:d.country||""}}
+function orgSync(force){if(!ORG||!EA_API||orgBusy)return;var s=JSON.stringify(orgSummary());if(!force&&(s===orgLast||Date.now()-orgAt<180000))return;
+  orgBusy=true;orgApi("/org/sync",{code:ORG.code,member:ORG.member,token:ORG.token,summary:JSON.parse(s)}).then(function(){orgLast=s;orgAt=Date.now()},function(c){if(c==="no_member"||c==="forbidden"){ORG=null;store.set("ea_org",null);orgUi()}}).then(function(){orgBusy=false})}
+function orgUi(){var on=!!ORG;$("#orgStatus").hidden=!on;$("#orgStatus").textContent=on?"Sharing progress with "+ORG.name+" (member "+ORG.member+")":"";
+  $("#orgBtn").textContent=on?"My organisation":"Join my organisation";$("#orgJoinBox").hidden=on;$("#orgOnBox").hidden=!on;$("#doJoin").hidden=on;$("#doLeave").hidden=!on;
+  if(on)$("#orgOnText").textContent="You are sharing your progress with "+ORG.name+" as member "+ORG.member+"."}
+var orgErr={no_org:"No organisation has this code. Check it with your organisation.",taken:"This member ID is already in use. Check it with your organisation.",limit:"Too many tries today. Please try tomorrow.",bad_request:"Please check the code and member ID."};
+function orgCheck(){var c=$("#doCode").value.trim().toUpperCase();$("#doName").textContent="";if(!c)return Promise.resolve(null);
+  return orgApi("/org/info",{code:c}).then(function(j){$("#doName").textContent="✓ "+j.name;return j},function(e){$("#doName").textContent=orgErr[e]||"Could not check the code. Try again.";return null})}
+$("#doCheck").addEventListener("click",orgCheck);
+$("#orgBtn").addEventListener("click",function(){$("#doMsg").textContent="";orgUi();dlg("#dlgOrg")});
+$("#doJoin").addEventListener("click",function(){var m=$("#doMember").value.trim(),c=$("#doCode").value.trim().toUpperCase();
+  if(!EA_API){$("#doMsg").textContent="The server is not connected.";return}
+  if(!c||!m){$("#doMsg").textContent="Please enter the organisation code and your member ID.";return}
+  if(!$("#doAgree").checked){$("#doMsg").textContent="Please tick the box to agree first.";return}
+  $("#doMsg").textContent="Joining…";
+  orgApi("/org/join",{code:c,member:m}).then(function(j){ORG={code:c.replace(/[^A-Z0-9]/g,""),member:m.replace(/[^A-Za-z0-9_-]/g,""),token:j.token,name:j.name};store.set("ea_org",ORG);orgUi();$("#doMsg").textContent="Done. Your progress is now shared.";orgSync(true)},
+    function(e){$("#doMsg").textContent=orgErr[e]||"Could not join. Please try again."})});
+$("#doLeave").addEventListener("click",function(){if(!ORG)return;$("#doMsg").textContent="Stopping…";
+  orgApi("/org/leave",{code:ORG.code,member:ORG.member,token:ORG.token}).then(function(){},function(){}).then(function(){ORG=null;store.set("ea_org",null);orgUi();$("#doMsg").textContent="Sharing stopped. Your progress was removed from our server."})});
+$("#cdelYes").addEventListener("click",function(){if(ORG&&EA_API&&navigator.sendBeacon){try{navigator.sendBeacon(EA_API+"/org/leave",JSON.stringify({code:ORG.code,member:ORG.member,token:ORG.token}))}catch(e){}}try{localStorage.removeItem((MODE==="oman"?"b3.":"aa.")+"ea_org")}catch(e){}});
+orgUi();setInterval(function(){orgSync(false)},60000);document.addEventListener("visibilitychange",function(){if(document.hidden)orgSync(true)});setTimeout(function(){orgSync(true)},3000);
+(function(){var q=/[?&]org=([A-Za-z0-9]{4,12})/.exec(location.search);if(q&&!ORG){$("#doCode").value=q[1].toUpperCase();setTimeout(function(){orgCheck();dlg("#dlgOrg")},600)}})();
+window.EA_test.org=function(){return {ORG:ORG,sum:orgSummary()}};
+
 
 
 route();

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="ea-api" content="https://ee-agent.khldsror2024.workers.dev">
+<title>Organisation Dashboard · Eternity Employability Agent</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{--paper:#f2f3f0;--panel:#fff;--ink:#17212b;--muted:#5a6570;--line:#d3d8d2;--accent:#0d5a54;--soft:#e3efed;--good:#2e7d32;--warn:#a86a10;--bad:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "IBM Plex Sans","Segoe UI",Arial,sans-serif}
+.top{background:var(--panel);border-bottom:1px solid var(--line)}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.brand{display:flex;gap:12px;align-items:center}
+.mark{width:40px;height:40px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+h1{font-size:20px;margin:0}h2{font-size:18px;margin:0 0 8px}
+.sub{color:var(--muted);font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:16px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+label{display:grid;gap:4px;font-weight:600;font-size:14px;margin-bottom:10px}
+input{font:inherit;padding:8px;border:1px solid var(--line);width:100%}
+.btn{background:var(--accent);color:#fff;border:1px solid var(--accent);padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;min-height:40px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.note{font-size:13px;color:var(--muted)}
+.callout{border-inline-start:3px solid var(--warn);background:#fbf1df;padding:10px 12px;font-size:14px}
+.creds{font:600 16px ui-monospace,Consolas,monospace;background:var(--soft);padding:10px;border:1px dashed var(--accent);word-break:break-all}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.k{background:var(--panel);border:1px solid var(--line);padding:12px}.k b{display:block;font-size:26px;color:var(--accent);line-height:1.2}.k span{font-size:13px;color:var(--muted)}
+.funnel{display:grid;gap:8px}
+.frow{display:grid;grid-template-columns:170px 1fr 70px;gap:10px;align-items:center;font-size:14px}
+.bar{height:22px;background:var(--soft);position:relative}.bar i{position:absolute;inset:0 auto 0 0;background:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+th{background:var(--soft);cursor:pointer;white-space:nowrap}
+td.n{text-align:center}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border:1px solid}
+.pill.g{color:var(--good);border-color:var(--good)}.pill.y{color:var(--warn);border-color:var(--warn)}.pill.r{color:var(--bad);border-color:var(--bad)}
+.bar-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.invite{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.invite code{background:var(--soft);padding:6px 8px;font-size:13px;word-break:break-all}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap brand"><div class="mark" aria-hidden="true">EE</div><div><h1>Organisation Dashboard</h1><div class="sub">Eternity Employability Agent · follow your young people's progress toward their first remote job</div></div></div></header>
+
+<main class="wrap">
+<section id="start" class="grid2">
+  <div class="panel">
+    <h2>Open your dashboard</h2>
+    <label for="inCode">Organisation code<input id="inCode" maxlength="12" autocomplete="off" style="text-transform:uppercase"></label>
+    <label for="inKey">Admin key<input id="inKey" type="password" maxlength="40" autocomplete="off"></label>
+    <label style="display:flex;gap:7px;font-weight:400"><input type="checkbox" id="inRemember" style="width:auto"> Remember on this computer</label>
+    <button class="btn" id="open">Open dashboard</button> <span class="note" id="openMsg" role="status"></span>
+  </div>
+  <div class="panel">
+    <h2>New organisation?</h2>
+    <p class="note">Create a space for your university, programme or NGO in one minute. You get a code to give your young people, and an admin key for you.</p>
+    <label for="newName">Organisation or programme name<input id="newName" maxlength="80" placeholder="e.g. Youth Digital Jobs Programme 2027"></label>
+    <button class="btn ghost" id="create">Create</button> <span class="note" id="createMsg" role="status"></span>
+    <div id="created" hidden>
+      <div class="callout" style="margin:10px 0"><b>Save these now.</b> The admin key is shown only once and cannot be recovered.</div>
+      <div class="creds" id="credsText"></div>
+      <p><button class="btn ghost" id="dlCreds">Download as a file</button> <button class="btn" id="openNew">Open my dashboard</button></p>
+    </div>
+  </div>
+</section>
+
+<section id="dash" hidden>
+  <div class="bar-actions">
+    <h2 id="orgName" style="margin:0;flex:1"></h2>
+    <button class="btn ghost" id="refresh">Refresh</button>
+    <button class="btn ghost" id="csv">Download CSV</button>
+    <button class="btn ghost" id="copySum">Copy summary</button>
+    <button class="btn ghost" id="signout">Sign out</button>
+    <span class="note" id="dashMsg" role="status"></span>
+  </div>
+  <div class="panel">
+    <b>Invite your young people</b>
+    <p class="note" style="margin:4px 0 8px">Give each person a member ID (for example Y001, Y002…), never their name. Share this link; they enter their member ID and agree before anything is shared.</p>
+    <div class="invite"><code id="inviteLink"></code><button class="btn ghost" id="copyLink">Copy link</button></div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="panel"><h2>Journey</h2><div class="funnel" id="funnel"></div><p class="note" style="margin:10px 0 0">Each bar shows how many members have reached that step.</p></div>
+  <div class="panel" style="overflow-x:auto"><h2>Members</h2><table id="tbl"></table><p class="note" id="empty"></p></div>
+  <p class="note">Members choose to share and can stop at any time. You see progress numbers only: no names, contact details, CV text or chats.</p>
+</section>
+</main>
+
+<script>
+(function(){"use strict";
+var API=((document.querySelector('meta[name="ea-api"]')||{}).content||"").replace(/\/$/,"");
+var $=function(s){return document.querySelector(s)};
+var S={code:"",key:"",name:"",members:[],sort:"u",dir:-1};
+var ERR={forbidden:"The code or admin key is not correct.",limit:"Too many new organisations from this connection today. Try tomorrow.",bad_request:"Please check what you entered.",busy:"The server is busy. Try again in a minute."};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function api(path,body){return fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw j.code||("http_"+r.status);return j})})}
+function mem(k,v){try{if(v===undefined)return localStorage.getItem("eeorg."+k);if(v===null)localStorage.removeItem("eeorg."+k);else localStorage.setItem("eeorg."+k,v)}catch(e){return null}}
+function pct(n,d){return d?Math.round(n/d*100)+"%":"–"}
+function daysAgo(d){if(!d)return 999;return Math.floor((Date.now()-new Date(d+"T00:00:00Z").getTime())/864e5)}
+function stage(m){if(m.fp)return ["First payment","g"];if(m.ac)return ["Accepted","g"];if(m.iv||m.ts)return ["Testing / interview","y"];if(m.ap)return ["Applied","y"];if(m.cv)return ["CV ready","y"];return ["Getting started","r"]}
+
+function load(){$("#dashMsg").textContent="Loading…";
+  return api("/org/list",{code:S.code,key:S.key}).then(function(j){S.name=j.name;S.members=j.members||[];render();$("#dashMsg").textContent="Updated "+new Date().toLocaleTimeString()},
+    function(e){$("#dashMsg").textContent=ERR[e]||"Could not load. Check your connection.";throw e})}
+function render(){
+  var M=S.members,n=M.length;
+  $("#orgName").textContent=S.name+" · code "+S.code;
+  var link="https://alasemai.com/tools/eternity-employability-agent.html?org="+S.code;$("#inviteLink").textContent=link;
+  var cnt=function(f){return M.filter(f).length};
+  var active=cnt(function(m){return daysAgo(m.u)<=7}),cv=cnt(function(m){return m.cv}),ap=cnt(function(m){return m.ap||m.ts||m.iv||m.ac||m.fp}),
+      ac=cnt(function(m){return m.ac||m.fp}),fp=cnt(function(m){return m.fp}),pr=cnt(function(m){return m.pr>=3}),x=cnt(function(m){return m.x});
+  var avgR=n?Math.round(M.reduce(function(s,m){return s+(m.r||0)},0)/n):0;
+  var K=[[n,"members sharing"],[active,"active in the last 7 days"],[avgR+"%","average 'ready to apply'"],[pct(cv,n),"CV ready"],[pct(ap,n),"applied to a platform"],[ac,"accepted on a platform"],[fp,"received a first payment"],[pct(x,n),"use accessibility features"]];
+  $("#kpis").innerHTML=K.map(function(k){return '<div class="k"><b>'+esc(k[0])+'</b><span>'+esc(k[1])+'</span></div>'}).join("");
+  var F=[["Joined",n],["CV ready",cv],["Passed 3+ practice tasks",pr],["Applied",ap],["Accepted",ac],["First payment",fp]];
+  $("#funnel").innerHTML=F.map(function(f){var w=n?Math.round(f[1]/n*100):0;return '<div class="frow"><span>'+esc(f[0])+'</span><div class="bar" role="img" aria-label="'+esc(f[0])+': '+f[1]+' of '+n+'"><i style="width:'+w+'%"></i></div><b>'+f[1]+'</b></div>'}).join("");
+  var cols=[["member","Member"],["c","Country"],["stage","Stage"],["r","Ready"],["plan","Plan"],["pr","Practice passed"],["mi","Mock interviews"],["ap","Applied"],["ac","Accepted"],["fp","Paid"],["u","Last update"]];
+  var rows=M.slice().map(function(m){var o=Object.assign({},m);o.stage=stage(m)[0];o.plan=m.pt?m.ps/m.pt:-1;return o});
+  rows.sort(function(a,b){var x=a[S.sort],y=b[S.sort];if(x==null)x="";if(y==null)y="";return (x>y?1:x<y?-1:0)*S.dir});
+  $("#tbl").innerHTML='<thead><tr>'+cols.map(function(c){return '<th data-k="'+c[0]+'" scope="col" aria-sort="'+(S.sort===c[0]?(S.dir>0?"ascending":"descending"):"none")+'">'+c[1]+(S.sort===c[0]?(S.dir>0?" ▲":" ▼"):"")+'</th>'}).join("")+'</tr></thead><tbody>'+
+    rows.map(function(m){var st=stage(m),old=daysAgo(m.u);return '<tr><td><b>'+esc(m.member)+'</b></td><td>'+esc(m.c||"–")+'</td><td><span class="pill '+st[1]+'">'+esc(st[0])+'</span></td><td class="n">'+(m.r||0)+'%</td><td class="n">'+(m.pt?m.ps+"/"+m.pt:"–")+'</td><td class="n">'+(m.pr||0)+'</td><td class="n">'+(m.mi||0)+'</td><td class="n">'+(m.ap||0)+'</td><td class="n">'+(m.ac?"✓":"")+'</td><td class="n">'+(m.fp?"✓":"")+'</td><td>'+esc(m.u||"")+(old>14?' <span class="pill r">inactive</span>':'')+'</td></tr>'}).join("")+'</tbody>';
+  $("#empty").textContent=n?"":"No members yet. Share the invite link with your young people.";
+  [].forEach.call(document.querySelectorAll("#tbl th"),function(th){th.addEventListener("click",function(){var k=th.dataset.k;if(S.sort===k)S.dir*=-1;else{S.sort=k;S.dir=k==="member"||k==="c"?1:-1}render()})});
+}
+function show(){$("#start").hidden=true;$("#dash").hidden=false;load().catch(function(){})}
+$("#open").addEventListener("click",function(){var c=$("#inCode").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,""),k=$("#inKey").value.trim();
+  if(!c||!k){$("#openMsg").textContent="Enter the code and admin key.";return}
+  $("#openMsg").textContent="Checking…";S.code=c;S.key=k;
+  api("/org/list",{code:c,key:k}).then(function(j){if($("#inRemember").checked){mem("code",c);mem("key",k)}S.name=j.name;S.members=j.members||[];$("#openMsg").textContent="";$("#start").hidden=true;$("#dash").hidden=false;render();$("#dashMsg").textContent="Updated "+new Date().toLocaleTimeString()},
+    function(e){$("#openMsg").textContent=ERR[e]||"Could not open. Check your connection."})});
+var NEW=null;
+$("#create").addEventListener("click",function(){var nm=$("#newName").value.trim();if(nm.length<2){$("#createMsg").textContent="Enter a name.";return}
+  $("#createMsg").textContent="Creating…";api("/org/create",{name:nm}).then(function(j){NEW=j;$("#createMsg").textContent="";$("#created").hidden=false;
+    $("#credsText").innerHTML="Organisation: "+esc(j.name)+"<br>Code: "+esc(j.code)+"<br>Admin key: "+esc(j.adminKey)},function(e){$("#createMsg").textContent=ERR[e]||"Could not create. Try again."})});
+$("#dlCreds").addEventListener("click",function(){if(!NEW)return;var t="Eternity Employability Agent — organisation access\n\nOrganisation: "+NEW.name+"\nCode (give to members): "+NEW.code+"\nAdmin key (keep private): "+NEW.adminKey+"\n\nDashboard: https://alasemai.com/tools/org-dashboard.html\nInvite link: https://alasemai.com/tools/eternity-employability-agent.html?org="+NEW.code+"\n";
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download="organisation-access-"+NEW.code+".txt";document.body.appendChild(a);a.click();a.remove()});
+$("#openNew").addEventListener("click",function(){if(!NEW)return;S.code=NEW.code;S.key=NEW.adminKey;show()});
+$("#refresh").addEventListener("click",function(){load().catch(function(){})});
+$("#signout").addEventListener("click",function(){mem("code",null);mem("key",null);location.reload()});
+$("#copyLink").addEventListener("click",function(){navigator.clipboard.writeText($("#inviteLink").textContent).then(function(){$("#dashMsg").textContent="Link copied"},function(){})});
+$("#csv").addEventListener("click",function(){var h=["member","country","stage","ready_percent","cv_ready","plan_done","plan_total","practice_passed","mock_interviews","applied","tests","interviews","accepted","rejected","first_payment","active_days","accessibility","joined","last_update"];
+  var L=[h.join(",")].concat(S.members.map(function(m){return [m.member,m.c||"",stage(m)[0],m.r||0,m.cv||0,m.ps||0,m.pt||0,m.pr||0,m.mi||0,m.ap||0,m.ts||0,m.iv||0,m.ac||0,m.rj||0,m.fp||0,m.d||0,m.x||0,m.j||"",m.u||""].map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(",")}));
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+L.join("\n")],{type:"text/csv"}));a.download="members-"+S.code+".csv";document.body.appendChild(a);a.click();a.remove()});
+$("#copySum").addEventListener("click",function(){var M=S.members,n=M.length;if(!n)return;var c=function(f){return M.filter(f).length};
+  var t=S.name+": "+n+" members sharing progress. "+pct(c(function(m){return m.cv}),n)+" have a platform-ready CV, "+pct(c(function(m){return m.ap||m.ts||m.iv||m.ac||m.fp}),n)+" applied to an AI-training platform, "+c(function(m){return m.ac||m.fp})+" accepted and "+c(function(m){return m.fp})+" received a first payment. "+pct(c(function(m){return m.x}),n)+" use accessibility features.";
+  navigator.clipboard.writeText(t).then(function(){$("#dashMsg").textContent="Summary copied"},function(){$("#dashMsg").textContent=t})});
+var rc=mem("code"),rk=mem("key");if(rc&&rk){S.code=rc;S.key=rk;show()}
+})();
+</script>
+<a href="/#tools" style="position:fixed;bottom:12px;left:12px;display:inline-flex;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(11,42,91,.88);color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;text-decoration:none">&#9664; Al Asem tools</a>
+</body>
+</html>
