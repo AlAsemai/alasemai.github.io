@@ -663,6 +663,13 @@ footer .copy{border-top:1px solid #C7AC77}
   box-shadow:inset 0 0 0 6px #fff,0 0 0 6px #FFFDF7,0 0 0 7px rgba(164,134,72,.5),0 30px 60px -36px rgba(107,81,40,.65);filter:none}
 @media (max-width:860px){.hx-photo{max-width:360px;margin-top:10px}}
 </style>
+<style id="sample-dl">
+.dims{margin-top:30px;padding:22px 24px;background:#FFFFFF;border:1px solid #C7AC77;border-top:3px solid #A48648;border-radius:6px}
+.dims-h{font-family:var(--f-head);font-weight:700;font-size:1.2rem;color:#5C4522;margin-bottom:12px}
+html[lang="ar"] .dims-h{font-family:var(--f-head-ar);font-size:1.05rem}
+.dims-l{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0}
+.dims-l li{padding:6px 12px;border:1px solid #C7AC77;border-radius:2px;background:linear-gradient(180deg,#FFF8E8,#F3E5C4);color:#5C4522;font-size:.88rem;font-weight:600}
+</style>
 </head>
 <body>
 
@@ -873,7 +880,8 @@ footer .copy{border-top:1px solid #C7AC77}
   <section><div class="wrap two" style="align-items:center">
     <div>
       <ul class="ticks" data-list="sm_list"></ul>
-      <div class="cta" style="margin-top:28px"><a class="btn btn-primary" href="#contact" data-i="sm_b"></a></div>
+      <div class="cta" style="margin-top:28px"><a class="btn btn-primary" href="Al-Asem-Sample-QA-Report.pdf" target="_blank" rel="noopener" download data-i="sm_b"></a><a class="btn btn-ghost" href="#pilot" data-i="sm_b2"></a></div>
+      <div class="dims"><div class="dims-h" data-i="dim_h"></div><ul class="dims-l" data-list="dim_list"></ul></div>
       <p class="note" data-i="sm_note"></p>
     </div>
     <div class="report" aria-hidden="true">
@@ -1317,7 +1325,7 @@ en:{
  sm_h:"See what a client receives",
  sm_p:"Our QA engagements are designed to produce actionable output for both management and technical teams. The sample report illustrates the structure of a typical deliverable without revealing our proprietary test bank, scoring weights or evaluator guidance.",
  sm_list:["Executive QA summary","Prioritized findings","User / business impact","Interaction evidence","Developer-ready recommendations","Re-test plan"],
- sm_b:"Request the Sample AI QA Report", sm_note:"All sample content is illustrative and anonymized. It does not represent a live client engagement.",
+ sm_b:"Download Sample Report (PDF)", sm_note:"All sample content is illustrative and anonymized. It does not represent a live client engagement.",
  rp_t:"AI QA Report — Sample", rp_tag:"Illustrative", rp_s1:"High", rp_s2:"Medium", rp_s3:"Low",
  pa_h:"Regional QA &amp; Language Operations Partner for Gulf Dialects and Low-Resource Languages",
  pa_p:"Extend multilingual AI QA coverage into Gulf markets without building a permanent local team.",
@@ -1452,7 +1460,7 @@ ar:{
  sm_h:"اطّلع على ما يحصل عليه العميل",
  sm_p:"صُممت مشاريع التقييم لدينا لتقديم مخرجات قابلة للتنفيذ لفرق الإدارة والفرق التقنية معاً. ويوضح نموذج التقرير بنية التسليم المعتادة دون الكشف عن بنك الاختبارات أو أوزان التقييم أو إرشادات المقيّمين.",
  sm_list:["ملخص تنفيذي","نتائج مرتبة حسب الأولوية","الأثر على المستخدم والأعمال","أدلة من التفاعلات","توصيات جاهزة للمطورين","خطة إعادة الاختبار"],
- sm_b:"اطلب نموذج التقرير", sm_note:"كل محتوى النموذج توضيحي ومجهول الهوية، ولا يمثل مشروعاً فعلياً لعميل.",
+ sm_b:"حمّل نموذج التقرير (PDF)", sm_note:"كل محتوى النموذج توضيحي ومجهول الهوية، ولا يمثل مشروعاً فعلياً لعميل.",
  rp_t:"تقرير تقييم الذكاء الاصطناعي — نموذج", rp_tag:"توضيحي", rp_s1:"عالية", rp_s2:"متوسطة", rp_s3:"منخفضة",
  pa_h:"شريك إقليمي في التقييم والعمليات اللغوية للهجات الخليجية واللغات قليلة الموارد",
  pa_p:"وسّع تغطية تقييم الذكاء الاصطناعي متعدد اللغات إلى أسواق الخليج دون بناء فريق محلي دائم.",
@@ -1587,7 +1595,7 @@ es:{
  sm_h:"Descubre lo que recibe un cliente",
  sm_p:"Nuestros proyectos generan resultados accionables tanto para la dirección como para los equipos técnicos. El informe de muestra ilustra la estructura de una entrega típica sin revelar nuestro banco de pruebas, los pesos de puntuación ni las guías para evaluadores.",
  sm_list:["Resumen ejecutivo","Hallazgos priorizados","Impacto en usuarios y negocio","Evidencia de las interacciones","Recomendaciones para desarrolladores","Plan de reevaluación"],
- sm_b:"Solicitar el informe de muestra", sm_note:"Todo el contenido de muestra es ilustrativo y anonimizado. No representa un proyecto real con un cliente.",
+ sm_b:"Descargar informe de muestra (PDF)", sm_note:"Todo el contenido de muestra es ilustrativo y anonimizado. No representa un proyecto real con un cliente.",
  rp_t:"Informe de calidad de IA — Muestra", rp_tag:"Ilustrativo", rp_s1:"Alta", rp_s2:"Media", rp_s3:"Baja",
  pa_h:"Socio regional de evaluación y operaciones lingüísticas para dialectos del Golfo y lenguas con pocos recursos",
  pa_p:"Amplía tu cobertura de evaluación multilingüe de IA a los mercados del Golfo sin crear un equipo local permanente.",
@@ -1741,8 +1749,9 @@ Object.assign(T.en,{
  pl_p:"A fixed-price first project to see what independent human QA finds in your product, before you commit to anything bigger.",
  pl_per:"one-time · fixed price", pl_b:"Book the Pilot",
  pl_note:"Scope is agreed in writing before work starts. Larger or ongoing projects are quoted separately.",
- pl_inc:"What the pilot includes",
- pl_list:["One AI product or dataset, one agreed dialect scope","Native-speaker test scenarios based on your real users","Executive QA summary","Prioritized findings with interaction evidence","Developer-ready recommendations","A re-test plan for your next release"]
+ pl_inc:"What the pilot includes", sm_b2:"See the $490 Pilot", dim_h:"Every response is scored by native speakers on 6 dimensions",
+ dim_list:["Arabic comprehension","Accuracy","Instruction following","Dialect handling","Naturalness","No invented information"],
+ pl_list:["One AI product or dataset, one agreed dialect scope","20–50 real-user interactions, each scored on 6 quality dimensions","Native-speaker test scenarios based on your real users","Executive QA summary","Prioritized findings with interaction evidence","Developer-ready recommendations","A re-test plan for your next release"]
 });
 Object.assign(T.ar,{
  nv_products:"التعلّم",
@@ -1761,8 +1770,9 @@ Object.assign(T.ar,{
  pl_p:"مشروع أول بسعر ثابت لترى ما يكشفه التقييم البشري المستقل في منتجك، قبل أي التزام أكبر.",
  pl_per:"مرة واحدة · سعر ثابت", pl_b:"احجز التجربة",
  pl_note:"يُتفق على النطاق كتابياً قبل بدء العمل. المشاريع الأكبر أو المستمرة يُقدَّم لها عرض سعر منفصل.",
- pl_inc:"ماذا تشمل التجربة",
- pl_list:["منتج ذكاء اصطناعي أو مجموعة بيانات واحدة، ونطاق لهجات متفق عليه","سيناريوهات اختبار من متحدثين أصليين مبنية على مستخدميك الحقيقيين","ملخص تنفيذي للتقييم","نتائج مرتبة حسب الأولوية مع أمثلة من التفاعلات","توصيات جاهزة للمطورين","خطة إعادة اختبار للإصدار التالي"]
+ pl_inc:"ماذا تشمل التجربة", sm_b2:"اطّلع على تجربة 490$", dim_h:"يقيّم متحدثون أصليون كل إجابة وفق 6 معايير",
+ dim_list:["فهم العربية","الدقة","الالتزام بالتعليمات","التعامل مع اللهجة","طبيعية اللغة","عدم اختلاق المعلومات"],
+ pl_list:["منتج ذكاء اصطناعي أو مجموعة بيانات واحدة، ونطاق لهجات متفق عليه","من 20 إلى 50 تفاعلاً واقعياً، يُقيَّم كل منها وفق 6 معايير للجودة","سيناريوهات اختبار من متحدثين أصليين مبنية على مستخدميك الحقيقيين","ملخص تنفيذي للتقييم","نتائج مرتبة حسب الأولوية مع أمثلة من التفاعلات","توصيات جاهزة للمطورين","خطة إعادة اختبار للإصدار التالي"]
 });
 Object.assign(T.es,{
  nv_products:"Aprendizaje",
@@ -1781,8 +1791,9 @@ Object.assign(T.es,{
  pl_p:"Un primer proyecto de precio fijo para ver qué encuentra la evaluación humana independiente en tu producto, antes de comprometerte a más.",
  pl_per:"pago único · precio fijo", pl_b:"Reservar el piloto",
  pl_note:"El alcance se acuerda por escrito antes de empezar. Los proyectos mayores o continuos se cotizan aparte.",
- pl_inc:"Qué incluye el piloto",
- pl_list:["Un producto de IA o conjunto de datos, con un alcance de dialectos acordado","Escenarios de prueba de hablantes nativos basados en tus usuarios reales","Resumen ejecutivo de QA","Hallazgos priorizados con evidencia de interacciones","Recomendaciones listas para desarrolladores","Un plan de nueva prueba para tu próxima versión"]
+ pl_inc:"Qué incluye el piloto", sm_b2:"Ver el piloto de $490", dim_h:"Hablantes nativos puntúan cada respuesta en 6 dimensiones",
+ dim_list:["Comprensión del árabe","Exactitud","Seguimiento de instrucciones","Manejo del dialecto","Naturalidad","Sin información inventada"],
+ pl_list:["Un producto de IA o conjunto de datos, con un alcance de dialectos acordado","De 20 a 50 interacciones reales, cada una puntuada en 6 dimensiones de calidad","Escenarios de prueba de hablantes nativos basados en tus usuarios reales","Resumen ejecutivo de QA","Hallazgos priorizados con evidencia de interacciones","Recomendaciones listas para desarrolladores","Un plan de nueva prueba para tu próxima versión"]
 });
 /* ---------- tools strings ---------- */
 T.en.nv_tools="Tools"; T.ar.nv_tools="الأدوات"; T.es.nv_tools="Herramientas";
