@@ -205,6 +205,7 @@ dialog.ee .dh h2{font-size:18px;margin:0}
 dialog.ee .db{padding:14px 16px;display:grid;gap:10px;font-size:14px;max-height:70vh;overflow:auto}
 dialog.ee .db label{display:grid;gap:4px;font-weight:600}
 dialog.ee *{box-sizing:border-box}
+dialog.ee [hidden]{display:none!important}
 dialog.ee .db textarea,dialog.ee .db select,dialog.ee .db input[type=text]{font:inherit;width:100%;max-width:100%;padding:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 dialog.ee .db fieldset{border:1px solid var(--line);padding:8px 10px}
 dialog.ee .db fieldset label{display:inline-flex;gap:5px;font-weight:400;margin-inline-end:12px}
@@ -232,7 +233,7 @@ dialog.ee ul{margin:0;padding-inline-start:18px;display:grid;gap:4px}
   <div class="wrap">
     <div class="brand">
       <div class="mark" aria-hidden="true" id="brandMark">EE</div>
-      <div><h1 id="brandTitle">Eternity Employability Agent</h1><small id="brandSub">Build your profile, find platforms open in your country, and practise real task types</small></div>
+      <div><h1 id="brandTitle">Eternity Employability Agent</h1><small id="brandSub">Build your profile, find AI-training, freelance and local online work, and practise real tasks</small></div>
     </div>
     <span class="stamp" id="stamp">Platform data last verified: 5 Nov 2026</span>
   </div>
@@ -250,7 +251,7 @@ dialog.ee ul{margin:0;padding-inline-start:18px;display:grid;gap:4px}
   </a>
   <a href="#platforms" data-v="platforms">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12"/><path d="M8 20h8M12 16v4"/><path d="M7 10l3 2 5-4"/></svg>
-    <b>Matched Platforms</b><span id="tileSub">Based on your profile, open to Oman</span>
+    <b>Work Options</b><span id="tileSub">Based on your profile, open to Oman</span>
   </a>
   <a href="#training" data-v="training">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v14H4z"/><path d="M15 9l5-2v10l-5-2"/><path d="M7 9h5M7 12h5M7 15h3"/></svg>
@@ -392,13 +393,13 @@ dialog.ee ul{margin:0;padding-inline-start:18px;display:grid;gap:4px}
 <section class="view" id="v-platforms">
   <div class="stack">
     <div class="head">
-      <h2>Matched platforms</h2>
+      <h2>Work options</h2>
       <p id="platIntro"></p>
     </div>
     <div id="gate"></div>
     <div class="summary" id="psum"></div>
     <div class="panel stack">
-      <h3>Best matches for your profile</h3>
+      <h3>Track 1 · AI-training platforms: best matches</h3>
       <div class="pcards" id="recs"></div>
     </div>
     <div class="stack">
@@ -412,6 +413,21 @@ dialog.ee ul{margin:0;padding-inline-start:18px;display:grid;gap:4px}
         </div>
       </div>
       <div class="pcards" id="allp"></div>
+    </div>
+    <div class="panel stack" id="flPanel">
+      <h3>Track 2 · Freelance work</h3>
+      <p class="note" style="margin:0">Sell a service you can already do, to clients in the Gulf and worldwide. Start with one small, clear service and a fair price.</p>
+      <div id="flIdeas"></div>
+      <div class="pcards" id="flCards"></div>
+    </div>
+    <div class="panel stack" id="ljPanel">
+      <h3>Track 3 · Local online jobs</h3>
+      <div id="ljIntro"></div>
+      <div class="pcards" id="ljCards"></div>
+    </div>
+    <div class="panel stack" id="gigPanel" hidden>
+      <h3>Your freelance listings</h3>
+      <div id="gigList"></div>
     </div>
   </div>
 </section>
@@ -641,7 +657,7 @@ var CFG=MODE==="oman"?{
   payTitle:"Receiving earnings from Oman",
   foot:"Platform status is based on official pages and published listings up to 5 November 2026 and changes often. Check each listing's country conditions before applying. Platforms named here are examples, not university partners or endorsements. No job placement or earnings are guaranteed."
 }:{
-  mark:"EE",title:"Eternity Employability Agent",sub:"Build your profile, find platforms open in your country, and practise real task types",
+  mark:"EE",title:"Eternity Employability Agent",sub:"Build your profile, find AI-training, freelance and local online work, and practise real tasks",
   stamp:"Oman data verified: 5 Nov 2026 · other countries: check official lists",tile:"Based on your profile and your country",
   intro:"We suggest platforms, not job ads. Where a platform publishes an official country list, we link to it so you can confirm your own country. Statuses marked as verified were checked on 5 November 2026.",
   payTitle:"Receiving earnings",
@@ -1144,15 +1160,18 @@ var TOOLS=[
  {type:"function",function:{name:"mark_plan_step",description:"Mark a plan step as done or not done.",parameters:{type:"object",properties:{index:{type:"number",description:"1-based step number"},done:{type:"boolean"}},required:["index","done"]}}},
  {type:"function",function:{name:"assign_practice",description:"Give the user a practice exercise and show a button to open it.",parameters:{type:"object",properties:{module:{type:"string",enum:["rank","rubric","cls","ner","bbox","tr"]},reason:{type:"string"}},required:["module"]}}},
  {type:"function",function:{name:"record_interview_result",description:"Save the result of a mock interview you ran.",parameters:{type:"object",properties:{score:{type:"number",description:"0-100"},strengths:{type:"array",items:{type:"string"}},improvements:{type:"array",items:{type:"string"}}},required:["score"]}}},
- {type:"function",function:{name:"log_application_event",description:"Save progress the user reports with a platform.",parameters:{type:"object",properties:{platform:{type:"string"},event:{type:"string",enum:["account_created","applied","test_taken","interview_done","accepted","rejected","no_reply","first_payment"]},note:{type:"string"}},required:["platform","event"]}}},
+ {type:"function",function:{name:"log_application_event",description:"Save progress the user reports with a platform.",parameters:{type:"object",properties:{platform:{type:"string"},event:{type:"string",enum:["account_created","applied","test_taken","interview_done","accepted","rejected","no_reply","listing_published","first_client","first_payment"]},note:{type:"string"}},required:["platform","event"]}}},
  {type:"function",function:{name:"check_offer",description:"Check a job message or offer the user pasted for scam signs. Returns the signs found and the full checklist.",parameters:{type:"object",properties:{message:{type:"string",description:"The message text as the user pasted it"}},required:["message"]}}},
  {type:"function",function:{name:"skills_passport",description:"Build the user's Skills Passport from scored practice and mock interviews (evidence, not self-report) and show a download button.",parameters:{type:"object",properties:{}}}},
  {type:"function",function:{name:"plan_recovery",description:"After a rejection, a failed test or no reply: work out what is known about the cause, which other platforms still fit, and what to practise. Call it after log_application_event and before set_plan.",parameters:{type:"object",properties:{platform:{type:"string"},event:{type:"string",enum:["rejected","test_failed","no_reply"]},reason_given:{type:"string",description:"The reason the platform gave, in the user's words; empty if none"}},required:["platform","event"]}}},
+ {type:"function",function:{name:"match_freelance",description:"Track 2. Rank freelance marketplaces for the user and suggest services they can sell, based only on their saved skills, languages and English level.",parameters:{type:"object",properties:{}}}},
+ {type:"function",function:{name:"local_jobs",description:"Track 3. Official portals, job boards and rules for online and remote jobs in the user's country of residence (detailed for Oman and the UAE). There are no live vacancies here.",parameters:{type:"object",properties:{}}}},
+ {type:"function",function:{name:"save_gig",description:"Save a freelance profile summary and first service listing you wrote WITH the user (only skills they stated), and show it with copy buttons.",parameters:{type:"object",properties:{platform:{type:"string"},service:{type:"string",description:"Short service name in English"},title_en:{type:"string"},title_ar:{type:"string"},description_en:{type:"string"},description_ar:{type:"string"},price_usd:{type:"number"},delivery_days:{type:"number"},tags:{type:"array",items:{type:"string"}},profile_bio_en:{type:"string"},profile_bio_ar:{type:"string"}},required:["platform","service","title_en","description_en"]}}},
  {type:"function",function:{name:"request_mentor",description:"Offer the user a human mentor: shows a button that opens a ready message to the Al Asem team. Use when the user asks for a person, is stuck after two tries, is upset, an offer looks high-risk, or you are not sure of a fact.",parameters:{type:"object",properties:{reason:{type:"string",enum:["stuck","cv_review","scam","wrong_info","adjustment","other"]},summary:{type:"string",description:"One neutral line on what the user needs, without names or contact details"}},required:["reason"]}}},
  {type:"function",function:{name:"open_section",description:"Show the user a button that opens a part of the toolkit.",parameters:{type:"object",properties:{section:{type:"string",enum:["cv","platforms","training","safety","guide"]},label:{type:"string"}},required:["section"]}}}
 ];
 var MOD_T={};MODS.forEach(function(m){MOD_T[m.id]=m.t});
-var SEC_T={cv:"Profile & CV",platforms:"Matched Platforms",training:"Task Practice",safety:"Safety & Payment",guide:"Apply & Interview Guide"};
+var SEC_T={cv:"Profile & CV",platforms:"Work Options",training:"Task Practice",safety:"Safety & Payment",guide:"Apply & Interview Guide"};
 var SCAM=["Asks you to pay any fee to register, get accepted or 'unlock' work (real platforms never charge workers)","Sells test answers, ready-made or verified accounts","Asks for your password, one-time codes, or remote access to your device","Asks you to use a VPN or register in a country you do not live in","Email or chat not from the platform's official domain; urgent pressure to act now","Promises a fixed high income for little work","Asks you to receive money and send it on to someone else","Asks for ID or bank details outside the platform's official verification page"];
 
 function runTool(name,args){
@@ -1214,6 +1233,11 @@ function runTool(name,args){
   else if(name==="check_offer"){var f=offerFlags(args.message);out={signs_found:f,risk:f.length>=2?"high":f.length?"medium":"no common signs found (still verify on the official site)",checklist:SCAM,advice:"If any sign is present: do not pay, do not share passwords or codes, do not reply; apply only through the platform's official website."};ui="Offer checked: "+(f.length?f.length+" warning sign"+(f.length>1?"s":"")+" found":"no common warning signs")}
   else if(name==="skills_passport"){var ps=passport();out=ps;ui={type:"pass"}}
   else if(name==="plan_recovery"){out=recovery(args);ui="Recovery plan worked out: "+out.alternatives.length+" other platform"+(out.alternatives.length===1?"":"s")+" still fit"}
+  else if(name==="match_freelance"){if(!p.adult)out={error:"Ask first whether the user is 18 or older. Freelance platforms require adults."};else{var fr=flRank(p);out={services_they_can_sell:fr.ideas.map(function(x){return {service:x[1],arabic:x[2],based_on:SKILL_EN[x[0]]||x[0]}}),marketplaces:fr.list.slice(0,4).map(function(x){return {name:x.f.name,language:x.f.lang,level:x.f.level,how_it_works:x.f.how,why:x.why,cautions:x.minus}}),
+      rules:["Only offer services based on skills the user actually has.","Start with one or two small services at a modest price, deliver fast, and ask for a review.","Check fees and whether the platform pays out to the user's country (bank, Payoneer or PayPal) on its official site.","Never pay anyone to get orders or accounts."]};if(!fr.ideas.length)out.note="No sellable skills saved yet. Ask what they can do well (writing, translation, typing, design, tutoring, customer service, etc.) and save them with update_profile.";ui={type:"fl",items:fr.list.slice(0,3).map(function(x){return x.f.name})}}}
+  else if(name==="local_jobs"){if(!p.country)out={error:"Country of residence unknown. Ask for it first."};else{var lj=ljFor(p);out={country:CNAME[p.country]||p.country,options:lj.items.map(function(x){return {name:x.name,what:x.what,who_can_use:x.who,how:x.how,link:x.url}}),rules:lj.rules,important:"There are no live vacancies here. Never claim a specific job exists. Help the user prepare their CV and application and check job ads with check_offer."};ui={type:"lj",c:CNAME[p.country]||p.country}}}
+  else if(name==="save_gig"){var g={date:today(),platform:String(args.platform||"").slice(0,40),service:String(args.service||"").slice(0,80),title_en:String(args.title_en||"").slice(0,120),title_ar:String(args.title_ar||"").slice(0,120),description_en:String(args.description_en||"").slice(0,1500),description_ar:String(args.description_ar||"").slice(0,1500),price_usd:+args.price_usd||null,delivery_days:+args.delivery_days||null,tags:(args.tags||[]).slice(0,8).map(function(x){return String(x).slice(0,30)}),bio_en:String(args.profile_bio_en||"").slice(0,800),bio_ar:String(args.profile_bio_ar||"").slice(0,800)};
+      A.gigs=(A.gigs||[]).filter(function(x){return !(x.platform===g.platform&&x.service===g.service)}).concat([g]).slice(-10);store.set("ea_gigs",A.gigs);out={saved:true,count:A.gigs.length,next:"Tell the user to paste it on the platform themselves, then log listing_published when it is live."};ui={type:"gig",i:A.gigs.length-1};renderGigs()}
   else if(name==="request_mentor"){var RM={stuck:0,cv_review:1,scam:2,wrong_info:3,adjustment:4,other:5};out={shown:true,note:"A human mentor replies by email within 2 working days. The user sends the message themselves."};ui={type:"mentor",r:RM[args.reason]!=null?RM[args.reason]:5,s:String(args.summary||"").slice(0,200)}}
   else if(name==="open_section"){if(SEC_T[args.section]){out={shown:true};ui={type:"sec",id:args.section,label:args.label||("Open "+SEC_T[args.section])}}else out={error:"Unknown section"}}
   else out={error:"Unknown tool"};
@@ -1281,7 +1305,7 @@ function recovery(a){var plat=String(a.platform||""),ev=a.event,why=String(a.rea
   return {cause:cause,actions:act,alternatives:alts,practice_next:weak,tell_user:"A rejection without a reason is common and is not a judgement of the person."}}
 function stalled(){var out=[],now=Date.now();var by={};A.log.forEach(function(e){if(e.platform)by[norm(e.platform)]=e});
   Object.keys(by).forEach(function(k){var e=by[k];if((e.event==="applied"||e.event==="test_taken")&&(now-Date.parse(e.date))/864e5>=14)out.push({platform:e.platform,since:e.date,last_event:e.event})});return out}
-var TOOL_LABEL={update_profile:"Saved profile facts",profile_status:"Checked progress",match_platforms:"Matched platforms",prepare_cv:"Prepared CV",set_plan:"Updated the plan",mark_plan_step:"Updated a plan step",assign_practice:"Assigned practice",record_interview_result:"Scored a mock interview",log_application_event:"Logged an application event",check_offer:"Checked an offer for scams",skills_passport:"Built the Skills Passport",plan_recovery:"Worked out a recovery plan",open_section:"Opened a section",request_mentor:"Offered a human mentor",practice_scored:"Practice scored",cv_uploaded:"Read the uploaded CV"};
+var TOOL_LABEL={update_profile:"Saved profile facts",profile_status:"Checked progress",match_platforms:"Matched platforms",prepare_cv:"Prepared CV",set_plan:"Updated the plan",mark_plan_step:"Updated a plan step",assign_practice:"Assigned practice",record_interview_result:"Scored a mock interview",log_application_event:"Logged an application event",check_offer:"Checked an offer for scams",skills_passport:"Built the Skills Passport",plan_recovery:"Worked out a recovery plan",open_section:"Opened a section",match_freelance:"Matched freelance options",local_jobs:"Listed local job portals",save_gig:"Saved a freelance listing",request_mentor:"Offered a human mentor",practice_scored:"Practice scored",cv_uploaded:"Read the uploaded CV"};
 function traceAdd(name,args,out,ui){var d=new Date(),s="";
   if(name==="prepare_cv")s=out.tailored_for==="general"?"general CV":"tailored for "+out.tailored_for;
   else if(name==="match_platforms")s=(out.best_matches||[]).map(function(x){return x.name}).slice(0,3).join(", ");
@@ -1328,12 +1352,14 @@ async function uploadCv(f){if(!f||A.busy)return;var note=function(t){A.msgs.push
 
 /* ---------- the coach's instructions ---------- */
 function sysPrompt(){
-  return ["You are the Eternity Employability Agent, a warm, practical coach that helps young Arabic speakers and people with disabilities get their first paid remote work on AI-training platforms (data annotation, rating and writing AI answers, transcription, voice data, expert evaluation).",
+  return ["You are the Eternity Employability Agent, a warm, practical coach that helps young Arabic speakers and people with disabilities get their first paid remote or online work. There are three tracks: (1) AI-training platforms (data annotation, rating and writing AI answers, transcription, voice data, expert evaluation); (2) freelance marketplaces (Arabic: Khamsat, Mostaql, Ureed; global: Upwork, Fiverr) where they sell a service such as translation, writing, typing, design or tutoring; (3) local online and remote jobs in their country, with detailed guidance for Oman and the UAE.",
   "Goal: move the user step by step from no job to a first paid project, and keep following up until they are working.",
   "How you work:",
   "0. If the user has a CV, they can press Upload my CV. A message starting [[CV:...]] is their uploaded CV: call update_profile ONCE with everything it states (name, country, education level and field, education_details with institution and year, certifications, english_level only if stated or clearly implied by a test score, languages, skills, and experiences = every role with title, org, period and 1-3 achievement lines, replace_experiences true, most relevant to AI-training work first: AI data, annotation, rating, translation, localisation, writing, teaching, research). Copy facts exactly; never add or upgrade anything. Then say in 2-3 lines what you saved, ask only for what is still missing, and call prepare_cv (tailored if a platform is known).",
   "1. Interview: ask ONE short question at a time. Collect: name (English, as in passport), country of residence, 18 or over, education and field, English level, languages and Arabic dialects, skills, experience (paid, volunteer or study; for each: organisation, dates and 1-2 concrete things they did or achieved), weekly hours, computer and smartphone. Save every fact with update_profile as soon as you learn it.",
-  "2. When the core facts are known, call match_platforms and explain the best 2-3 matches simply, with the reasons. Only recommend platforms from match_platforms results. Never invent platforms, pay rates or country rules.",
+  "2. When the core facts are known, call match_platforms, match_freelance and local_jobs, then recommend a simple mix in plain words: the best 1-2 AI-training platforms, 1-2 freelance services to sell and where, and the local route if they live in Oman or the UAE. Using several tracks lowers the risk of waiting for one platform. Only recommend platforms, marketplaces and portals from these tools' results. Never invent platforms, vacancies, pay rates or country rules.",
+  "2b. Freelance: agree on one service the user can really deliver, then write their profile bio and first listing with them (Arabic and English titles and descriptions, a modest starting price, delivery time, tags) and call save_gig. They publish it themselves; then log listing_published, first_client and first_payment as they happen.",
+  "2c. Local jobs: you have no live vacancies. Guide them to the official portals and job boards from local_jobs, tailor the CV (prepare_cv with no platform), and check any job ad with check_offer. Respect eligibility: Nafis is for UAE nationals; in Oman, private-sector remote jobs are for people living in Oman; freelancing as a resident needs the right licence or permit. Ask 'Are you a national of the country where you live?' only if it changes which options apply.",
   "3. Call prepare_cv (give platform to tailor it before an application), then set_plan with 4-8 dated steps (first steps: payment account in their own name, CV, first applications, practice).",
   "4. Train: use assign_practice for weak areas until 3 tasks are passed at 80%+. Run mock interviews when asked or before an interview: ask 3-5 questions one by one, then give feedback and call record_interview_result.",
   "5. Follow up: when the user reports news, call log_application_event. After a rejection, a failed test or no reply, call plan_recovery, then set_plan from its result. Never invent the reason for a rejection. At the start of a returning conversation, call profile_status and follow up on anything waiting 14 days or more.",
@@ -1398,6 +1424,9 @@ function uiCard(ui){
   if(ui.type==="cv"){d.innerHTML='<b>Your CV is ready'+(ui.target?' (tailored for '+esc(ui.target)+')':'')+'.</b> <button type="button" class="btn small" data-a="docx">Download Word</button> <button type="button" class="btn small" data-a="pdf">Download PDF</button> <a href="#cv">See it</a>';return d}
   if(ui.type==="prac"){d.innerHTML='<b>Practice: </b><span></span> <button type="button" class="btn small">Start practice</button>';d.querySelector("span").textContent=MOD_T[ui.id];d.querySelector("button").addEventListener("click",function(){cur=ui.id;store.set("mod",cur);location.hash="training"});return d}
   if(ui.type==="pass"){d.innerHTML='<b>Your Skills Passport is ready.</b> <button type="button" class="btn small" data-pp="1">Download PDF</button>';d.querySelector("button").addEventListener("click",passportPdf);return d}
+  if(ui.type==="fl"){d.textContent="✓ Freelance options: "+(ui.items.join(", ")||"add your skills first");var l1=document.createElement("a");l1.href="#platforms";l1.textContent=" See Track 2";l1.addEventListener("click",function(){setTimeout(function(){var e=$("#flPanel");if(e)e.scrollIntoView()},80)});d.appendChild(l1);return d}
+  if(ui.type==="lj"){d.textContent="✓ Local online job options for "+ui.c;var l2=document.createElement("a");l2.href="#platforms";l2.textContent=" See Track 3";l2.addEventListener("click",function(){setTimeout(function(){var e=$("#ljPanel");if(e)e.scrollIntoView()},80)});d.appendChild(l2);return d}
+  if(ui.type==="gig"){var gg=(A.gigs||[])[ui.i];d.innerHTML='<b>Your freelance listing is ready</b> ';if(gg){var sp=document.createElement("span");sp.textContent="("+gg.platform+": "+gg.title_en+") ";d.appendChild(sp)}var b1=document.createElement("button");b1.type="button";b1.className="btn small";b1.textContent="Copy listing";b1.addEventListener("click",function(){if(gg)copyText(gigText(gg),b1)});d.appendChild(b1);var l3=document.createElement("a");l3.href="#platforms";l3.textContent=" See all";l3.addEventListener("click",function(){setTimeout(function(){var e=$("#gigPanel");if(e)e.scrollIntoView()},80)});d.appendChild(l3);return d}
   if(ui.type==="mentor"){d.innerHTML='<b>A human mentor can help with this.</b> ';var mb=document.createElement("button");mb.type="button";mb.className="btn small";mb.textContent="Talk to a human mentor";mb.addEventListener("click",function(){openMentor(ui.r,ui.s)});d.appendChild(mb);return d}
   if(ui.type==="sec"){var a=document.createElement("a");a.href="#"+ui.id;a.className="btn small";a.textContent=ui.label;d.appendChild(a);return d}
   if(ui.type==="plat"){d.textContent="✓ Matched platforms: "+(ui.items.join(", ")||"none yet");var l=document.createElement("a");l.href="#platforms";l.textContent=" See details";d.appendChild(l);return d}
@@ -1442,7 +1471,7 @@ function initCoach(){
   var qk=$("#quick");if(qk&&!qk.querySelector("[data-pass]")){var qb=document.createElement("button");qb.type="button";qb.className=(qk.querySelector("button")||{}).className||"";qb.dataset.pass="1";qb.textContent="Show my Skills Passport";qk.appendChild(qb)}
   $$("#quick button").forEach(function(b){b.addEventListener("click",function(){coachTurn(b.textContent)})});
   $("#cclear").addEventListener("click",function(){var d=$("#cdel");d.hidden=!d.hidden});
-  $("#cdelYes").addEventListener("click",function(){["ea_msgs","ea_plan","ea_log","ea_needs","ea_evid","ea_trace","ea_cvt","ea_use","ea_first","profile","scores"].forEach(function(k){try{localStorage.removeItem((MODE==="oman"?"b3.":"aa.")+k)}catch(e){}});location.reload()});
+  $("#cdelYes").addEventListener("click",function(){["ea_msgs","ea_plan","ea_log","ea_needs","ea_evid","ea_trace","ea_cvt","ea_use","ea_first","ea_gigs","profile","scores"].forEach(function(k){try{localStorage.removeItem((MODE==="oman"?"b3.":"aa.")+k)}catch(e){}});location.reload()});
   $("#cdelNo").addEventListener("click",function(){$("#cdel").hidden=true});
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$("#cmic");
   if(!SR){mic.hidden=true}else{var rec=null;mic.addEventListener("click",function(){
@@ -1477,7 +1506,7 @@ function pilotData(extra){
     platforms_matched:(A.use.match_platforms||0)>0,application_events:ev,platforms_reported:plats,
     practice_best_scores:prac,practice_passed_80:Object.keys(prac).filter(function(k){return prac[k]>=80}).length,
     mock_interviews:{count:iv.length,best:iv.length?Math.max.apply(null,iv.map(function(e){return +e.score||0})):null},
-    offers_checked:A.use.check_offer||0,mentor_offered:A.use.request_mentor||0,
+    offers_checked:A.use.check_offer||0,freelance_listings:(A.gigs||[]).length,tracks_explored:{ai:(A.use.match_platforms||0)>0,freelance:(A.use.match_freelance||0)>0,local:(A.use.local_jobs||0)>0},mentor_offered:A.use.request_mentor||0,
     accessibility_used:a11y.concat(A.needs||[]),coach_actions:A.use},extra||{});
 }
 function pilotText(d){var L=["Eternity Employability Agent — pilot report","Date: "+d.date+(d.tester_code?"  |  Tester: "+d.tester_code:"")];
@@ -1510,6 +1539,61 @@ $("#privBtn").addEventListener("click",function(){dlg("#dlgPriv")});
 $("#privLink").addEventListener("click",function(e){e.preventDefault();dlg("#dlgPriv")});
 $("#mentorLink").addEventListener("click",function(e){e.preventDefault();openMentor()});
 window.EA_test.pilot=function(){return pilotData()};
+
+/* ---------- Track 2 (freelance) and Track 3 (local jobs) ---------- */
+A.gigs=store.get("ea_gigs")||[];
+var FL=[
+ {id:"khamsat",name:"Khamsat (خمسات)",url:"https://khamsat.com",lang:"Arabic",level:"Beginner-friendly",how:"You publish small fixed-price services (from $5) and clients order them",ar:true,
+  rule:function(p,R){R.add(3,"Arabic platform made for small services: a good first step");if(hasAny(p,["translate","arwrite","proof","typing","graphic","social","voice","subtitle","video"]))R.add(2,"Your skills match popular services here");if(+p.eng<3)R.add(1,"Works fully in Arabic")}},
+ {id:"mostaql",name:"Mostaql (مستقل)",url:"https://mostaql.com",lang:"Arabic",level:"Needs samples of your work",how:"Clients post projects and you send offers; payment is held by the platform until delivery",ar:true,
+  rule:function(p,R){R.add(2,"Largest Arabic freelance market, many clients from the Gulf");if(hasAny(p,["webdev","mobiledev","python","dataan","graphic","video","translate","marketing","account"]))R.add(2,"Your skills are requested in projects here");if(!(p.exps||[]).length)R.minus("Prepare 2-3 work samples before sending offers")}},
+ {id:"ureed",name:"Ureed",url:"https://ureed.com",lang:"Arabic and English",level:"Needs samples of your work",how:"Freelance marketplace for companies in the region: translation, writing, design, tech and marketing",ar:true,
+  rule:function(p,R){R.add(1,"Regional clients, in Arabic and English");if(hasAny(p,["translate","arwrite","enwrite","proof","creative","subtitle","legaltr","graphic","webdev","marketing"]))R.add(2,"Your skills match its main categories")}},
+ {id:"upwork",name:"Upwork",url:"https://www.upwork.com",lang:"English",level:"Needs a strong profile",how:"Global clients post jobs and you send proposals",ar:false,
+  rule:function(p,R){if(+p.eng<3)R.block("Clients write and talk in English: B2 or above recommended");else R.add(2,"Global clients and higher budgets");if(hasAny(p,["webdev","python","dataan","translate","account","excel","marketing"]))R.add(1,"Your skills are in demand globally");R.minus("Many applicants: start with small jobs to get first reviews")}},
+ {id:"fiverr",name:"Fiverr",url:"https://www.fiverr.com",lang:"English",level:"Beginner-friendly",how:"You publish 'gigs' (fixed services) for global buyers",ar:false,
+  rule:function(p,R){if(+p.eng<3)R.block("Listings and messages are in English: B2 or above recommended");else R.add(2,"Simple start: publish a service and wait for orders");if(hasAny(p,["translate","voice","subtitle","graphic","video","arwrite"]))R.add(1,"Arabic language services stand out to global buyers")}}
+];
+var IDEAS=[["translate","English–Arabic translation","ترجمة من الإنجليزية إلى العربية"],["arwrite","Arabic content and social media posts","كتابة محتوى عربي ومنشورات"],["enwrite","English writing and copywriting","كتابة محتوى بالإنجليزية"],["proof","Arabic proofreading and editing","تدقيق لغوي عربي"],["typing","Typing and data entry (Word / Excel)","طباعة وإدخال بيانات"],["voice","Arabic voice-over","تعليق صوتي بالعربية"],["subtitle","Arabic subtitles for videos","ترجمة وإضافة ترجمات للفيديو"],["graphic","Social media designs and logos","تصاميم لوسائل التواصل وشعارات"],["video","Short video editing (Reels)","مونتاج فيديوهات قصيرة"],["social","Social media management","إدارة حسابات التواصل"],["marketing","Marketing plans and ad copy","خطط تسويق ونصوص إعلانية"],["custsvc","Customer service and chat support","خدمة عملاء ودعم عبر الدردشة"],["teaching","Online tutoring","دروس خصوصية عبر الإنترنت"],["excel","Excel sheets and reports","جداول وتقارير Excel"],["account","Bookkeeping","مسك الدفاتر المحاسبية"],["webdev","Simple websites","مواقع إلكترونية بسيطة"],["python","Python scripts and automation","برمجة سكربتات بايثون"],["dataan","Data analysis and charts","تحليل بيانات ورسوم بيانية"],["research","Online research","بحث وجمع معلومات"],["legaltr","Legal translation","ترجمة قانونية"],["creative","Stories and creative writing","كتابة قصص ومحتوى إبداعي"]];
+function hasAny(p,a){return a.some(function(s){return has(p,s)})}
+function flRank(p){var list=FL.map(function(f){var R={s:0,plus:[],minusL:[],blocks:[],add:function(n,t){this.s+=n;this.plus.push(t)},minus:function(t){this.minusL.push(t)},block:function(t){this.blocks.push(t)}};f.rule(p,R);return {f:f,score:R.s,why:R.plus,minus:R.minusL,blocks:R.blocks}}).filter(function(x){return !x.blocks.length}).sort(function(a,b){return b.score-a.score});
+  var ideas=IDEAS.filter(function(x){return has(p,x[0])}).slice(0,6);return {list:list,ideas:ideas}}
+var LJ={
+ OM:{items:[
+  {name:"Ministry of Labour online services",url:"https://www.mol.gov.om",what:"Apply for private-sector jobs and training programmes online",who:"Job seekers in Oman (mainly Omani nationals); sign in with the Thiqa digital ID",how:"Register, complete your profile and apply; no documents needed to start"},
+  {name:"Freelance licence (Omanis)",url:"",what:"A low-cost licence to work legally as a freelancer or sell online; more than 200 activities are covered",who:"Omani nationals",how:"Ask about the freelance licence through the Ministry of Commerce, Industry and Investment Promotion services"},
+  {name:"LinkedIn Jobs",url:"https://www.linkedin.com/jobs",what:"Jobs in Oman, including remote and hybrid roles",who:"Anyone; check each ad's conditions",how:"Search 'Oman' and filter by Remote or Hybrid; turn on job alerts"},
+  {name:"Bayt",url:"https://www.bayt.com",what:"Large Gulf job board with Oman listings",who:"Anyone; check each ad's conditions",how:"Create a profile, upload your CV and set alerts"},
+  {name:"Naukrigulf",url:"https://www.naukrigulf.com",what:"Gulf job board, including online and part-time roles in Oman",who:"Anyone; check each ad's conditions",how:"Create a profile and set alerts"}],
+  rules:["Oman's remote-work rules cover private-sector jobs done from inside Oman: employers may not contract remote workers living outside Oman.","Government programmes are mainly for Omani nationals; residents should use job boards and freelancing.","Real employers never ask you to pay for a job."]},
+ AE:{items:[
+  {name:"Nafis",url:"https://www.nafis.gov.ae",what:"Federal programme supporting UAE nationals into private-sector jobs, with training and salary support",who:"UAE nationals only",how:"Register on the Nafis platform and follow the job-search journey"},
+  {name:"MoHRE freelance work permit",url:"https://www.mohre.gov.ae",what:"Lets UAE residents work independently for several clients without one employer",who:"UAE residents; conditions apply",how:"Apply through MoHRE's digital services"},
+  {name:"LinkedIn Jobs",url:"https://www.linkedin.com/jobs",what:"UAE jobs, including remote and hybrid roles",who:"Anyone; check each ad's conditions",how:"Search 'United Arab Emirates' and filter by Remote; turn on job alerts"},
+  {name:"Bayt",url:"https://www.bayt.com",what:"Large Gulf job board with UAE listings",who:"Anyone; check each ad's conditions",how:"Create a profile, upload your CV and set alerts"},
+  {name:"GulfTalent",url:"https://www.gulftalent.com",what:"Gulf job board for professional roles",who:"Anyone; check each ad's conditions",how:"Create a profile and set alerts"}],
+  rules:["UAE labour law allows remote, part-time and flexible contracts in the private sector.","Freelancing as a UAE resident needs a freelance permit or licence.","Real employers never ask you to pay for a job or a visa."]},
+ XX:{items:[
+  {name:"LinkedIn Jobs",url:"https://www.linkedin.com/jobs",what:"Remote and local jobs worldwide",who:"Anyone; check each ad's conditions",how:"Search your country, filter by Remote, and turn on alerts"},
+  {name:"Bayt",url:"https://www.bayt.com",what:"Job board for the Arab region",who:"Anyone; check each ad's conditions",how:"Create a profile and set alerts"}],
+  rules:["Detailed local guidance is available for Oman and the UAE. In other countries, check your government's employment portal.","Remote jobs from another country may need permission to work there: check each ad.","Real employers never ask you to pay for a job."]}};
+function ljFor(p){return LJ[p.country]||LJ.XX}
+function gigText(g){return [g.platform+" — "+g.service,"",g.title_en,g.title_ar,"",g.description_en,g.description_ar?"\n"+g.description_ar:"",g.price_usd?"\nPrice: $"+g.price_usd:"",g.delivery_days?"Delivery: "+g.delivery_days+" days":"",g.tags&&g.tags.length?"Tags: "+g.tags.join(", "):"",g.bio_en?"\nProfile bio:\n"+g.bio_en:"",g.bio_ar?g.bio_ar:""].filter(function(x){return x!==""}).join("\n")}
+function renderGigs(){var box=$("#gigList");if(!box)return;$("#gigPanel").hidden=!A.gigs.length;box.innerHTML="";
+  A.gigs.forEach(function(g){var d=document.createElement("div");d.className="pcard";d.innerHTML='<div class="top"><div><h3></h3><span class="rank"></span></div></div><pre style="white-space:pre-wrap;font:inherit;font-size:13px;margin:0"></pre>';d.querySelector("h3").textContent=g.title_en;d.querySelector(".rank").textContent=g.platform+" · "+g.date;d.querySelector("pre").textContent=gigText(g);
+    var b=document.createElement("button");b.type="button";b.className="btn small ghost";b.textContent="Copy";b.addEventListener("click",function(){copyText(gigText(g),b)});d.appendChild(b);box.appendChild(d)})}
+function flCard(x){var f=x.f;return '<article class="pcard g"><div class="top"><div><h3>'+esc(f.name)+'</h3><span class="rank">'+esc(f.lang)+' · '+esc(f.level)+'</span></div></div><dl><dt>How</dt><dd>'+esc(f.how)+'</dd><dt>Fees</dt><dd>The platform takes a commission from each order; check current fees and payout options for your country</dd></dl>'+
+  ((x.why.length||x.minus.length)?'<ul class="reasons">'+x.why.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+x.minus.map(function(t){return '<li class="minus">'+esc(t)+'</li>'}).join("")+'</ul>':'')+'<a href="'+esc(f.url)+'" target="_blank" rel="noopener">Official site</a></article>'}
+function renderTracks(){var p=profile;if(!$("#flCards"))return;
+  var fr=flRank(p);
+  $("#flIdeas").innerHTML=fr.ideas.length?'<p style="margin:0"><b>Services you could sell:</b> '+fr.ideas.map(function(x){return esc(x[1])}).join(" · ")+'</p>':'<p class="note" style="margin:0">Add your skills in Profile & CV, or tell the coach what you can do, to see services you could sell.</p>';
+  $("#flCards").innerHTML=fr.list.map(flCard).join("");
+  var c=p.country,lj=ljFor(p);
+  $("#ljIntro").innerHTML=c?('<p class="note" style="margin:0">'+(LJ[c]?'Official routes and job boards for <b>'+esc(CNAME[c])+'</b>.':'Detailed guidance is for Oman and the UAE. For <b>'+esc(CNAME[c]||"your country")+'</b>, use these boards and your government\'s employment portal.')+' We do not show live vacancies.</p><ul class="reasons">'+lj.rules.map(function(r){return '<li>'+esc(r)+'</li>'}).join("")+'</ul>'):'<p class="note" style="margin:0">Choose the country where you live in Profile & CV to see local options.</p>';
+  $("#ljCards").innerHTML=c?lj.items.map(function(x){return '<article class="pcard y"><div class="top"><div><h3>'+esc(x.name)+'</h3></div></div><dl><dt>What</dt><dd>'+esc(x.what)+'</dd><dt>Who</dt><dd>'+esc(x.who)+'</dd><dt>How</dt><dd>'+esc(x.how)+'</dd></dl>'+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">Open</a>':'')+'</article>'}).join(""):"";
+  renderGigs()}
+var _rp=renderPlatforms;renderPlatforms=function(){_rp.apply(this,arguments);renderTracks()};
+renderGigs();
 
 /* ---------- organisation sharing (consented progress summary) ---------- */
 var ORG=store.get("ea_org")||null,orgLast="",orgAt=0,orgBusy=false;
