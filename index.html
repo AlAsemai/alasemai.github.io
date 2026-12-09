@@ -641,6 +641,23 @@ footer .copy{border-top:1px solid #C7AC77}
 .hx-art{filter:drop-shadow(0 24px 36px rgba(164,134,72,.28))}
 .art{filter:sepia(.85) saturate(1.1) hue-rotate(-10deg) brightness(1.18)}
 </style>
+<style id="qa-focus">
+.qx-grid{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1100px){.qx-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.qx-grid{grid-template-columns:1fr}}
+.pilot-sec{padding-top:10px}
+.pilot{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:start;padding:48px;border:1px solid #A48648;border-radius:6px;
+  background:linear-gradient(135deg,#FFFDF7 0%,#F6EAD0 100%);box-shadow:inset 0 0 0 6px #FFFDF7,inset 0 0 0 7px rgba(164,134,72,.45),0 24px 50px -34px rgba(107,81,40,.6)}
+.pilot h2{margin:.2em 0 .4em}
+.pilot-price{display:flex;align-items:flex-start;gap:4px;margin:18px 0 22px;color:#5C4522}
+.pilot-price .cur{font-family:var(--f-head);font-size:2rem;margin-top:10px;color:#80602D}
+.pilot-price b{font-family:var(--f-head);font-size:4.6rem;line-height:1;font-weight:600;background:linear-gradient(120deg,#5C4522,#A48648 55%,#5C4522);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.pilot-price .per{align-self:flex-end;margin:0 0 12px 8px;color:#80602D;font-size:.95rem}
+.pilot-r{background:#FFFFFF;border:1px solid #C7AC77;border-radius:6px;padding:28px 30px}
+.pilot-r h3{margin-bottom:12px}
+.pilot .note{margin-top:14px;font-size:.88rem}
+@media (max-width:860px){.pilot{grid-template-columns:1fr;padding:28px 22px;gap:26px}}
+</style>
 </head>
 <body>
 
@@ -694,8 +711,8 @@ footer .copy{border-top:1px solid #C7AC77}
         <p class="hx-lead" data-i="hx_lead"></p>
         <p class="hx-slogan"><span class="tl en">For Those Who Demand Excellence.</span><span class="tl ar">لمن لا يقبلون بأقل من التميّز.</span><span class="tl es">Para quienes exigen la excelencia.</span></p>
         <div class="cta">
-          <a class="btn btn-light" href="#products" data-i="hx_b1"></a>
-          <a class="btn btn-outline" href="#contact" data-i="hx_b2"></a>
+          <a class="btn btn-light" href="#pilot" data-i="hx_b1"></a>
+          <a class="btn btn-outline" href="#sample" data-i="hx_b2"></a>
         </div>
       </div>
       <svg class="hx-art" viewBox="0 0 640 460" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -744,14 +761,26 @@ footer .copy{border-top:1px solid #C7AC77}
 
   <section class="px" id="products"><div class="wrap">
     <div class="px-head"><h2 data-i="px_h"></h2><p data-i="px_p"></p></div>
-    <div class="px-grid">
-      <a class="pc t-blue" href="#services"><div class="pc-h"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8M8 13h5"/></svg><b data-i="p1_t"></b></div><p data-i="p1_d"></p><i>→</i></a>
-      <a class="pc t-violet" href="#education"><div class="pc-h"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M8 10l2.5 2.5L16 8"/></svg><b data-i="p2_t"></b></div><p data-i="p2_d"></p><i>→</i></a>
-      <a class="pc t-rose" href="#education"><div class="pc-h"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/><path d="M9 11h4M11 9v4"/></svg><b data-i="p3_t"></b></div><p data-i="p3_d"></p><i>→</i></a>
-      <a class="pc t-green" href="https://alasem.gumroad.com/l/threads-of-knowledge" target="_blank" rel="noopener"><div class="pc-h"><svg viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1z"/><path d="M12 6v14"/></svg><b data-i="p4_t"></b></div><p data-i="p4_d"></p><i>→</i></a>
-      <a class="pc t-teal" href="#shop" data-shop><div class="pc-h"><svg viewBox="0 0 24 24"><path d="M12 3l3 6 6 .8-4.5 4.2 1 6-5.5-3-5.5 3 1-6L3 9.8 9 9z"/></svg><b data-i="p5_t"></b></div><p data-i="p5_d"></p><i>→</i></a>
+    <div class="px-grid qx-grid">
+      <a class="pc" href="#services"><div class="pc-h"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8M8 13h5"/></svg><b data-i="q1_t"></b></div><p data-i="q1_d"></p><i>→</i></a>
+      <a class="pc" href="#services"><div class="pc-h"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg><b data-i="q2_t"></b></div><p data-i="q2_d"></p><i>→</i></a>
+      <a class="pc" href="#services"><div class="pc-h"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h16M4 18h7"/><path d="M16 17l2 2 4-4"/></svg><b data-i="q3_t"></b></div><p data-i="q3_d"></p><i>→</i></a>
+      <a class="pc" href="#services"><div class="pc-h"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><b data-i="q4_t"></b></div><p data-i="q4_d"></p><i>→</i></a>
     </div>
-    <div class="px-more"><a class="btn btn-navy" href="#tools" data-i="px_more"></a></div>
+  </div></section>
+
+  <section id="pilot" class="pilot-sec"><div class="wrap">
+    <div class="pilot">
+      <div class="pilot-l">
+        <div class="kicker" data-i="pl_k"></div>
+        <h2 class="serif" data-i="pl_h"></h2>
+        <p data-i="pl_p"></p>
+        <div class="pilot-price"><span class="cur">$</span><b>490</b><span class="per" data-i="pl_per"></span></div>
+        <div class="cta"><a class="btn btn-primary" href="#contact" data-i="pl_b"></a><a class="btn btn-ghost" href="#sample" data-i="b_sample"></a></div>
+        <p class="note" data-i="pl_note"></p>
+      </div>
+      <div class="pilot-r"><h3 data-i="pl_inc"></h3><ul class="ticks" data-list="pl_list"></ul></div>
+    </div>
   </div></section>
 
   <section class="sx"><div class="wrap sx-grid">
@@ -810,10 +839,6 @@ footer .copy{border-top:1px solid #C7AC77}
       <div class="band">
         <div><h2 data-i="pt_h"></h2><p data-i="pt_p"></p></div>
         <a class="btn" href="#partnerships" data-i="pt_b"></a>
-      </div>
-      <div class="band leaf">
-        <div><h2 data-i="edt_h"></h2><p data-i="edt_p"></p></div>
-        <a class="btn" href="#education" data-i="d2_b"></a>
       </div>
     </div>
   </section>
@@ -1316,11 +1341,11 @@ en:{
       ["Independent Pre-Deployment QA","A focused external QA layer before launch, client acceptance or market expansion. The goal is to surface issues that internal teams — already familiar with the product — may not experience in the same way as real users."],
       ["Regression &amp; Re-test QA","Targeted re-testing after prompt, model, routing or knowledge-base changes to confirm that identified issues were resolved and that changes did not introduce new problems."],
       ["Regional Evaluator Operations","For larger projects, Al Asem can support evaluator sourcing, locale verification, project-specific calibration, managed execution, QA oversight and replacement capacity as a regional workstream."]],
- lg_h:"Gulf-focused, demand-led language coverage",
+ lg_h:"All Arabic dialects, demand-led coverage",
  lg_p:"Our model is demand-led. Native-speaker evaluation teams are assembled according to each project’s language, dialect and market requirements.",
  lg_c1:"Coverage", lg_c2:"Positioning",
  lg_g1:"Arabic varieties", lg_g2:"Modern South Arabian languages", lg_g3:"Bilingual &amp; other languages",
- lg_ar:[["Modern Standard Arabic","Core coverage."],["Omani Arabic","<span class='pill'>Primary regional focus</span>"],["Saudi / Najdi Arabic","On-demand project capacity."],["Emirati Arabic","On-demand project capacity."],["Kuwaiti &amp; Bahraini Arabic","On-demand project capacity."],["Iraqi &amp; Yemeni Arabic","Project-specific sourcing; the regional variety should be defined in scope."]],
+ lg_ar:[["Modern Standard Arabic", "Core coverage."], ["Gulf Arabic — Saudi, Emirati, Kuwaiti, Qatari, Bahraini, Omani", "Native evaluators matched to each country; the variety is defined in scope."], ["Levantine Arabic — Palestinian, Jordanian, Syrian, Lebanese", "Core coverage."], ["Egyptian Arabic", "Core coverage."], ["Iraqi Arabic", "On-demand project capacity."], ["Yemeni Arabic", "On-demand project capacity."], ["Sudanese Arabic", "On-demand project capacity."], ["Maghrebi Arabic — Moroccan, Algerian, Tunisian, Libyan", "On-demand, subject to verified evaluator availability."]],
  lg_msa:[["Jibbali / Shehri","<span class='pill p'>Strategic low-resource capability</span><br>Subject to project scope and verified evaluator availability."],["Mehri","<span class='pill p'>Strategic low-resource capability</span><br>Subject to project scope and verified evaluator availability."]],
  lg_msa_note:"Jibbali/Shehri and Mehri are Modern South Arabian languages — distinct languages, not Arabic dialects.",
  lg_other:[["English / bilingual Arabic-English","Available where relevant to code-switching or bilingual interaction QA."],["Persian / Farsi","Subject to project demand and qualified evaluator availability."],["Other languages","On request, subject to project scope and verified evaluator availability."]],
@@ -1396,7 +1421,7 @@ en:{
  loc:"Gulf-based · Remote, worldwide", ct_ek:"Direct contacts",
  emails:[["General enquiries","hello"],["Sales / QA pilots","sales"],["Projects / delivery","projects"],["Partnerships / supplier relationships","partnerships"],["Privacy / data questions","privacy"],["Finance / invoicing","finance"]],
  fn:"Name", fc:"Company", fe:"Work email", fpm:"Project / market", fm:"Message",
- fo1:"QA pilot / sales", fo2:"Partnership", fo3:"Project / delivery", fo4:"Researcher &amp; Teacher Assistant waitlist", fo5:"Other",
+ fo1:"Book the $490 QA pilot / sales", fo2:"Partnership", fo3:"Project / delivery", fo4:"Researcher &amp; Teacher Assistant waitlist", fo5:"Other",
  fs:"Send", ferr:"Please enter your name and a valid work email.", fok:"Thank you. To finish, open your email with this link, or write to us directly at ", fopen:"Open email", fsent:"Thank you, your message has been sent. We usually reply within 2 working days.", fsending:"Sending…",
  faq:[["Is Al Asem a government assessment body?","No. Al Asem AI Quality Lab is an independent commercial human QA and language-evaluation provider."],
       ["Do you replace our internal QA team?","No. Our role is designed to complement internal and automated testing with an independent real-user and regional-language perspective."],
@@ -1451,11 +1476,11 @@ ar:{
       ["تقييم مستقل قبل الإطلاق","طبقة تقييم خارجية مركزة قبل الإطلاق أو قبول العميل أو التوسع في سوق جديدة، لكشف مشكلات قد لا تلاحظها الفرق الداخلية المعتادة على المنتج كما يلاحظها المستخدمون الحقيقيون."],
       ["إعادة الاختبار واختبار التراجع","إعادة اختبار موجهة بعد تغيير الأوامر أو النموذج أو التوجيه أو قاعدة المعرفة، للتأكد من حل المشكلات المكتشفة وعدم ظهور مشكلات جديدة."],
       ["عمليات المقيّمين الإقليمية","في المشاريع الكبيرة، يدعم العاصم استقطاب المقيّمين والتحقق من لهجاتهم والمعايرة الخاصة بالمشروع والتنفيذ المُدار والإشراف على الجودة وتوفير البدلاء، مساراً إقليمياً متكاملاً."]],
- lg_h:"تغطية لغوية تركز على الخليج وتُبنى حسب الطلب",
+ lg_h:"تغطية لجميع اللهجات العربية، تُبنى حسب الطلب",
  lg_p:"نموذجنا قائم على الطلب؛ إذ تُشكَّل فرق التقييم من المتحدثين الأصليين وفق متطلبات اللغة واللهجة والسوق في كل مشروع.",
  lg_c1:"التغطية", lg_c2:"التموضع",
  lg_g1:"اللهجات العربية", lg_g2:"اللغات العربية الجنوبية الحديثة", lg_g3:"ثنائية اللغة ولغات أخرى",
- lg_ar:[["العربية الفصحى","تغطية أساسية."],["العربية العُمانية","<span class='pill'>التركيز الإقليمي الأساسي</span>"],["السعودية / النجدية","قدرة متاحة حسب المشروع."],["الإماراتية","قدرة متاحة حسب المشروع."],["الكويتية والبحرينية","قدرة متاحة حسب المشروع."],["العراقية واليمنية","استقطاب خاص بكل مشروع، مع تحديد اللهجة الإقليمية في النطاق."]],
+ lg_ar:[["العربية الفصحى", "تغطية أساسية."], ["اللهجات الخليجية: السعودية، الإماراتية، الكويتية، القطرية، البحرينية، العُمانية", "مقيّمون أصليون من كل بلد، مع تحديد اللهجة في نطاق المشروع."], ["اللهجات الشامية: الفلسطينية، الأردنية، السورية، اللبنانية", "تغطية أساسية."], ["اللهجة المصرية", "تغطية أساسية."], ["اللهجة العراقية", "قدرة متاحة حسب المشروع."], ["اللهجة اليمنية", "قدرة متاحة حسب المشروع."], ["اللهجة السودانية", "قدرة متاحة حسب المشروع."], ["اللهجات المغاربية: المغربية، الجزائرية، التونسية، الليبية", "حسب الطلب، وبعد التحقق من توفر المقيّمين."]],
  lg_msa:[["الجبالية / الشحرية","<span class='pill p'>قدرة استراتيجية للغات قليلة الموارد</span><br>بحسب نطاق المشروع وتوفر مقيّمين موثَّقين."],["المهرية","<span class='pill p'>قدرة استراتيجية للغات قليلة الموارد</span><br>بحسب نطاق المشروع وتوفر مقيّمين موثَّقين."]],
  lg_msa_note:"الجبالية/الشحرية والمهرية من اللغات العربية الجنوبية الحديثة، وهي لغات مستقلة وليست لهجات عربية.",
  lg_other:[["الإنجليزية / ثنائية العربية والإنجليزية","متاحة عند الحاجة لتقييم التبديل اللغوي أو التفاعل ثنائي اللغة."],["الفارسية","بحسب طلب المشروع وتوفر مقيّمين مؤهلين."],["لغات أخرى","عند الطلب، بحسب نطاق المشروع وتوفر مقيّمين موثَّقين."]],
@@ -1531,7 +1556,7 @@ ar:{
  loc:"من الخليج · عن بُعد حول العالم", ct_ek:"جهات التواصل المباشر",
  emails:[["الاستفسارات العامة","hello"],["المبيعات / التجارب الأولية","sales"],["المشاريع / التسليم","projects"],["الشراكات / علاقات الموردين","partnerships"],["الخصوصية / أسئلة البيانات","privacy"],["المالية / الفوترة","finance"]],
  fn:"الاسم", fc:"الشركة", fe:"البريد الإلكتروني للعمل", fpm:"المشروع / السوق", fm:"الرسالة",
- fo1:"تجربة أولية / مبيعات", fo2:"شراكة", fo3:"مشروع / تسليم", fo4:"قائمة انتظار مساعد الباحث والمعلم", fo5:"أخرى",
+ fo1:"حجز التجربة الأولى (490$) / مبيعات", fo2:"شراكة", fo3:"مشروع / تسليم", fo4:"قائمة انتظار مساعد الباحث والمعلم", fo5:"أخرى",
  fs:"إرسال", ferr:"يرجى كتابة الاسم وبريد عمل صحيح.", fok:"شكراً لك. لإتمام الإرسال افتح بريدك عبر هذا الرابط، أو راسلنا مباشرة على ", fopen:"افتح البريد", fsent:"شكراً لك، تم إرسال رسالتك. نرد عادةً خلال يومي عمل.", fsending:"جارٍ الإرسال…",
  faq:[["هل العاصم جهة تقييم حكومية؟","لا. مختبر العاصم لجودة الذكاء الاصطناعي مزود تجاري مستقل للتقييم البشري والتقييم اللغوي."],
       ["هل تحلّون محل فريق الجودة الداخلي لدينا؟","لا. دورنا مكمّل للاختبارات الداخلية والآلية، بمنظور مستقل للمستخدم الحقيقي واللغة الإقليمية."],
@@ -1586,11 +1611,11 @@ es:{
       ["Evaluación independiente previa al lanzamiento","Una capa externa de evaluación antes del lanzamiento, la aceptación del cliente o la expansión a un nuevo mercado, para detectar problemas que los equipos internos, ya familiarizados con el producto, quizá no perciban como los usuarios reales."],
       ["Pruebas de regresión y reevaluación","Reevaluación dirigida tras cambios de prompt, modelo, enrutamiento o base de conocimiento, para confirmar que los problemas se resolvieron y que no surgieron otros nuevos."],
       ["Operaciones regionales de evaluadores","En proyectos grandes, Al Asem puede encargarse de captar evaluadores, verificar la variante lingüística, calibrar, ejecutar, supervisar la calidad y aportar capacidad de reemplazo como flujo de trabajo regional."]],
- lg_h:"Cobertura lingüística centrada en el Golfo y según demanda",
+ lg_h:"Todos los dialectos árabes, cobertura según demanda",
  lg_p:"Nuestro modelo se basa en la demanda: formamos equipos de hablantes nativos según el idioma, el dialecto y el mercado de cada proyecto.",
  lg_c1:"Cobertura", lg_c2:"Posicionamiento",
  lg_g1:"Variedades del árabe", lg_g2:"Lenguas sudarábigas modernas", lg_g3:"Bilingüe y otros idiomas",
- lg_ar:[["Árabe estándar moderno","Cobertura principal."],["Árabe omaní","<span class='pill'>Enfoque regional principal</span>"],["Árabe saudí / najdí","Capacidad bajo demanda por proyecto."],["Árabe emiratí","Capacidad bajo demanda por proyecto."],["Árabe kuwaití y bareiní","Capacidad bajo demanda por proyecto."],["Árabe iraquí y yemení","Captación específica por proyecto; la variedad regional debe definirse en el alcance."]],
+ lg_ar:[["Árabe estándar moderno", "Cobertura principal."], ["Árabe del Golfo — saudí, emiratí, kuwaití, catarí, bareiní, omaní", "Evaluadores nativos de cada país; la variedad se define en el alcance."], ["Árabe levantino — palestino, jordano, sirio, libanés", "Cobertura principal."], ["Árabe egipcio", "Cobertura principal."], ["Árabe iraquí", "Capacidad bajo demanda por proyecto."], ["Árabe yemení", "Capacidad bajo demanda por proyecto."], ["Árabe sudanés", "Capacidad bajo demanda por proyecto."], ["Árabe magrebí — marroquí, argelino, tunecino, libio", "Bajo demanda, sujeto a la disponibilidad de evaluadores verificados."]],
  lg_msa:[["Yibbali / Shehri","<span class='pill p'>Capacidad estratégica en lenguas con pocos recursos</span><br>Según el alcance del proyecto y la disponibilidad de evaluadores verificados."],["Mehri","<span class='pill p'>Capacidad estratégica en lenguas con pocos recursos</span><br>Según el alcance del proyecto y la disponibilidad de evaluadores verificados."]],
  lg_msa_note:"El yibbali/shehri y el mehri son lenguas sudarábigas modernas: lenguas propias, no dialectos del árabe.",
  lg_other:[["Inglés / bilingüe árabe-inglés","Disponible cuando sea relevante para evaluar la alternancia de idiomas o la interacción bilingüe."],["Persa / farsi","Según la demanda del proyecto y la disponibilidad de evaluadores cualificados."],["Otros idiomas","Bajo solicitud, según el alcance del proyecto y la disponibilidad de evaluadores verificados."]],
@@ -1666,7 +1691,7 @@ es:{
  loc:"Con sede en el Golfo · Remoto, en todo el mundo", ct_ek:"Contactos directos",
  emails:[["Consultas generales","hello"],["Ventas / pilotos","sales"],["Proyectos / entrega","projects"],["Alianzas / proveedores","partnerships"],["Privacidad / datos","privacy"],["Finanzas / facturación","finance"]],
  fn:"Nombre", fc:"Empresa", fe:"Correo de trabajo", fpm:"Proyecto / mercado", fm:"Mensaje",
- fo1:"Piloto / ventas", fo2:"Alianza", fo3:"Proyecto / entrega", fo4:"Lista de espera del Asistente", fo5:"Otro",
+ fo1:"Reservar el piloto de $490 / ventas", fo2:"Alianza", fo3:"Proyecto / entrega", fo4:"Lista de espera del Asistente", fo5:"Otro",
  fs:"Enviar", ferr:"Escribe tu nombre y un correo de trabajo válido.", fok:"Gracias. Para terminar, abre tu correo con este enlace o escríbenos directamente a ", fopen:"Abrir correo", fsent:"Gracias, tu mensaje se ha enviado. Solemos responder en 2 días hábiles.", fsending:"Enviando…",
  faq:[["¿Es Al Asem un organismo público de evaluación?","No. Al Asem AI Quality Lab es un proveedor comercial independiente de evaluación humana y lingüística."],
       ["¿Sustituyen a nuestro equipo interno de calidad?","No. Nuestro papel complementa las pruebas internas y automáticas con una perspectiva independiente de usuario real y de lengua regional."],
@@ -1692,7 +1717,7 @@ Object.assign(T.en,{
  p3_t:"Eternity Research Studio", p3_d:"From an original research gap to a quality-checked manuscript.",
  p4_t:"Threads of Knowledge", p4_d:"A bilingual interactive STEAM book for ages 9–15.",
  p5_t:"Class Companions", p5_d:"Interactive English practice from A1 to B2, ready for class.",
- s1_n:"7 dialects", s1_l:"Gulf & regional Arabic",
+ s1_n:"All dialects", s1_l:"Gulf, Levantine, Egyptian, Iraqi, Maghrebi & more",
  s2_n:"100%", s2_l:"Human-led evaluation",
  s3_n:"8 approaches", s3_l:"Learning theories built in",
  s4_n:"Offline", s4_l:"Tools with no login needed"
@@ -1709,7 +1734,7 @@ Object.assign(T.ar,{
  p3_t:"استوديو Eternity البحثي", p3_d:"من فجوة بحثية أصيلة حتى مخطوطة مفحوصة الجودة.",
  p4_t:"خيوط المعرفة", p4_d:"كتاب STEAM تفاعلي ثنائي اللغة للأعمار 9–15.",
  p5_t:"رفيق الصف", p5_d:"تدريب تفاعلي على الإنجليزية من A1 إلى B2، جاهز للصف.",
- s1_n:"7 لهجات", s1_l:"خليجية وعربية إقليمية",
+ s1_n:"كل اللهجات", s1_l:"خليجية، شامية، مصرية، عراقية، مغاربية وغيرها",
  s2_n:"100%", s2_l:"تقييم بأيدٍ بشرية",
  s3_n:"8 مدارس", s3_l:"نظريات تعلّم مدمجة",
  s4_n:"دون إنترنت", s4_l:"أدوات بلا تسجيل دخول"
@@ -1726,12 +1751,74 @@ Object.assign(T.es,{
  p3_t:"Eternity Research Studio", p3_d:"De un vacío de investigación original a un manuscrito revisado.",
  p4_t:"Threads of Knowledge", p4_d:"Libro STEAM interactivo bilingüe para 9–15 años.",
  p5_t:"Class Companions", p5_d:"Práctica interactiva de inglés de A1 a B2, lista para el aula.",
- s1_n:"7 dialectos", s1_l:"Árabe del Golfo y regional",
+ s1_n:"Todos los dialectos", s1_l:"Golfo, Levante, Egipto, Irak, Magreb y más",
  s2_n:"100%", s2_l:"Evaluación dirigida por personas",
  s3_n:"8 enfoques", s3_l:"Teorías del aprendizaje integradas",
  s4_n:"Sin conexión", s4_l:"Herramientas sin registro"
 });
 
+
+/* ---------- QA-focus homepage strings (Dec 2026) ---------- */
+Object.assign(T.en,{
+ nv_products:"Learning",
+ hx_eye:"Human QA for Arabic AI",
+ hx_h1:"Arabic AI, tested by the people who <em>speak it</em>",
+ hx_lead:"Native Arabic speakers test your chatbot, voice assistant and training data across all Arabic dialects, from the Gulf to the Maghreb, then hand your team clear, prioritized fixes.",
+ hx_b1:"Book a $490 Pilot", hx_b2:"View Sample Report",
+ px_h:"What We Test", px_p:"Four human QA services for teams building Arabic and Gulf-facing AI.",
+ q1_t:"Chatbot & LLM QA", q1_d:"Native speakers test your chatbot or AI agent with real-user scenarios in any Arabic dialect.",
+ q2_t:"Voice AI QA", q2_d:"Human testing of speech recognition and voice assistants: understanding, accent and natural replies.",
+ q3_t:"Data Annotation & Rating", q3_d:"Labelling, ranking and response rating by native Arabic speakers for training and evaluating models.",
+ q4_t:"Translation & Localization QA", q4_d:"Review of Arabic and Arabic–English content for accuracy, tone and cultural fit.",
+ s3_n:"~100", s3_l:"Native-speaker evaluators",
+ s4_n:"4 services", s4_l:"Chatbot · Voice · Data · Localization",
+ pl_k:"Start small", pl_h:"The Arabic AI QA Pilot",
+ pl_p:"A fixed-price first project to see what independent human QA finds in your product, before you commit to anything bigger.",
+ pl_per:"one-time · fixed price", pl_b:"Book the Pilot",
+ pl_note:"Scope is agreed in writing before work starts. Larger or ongoing projects are quoted separately.",
+ pl_inc:"What the pilot includes",
+ pl_list:["One AI product or dataset, one agreed dialect scope","Native-speaker test scenarios based on your real users","Executive QA summary","Prioritized findings with interaction evidence","Developer-ready recommendations","A re-test plan for your next release"]
+});
+Object.assign(T.ar,{
+ nv_products:"التعلّم",
+ hx_eye:"تقييم بشري للذكاء الاصطناعي العربي",
+ hx_h1:"ذكاء اصطناعي عربي يختبره <em>أهل اللغة</em>",
+ hx_lead:"متحدثون أصليون بالعربية يختبرون روبوت المحادثة والمساعد الصوتي وبيانات التدريب لديك عبر جميع اللهجات العربية من الخليج إلى المغرب العربي، ثم يقدّمون لفريقك إصلاحات واضحة مرتبة حسب الأولوية.",
+ hx_b1:"احجز تجربة بـ 490$", hx_b2:"اطّلع على نموذج التقرير",
+ px_h:"ماذا نختبر", px_p:"أربع خدمات تقييم بشري للفرق التي تبني ذكاءً اصطناعياً عربياً أو موجّهاً للخليج.",
+ q1_t:"تقييم روبوتات المحادثة والنماذج اللغوية", q1_d:"متحدثون أصليون يختبرون روبوت المحادثة أو الوكيل الذكي بسيناريوهات مستخدمين حقيقيين بأي لهجة عربية.",
+ q2_t:"تقييم الذكاء الاصطناعي الصوتي", q2_d:"اختبار بشري للتعرّف على الكلام والمساعدات الصوتية: الفهم واللهجة وطبيعية الردود.",
+ q3_t:"توسيم البيانات وتقييم الإجابات", q3_d:"توسيم وترتيب وتقييم إجابات بأيدي متحدثين أصليين بالعربية لتدريب النماذج وتقييمها.",
+ q4_t:"مراجعة الترجمة والتوطين", q4_d:"مراجعة المحتوى العربي والعربي-الإنجليزي من حيث الدقة والأسلوب والملاءمة الثقافية.",
+ s3_n:"~100", s3_l:"مقيّم من المتحدثين الأصليين",
+ s4_n:"4 خدمات", s4_l:"محادثة · صوت · بيانات · توطين",
+ pl_k:"ابدأ بخطوة صغيرة", pl_h:"التجربة الأولى لتقييم الذكاء الاصطناعي العربي",
+ pl_p:"مشروع أول بسعر ثابت لترى ما يكشفه التقييم البشري المستقل في منتجك، قبل أي التزام أكبر.",
+ pl_per:"مرة واحدة · سعر ثابت", pl_b:"احجز التجربة",
+ pl_note:"يُتفق على النطاق كتابياً قبل بدء العمل. المشاريع الأكبر أو المستمرة يُقدَّم لها عرض سعر منفصل.",
+ pl_inc:"ماذا تشمل التجربة",
+ pl_list:["منتج ذكاء اصطناعي أو مجموعة بيانات واحدة، ونطاق لهجات متفق عليه","سيناريوهات اختبار من متحدثين أصليين مبنية على مستخدميك الحقيقيين","ملخص تنفيذي للتقييم","نتائج مرتبة حسب الأولوية مع أمثلة من التفاعلات","توصيات جاهزة للمطورين","خطة إعادة اختبار للإصدار التالي"]
+});
+Object.assign(T.es,{
+ nv_products:"Aprendizaje",
+ hx_eye:"Evaluación humana para IA en árabe",
+ hx_h1:"IA en árabe, probada por quienes <em>lo hablan</em>",
+ hx_lead:"Hablantes nativos de árabe prueban tu chatbot, asistente de voz y datos de entrenamiento en todos los dialectos árabes, del Golfo al Magreb, y entregan a tu equipo correcciones claras y priorizadas.",
+ hx_b1:"Reservar piloto de $490", hx_b2:"Ver informe de muestra",
+ px_h:"Qué evaluamos", px_p:"Cuatro servicios de evaluación humana para equipos que crean IA en árabe o para el Golfo.",
+ q1_t:"QA de chatbots y LLM", q1_d:"Hablantes nativos prueban tu chatbot o agente de IA con escenarios reales en cualquier dialecto árabe.",
+ q2_t:"QA de IA de voz", q2_d:"Pruebas humanas de reconocimiento de voz y asistentes de voz: comprensión, acento y respuestas naturales.",
+ q3_t:"Anotación y valoración de datos", q3_d:"Etiquetado, clasificación y valoración de respuestas por hablantes nativos de árabe para entrenar y evaluar modelos.",
+ q4_t:"QA de traducción y localización", q4_d:"Revisión de contenido en árabe y árabe-inglés: precisión, tono y adecuación cultural.",
+ s3_n:"~100", s3_l:"Evaluadores nativos",
+ s4_n:"4 servicios", s4_l:"Chatbot · Voz · Datos · Localización",
+ pl_k:"Empieza en pequeño", pl_h:"El piloto de QA de IA en árabe",
+ pl_p:"Un primer proyecto de precio fijo para ver qué encuentra la evaluación humana independiente en tu producto, antes de comprometerte a más.",
+ pl_per:"pago único · precio fijo", pl_b:"Reservar el piloto",
+ pl_note:"El alcance se acuerda por escrito antes de empezar. Los proyectos mayores o continuos se cotizan aparte.",
+ pl_inc:"Qué incluye el piloto",
+ pl_list:["Un producto de IA o conjunto de datos, con un alcance de dialectos acordado","Escenarios de prueba de hablantes nativos basados en tus usuarios reales","Resumen ejecutivo de QA","Hallazgos priorizados con evidencia de interacciones","Recomendaciones listas para desarrolladores","Un plan de nueva prueba para tu próxima versión"]
+});
 /* ---------- tools strings ---------- */
 T.en.nv_tools="Tools"; T.ar.nv_tools="الأدوات"; T.es.nv_tools="Herramientas";
 T.en.titles.tools="Free interactive tools for learning, teaching & research | Al Asem";
@@ -1787,7 +1874,7 @@ T.en.px_more="Explore all tools →"; T.ar.px_more="استكشف كل الأدو
   }
   window.addEventListener('hashchange',function(){
     var h=location.hash.slice(1);
-    if(h==='products'||h==='shop'){var tgt=h; if(h==='shop'){location.replace('#education'); route(true); setTimeout(function(){var s=document.getElementById('shop'); if(s) s.scrollIntoView({behavior:'smooth'});},250); return;} var p=document.getElementById('products'); if(p){p.scrollIntoView({behavior:'smooth'}); history.replaceState(null,'','#home');} return;}
+    if(h==='products'||h==='pilot'||h==='shop'){var tgt=h; if(h==='shop'){location.replace('#education'); route(true); setTimeout(function(){var s=document.getElementById('shop'); if(s) s.scrollIntoView({behavior:'smooth'});},250); return;} var p=document.getElementById(h); if(p){p.scrollIntoView({behavior:'smooth'}); history.replaceState(null,'','#home');} return;}
     route(false)});
   document.querySelectorAll('.dd .ddb').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation(); var d=b.parentNode, o=d.classList.contains('open'); document.querySelectorAll('.dd').forEach(function(x){x.classList.remove('open')}); if(!o) d.classList.add('open');});});
   document.addEventListener('click',function(){document.querySelectorAll('.dd').forEach(function(x){x.classList.remove('open')});});
@@ -1820,7 +1907,7 @@ T.en.px_more="Explore all tools →"; T.ar.px_more="استكشف كل الأدو
     var to = f.topic.selectedIndex===1 ? mail('partnerships') : (f.topic.selectedIndex===2 ? mail('projects') : (f.topic.selectedIndex===0 ? mail('sales') : mail('hello')));
     var s=encodeURIComponent(f.topic.options[f.topic.selectedIndex].text+' — '+f.name.value+(f.company.value?' ('+f.company.value+')':''));
     var b=encodeURIComponent(f.msg.value+'\n\nProject / market: '+f.market.value+'\n'+f.name.value+' <'+f.email.value+'>');
-    var fallback=function(){m.innerHTML=d.fok+'<b style="direction:ltr;display:inline-block">'+to+'</b> — <a href="mailto:'+to+'?subject='+s+'&body='+b+'" style="color:#fff;font-weight:700">'+d.fopen+'</a>';m.classList.add('show');};
+    var fallback=function(){m.innerHTML=d.fok+'<b style="direction:ltr;display:inline-block">'+to+'</b> — <a href="mailto:'+to+'?subject='+s+'&body='+b+'" style="color:#5C4522;font-weight:700;text-decoration:underline">'+d.fopen+'</a>';m.classList.add('show');};
     var btn=f.querySelector('button[type="submit"],button:not([type])'); if(btn){btn.disabled=true;}
     m.textContent=d.fsending; m.classList.add('show');
     fetch('https://formsubmit.co/ajax/'+to,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
