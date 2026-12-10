@@ -670,6 +670,26 @@ html[lang="ar"] .dims-h{font-family:var(--f-head-ar);font-size:1.05rem}
 .dims-l{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0}
 .dims-l li{padding:6px 12px;border:1px solid #C7AC77;border-radius:2px;background:linear-gradient(180deg,#FFF8E8,#F3E5C4);color:#5C4522;font-size:.88rem;font-weight:600}
 </style>
+<style id="video-qa">
+.vq-sec{padding-top:10px}
+.vq-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start;margin-top:10px}
+.vq-checks{background:#fff;border:1px solid #C7AC77;border-top:3px solid #A48648;border-radius:6px;padding:28px 30px;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px rgba(199,172,119,.45)}
+.vq-checks h3{margin-bottom:12px}
+.vq-price{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vq-card{background:linear-gradient(180deg,#FFFDF7,#F6EAD0);border:1px solid #C7AC77;border-radius:6px;padding:22px}
+.vq-card.vq-hl{border:1px solid #A48648;box-shadow:0 18px 40px -28px rgba(107,81,40,.55)}
+.vq-n{font-family:var(--f-body);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;color:#80602D}
+html[lang="ar"] .vq-n{letter-spacing:0;font-size:.95rem}
+.vq-amt{display:flex;align-items:flex-start;gap:3px;margin:8px 0 6px;color:#5C4522}
+.vq-amt span{font-family:var(--f-head);font-size:1.4rem;margin-top:6px;color:#80602D}
+.vq-amt b{font-family:var(--f-head);font-size:3.2rem;line-height:1;font-weight:600;color:#5C4522}
+.vq-amt em{font-style:normal;align-self:flex-end;margin:0 0 8px 6px;font-size:.9rem;color:#80602D}
+.vq-card p{font-size:.92rem;margin:0}
+.vq-note{grid-column:1/-1;font-size:.88rem;margin:4px 0 0}
+.vq-price .cta{grid-column:1/-1;margin:0}
+@media (max-width:900px){.vq-grid{grid-template-columns:1fr}}
+@media (max-width:480px){.vq-price{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -752,6 +772,19 @@ html[lang="ar"] .dims-h{font-family:var(--f-head-ar);font-size:1.05rem}
         <p class="note" data-i="pl_note"></p>
       </div>
       <div class="pilot-r"><h3 data-i="pl_inc"></h3><ul class="ticks" data-list="pl_list"></ul></div>
+    </div>
+  </div></section>
+
+  <section id="video" class="vq-sec"><div class="wrap">
+    <div class="px-head"><div class="kicker" data-i="vq_k"></div><h2 data-i="vq_h"></h2><p data-i="vq_p"></p></div>
+    <div class="vq-grid">
+      <div class="vq-checks"><h3 data-i="vq_ch"></h3><ul class="ticks" data-list="vq_list"></ul></div>
+      <div class="vq-price">
+        <div class="vq-card"><div class="vq-n" data-i="vq_t1"></div><div class="vq-amt"><span>$</span><b>4</b><em data-i="vq_per"></em></div><p data-i="vq_d1"></p></div>
+        <div class="vq-card vq-hl"><div class="vq-n" data-i="vq_t2"></div><div class="vq-amt"><span>$</span><b>7</b><em data-i="vq_per"></em></div><p data-i="vq_d2"></p></div>
+        <p class="vq-note" data-i="vq_note"></p>
+        <div class="cta"><a class="btn btn-primary" href="#contact" data-i="vq_b"></a></div>
+      </div>
     </div>
   </div></section>
 
@@ -1242,7 +1275,7 @@ html[lang="en"] .shop-l.en,html[lang="ar"] .shop-l.ar,html[lang="es"] .shop-l.es
       <form id="contactForm" novalidate>
         <div class="frow"><input name="name" data-ip="fn"><input name="company" data-ip="fc"></div>
         <div class="frow"><input name="email" type="email" data-ip="fe"><input name="market" data-ip="fpm"></div>
-        <select name="topic"><option data-i="fo1"></option><option data-i="fo2"></option><option data-i="fo3"></option><option data-i="fo4"></option><option data-i="fo5"></option></select>
+        <select name="topic"><option data-i="fo1"></option><option data-i="fo2"></option><option data-i="fo3"></option><option data-i="fo4"></option><option data-i="fo5"></option><option data-i="fo6"></option></select>
         <textarea name="msg" rows="4" data-ip="fm"></textarea>
         <button class="btn" type="submit" data-i="fs"></button>
         <div class="formmsg" id="formMsg"></div>
@@ -1313,6 +1346,7 @@ en:{
       ["Voice AI QA","Human quality evaluation for voice agents and speech-enabled systems, including language appropriateness, comprehension, conversational behavior and market-specific user experience. Availability is scoped according to project and evaluator requirements."],
       ["Independent Pre-Deployment QA","A focused external QA layer before launch, client acceptance or market expansion. The goal is to surface issues that internal teams — already familiar with the product — may not experience in the same way as real users."],
       ["Regression &amp; Re-test QA","Targeted re-testing after prompt, model, routing or knowledge-base changes to confirm that identified issues were resolved and that changes did not introduce new problems."],
+      ["Arabic AI Video QA","Native-speaker review of AI-made Arabic video before delivery: scripts, subtitles, AI voice-over and dubbing, dialect consistency, and on-screen Arabic text (letter joining and right-to-left layout). Delivered as a timestamped correction list, or with corrected files. From $4 per video minute."],
       ["Regional Evaluator Operations","For larger projects, Al Asem can support evaluator sourcing, locale verification, project-specific calibration, managed execution, QA oversight and replacement capacity as a regional workstream."]],
  lg_h:"All Arabic dialects, demand-led coverage",
  lg_p:"Our model is demand-led. Native-speaker evaluation teams are assembled according to each project’s language, dialect and market requirements.",
@@ -1448,6 +1482,7 @@ ar:{
       ["تقييم أنظمة الصوت","تقييم بشري لجودة الوكلاء الصوتيين والأنظمة المعتمدة على الكلام، يشمل ملاءمة اللغة والفهم وسلوك المحادثة وتجربة المستخدم الخاصة بالسوق، ويُحدد توفره وفق متطلبات المشروع والمقيّمين."],
       ["تقييم مستقل قبل الإطلاق","طبقة تقييم خارجية مركزة قبل الإطلاق أو قبول العميل أو التوسع في سوق جديدة، لكشف مشكلات قد لا تلاحظها الفرق الداخلية المعتادة على المنتج كما يلاحظها المستخدمون الحقيقيون."],
       ["إعادة الاختبار واختبار التراجع","إعادة اختبار موجهة بعد تغيير الأوامر أو النموذج أو التوجيه أو قاعدة المعرفة، للتأكد من حل المشكلات المكتشفة وعدم ظهور مشكلات جديدة."],
+      ["تدقيق فيديوهات الذكاء الاصطناعي العربية","مراجعة الفيديوهات العربية المنتجة بالذكاء الاصطناعي قبل التسليم بأيدي متحدثين أصليين: النص والترجمة المصاحبة والتعليق الصوتي والدبلجة وثبات اللهجة والنص العربي على الشاشة (اتصال الحروف واتجاه الكتابة). تُسلَّم كقائمة تصحيحات بالتوقيت أو مع ملفات مصححة. ابتداءً من 4$ لكل دقيقة فيديو."],
       ["عمليات المقيّمين الإقليمية","في المشاريع الكبيرة، يدعم العاصم استقطاب المقيّمين والتحقق من لهجاتهم والمعايرة الخاصة بالمشروع والتنفيذ المُدار والإشراف على الجودة وتوفير البدلاء، مساراً إقليمياً متكاملاً."]],
  lg_h:"تغطية لجميع اللهجات العربية، تُبنى حسب الطلب",
  lg_p:"نموذجنا قائم على الطلب؛ إذ تُشكَّل فرق التقييم من المتحدثين الأصليين وفق متطلبات اللغة واللهجة والسوق في كل مشروع.",
@@ -1583,6 +1618,7 @@ es:{
       ["Evaluación de IA de voz","Evaluación humana de agentes de voz y sistemas con habla: adecuación lingüística, comprensión, comportamiento conversacional y experiencia de usuario propia del mercado. La disponibilidad se define según el proyecto y los evaluadores."],
       ["Evaluación independiente previa al lanzamiento","Una capa externa de evaluación antes del lanzamiento, la aceptación del cliente o la expansión a un nuevo mercado, para detectar problemas que los equipos internos, ya familiarizados con el producto, quizá no perciban como los usuarios reales."],
       ["Pruebas de regresión y reevaluación","Reevaluación dirigida tras cambios de prompt, modelo, enrutamiento o base de conocimiento, para confirmar que los problemas se resolvieron y que no surgieron otros nuevos."],
+      ["QA de vídeo con IA en árabe","Revisión por hablantes nativos de vídeos en árabe hechos con IA antes de la entrega: guion, subtítulos, locución y doblaje con IA, coherencia del dialecto y texto árabe en pantalla (unión de letras y dirección de derecha a izquierda). Se entrega como lista de correcciones con marcas de tiempo o con archivos corregidos. Desde $4 por minuto de vídeo."],
       ["Operaciones regionales de evaluadores","En proyectos grandes, Al Asem puede encargarse de captar evaluadores, verificar la variante lingüística, calibrar, ejecutar, supervisar la calidad y aportar capacidad de reemplazo como flujo de trabajo regional."]],
  lg_h:"Todos los dialectos árabes, cobertura según demanda",
  lg_p:"Nuestro modelo se basa en la demanda: formamos equipos de hablantes nativos según el idioma, el dialecto y el mercado de cada proyecto.",
@@ -1749,6 +1785,11 @@ Object.assign(T.en,{
  pl_p:"A fixed-price first project to see what independent human QA finds in your product, before you commit to anything bigger.",
  pl_per:"one-time · fixed price", pl_b:"Book the Pilot",
  pl_note:"Scope is agreed in writing before work starts. Larger or ongoing projects are quoted separately.",
+ vq_k:"New service", vq_h:"Arabic AI Video QA", vq_p:"AI makes Arabic video fast, but the Arabic often comes out wrong. Native speakers check your video before your client or audience sees it.",
+ vq_ch:"What we check", vq_list:["Scripts and subtitles: grammar, spelling, meaning and natural phrasing","AI voice-over and dubbing: pronunciation, stress, names and terms","Dialect consistency across the whole video","On-screen Arabic text: letter joining, right-to-left layout, numbers and punctuation","Cultural and tone fit for the target audience"],
+ vq_t1:"Review", vq_t2:"Review + Fix", vq_per:"per video minute",
+ vq_d1:"A timestamped list of every Arabic error, ready for your editors.", vq_d2:"Everything in Review, plus a corrected script and subtitle file.",
+ vq_note:"Minimum $25 per video. Rush delivery within 24 hours: +50%.", vq_b:"Request a Video Review", fo6:"Arabic AI video QA",
  pl_inc:"What the pilot includes", sm_b2:"See the $490 Pilot", dim_h:"Every response is scored by native speakers on 6 dimensions",
  dim_list:["Arabic comprehension","Accuracy","Instruction following","Dialect handling","Naturalness","No invented information"],
  pl_list:["One AI product or dataset, one agreed dialect scope","20–50 real-user interactions, each scored on 6 quality dimensions","Native-speaker test scenarios based on your real users","Executive QA summary","Prioritized findings with interaction evidence","Developer-ready recommendations","A re-test plan for your next release"]
@@ -1770,6 +1811,11 @@ Object.assign(T.ar,{
  pl_p:"مشروع أول بسعر ثابت لترى ما يكشفه التقييم البشري المستقل في منتجك، قبل أي التزام أكبر.",
  pl_per:"مرة واحدة · سعر ثابت", pl_b:"احجز التجربة",
  pl_note:"يُتفق على النطاق كتابياً قبل بدء العمل. المشاريع الأكبر أو المستمرة يُقدَّم لها عرض سعر منفصل.",
+ vq_k:"خدمة جديدة", vq_h:"تدقيق فيديوهات الذكاء الاصطناعي العربية", vq_p:"يُنتج الذكاء الاصطناعي الفيديو العربي بسرعة، لكن العربية تخرج كثيراً بأخطاء. يراجع متحدثون أصليون الفيديو قبل أن يراه عميلك أو جمهورك.",
+ vq_ch:"ماذا ندقق", vq_list:["النص والترجمة المصاحبة: القواعد والإملاء والمعنى وطبيعية الصياغة","التعليق الصوتي والدبلجة بالذكاء الاصطناعي: النطق والنبر والأسماء والمصطلحات","ثبات اللهجة في الفيديو كاملاً","النص العربي على الشاشة: اتصال الحروف واتجاه الكتابة من اليمين والأرقام وعلامات الترقيم","الملاءمة الثقافية والأسلوب للجمهور المستهدف"],
+ vq_t1:"مراجعة", vq_t2:"مراجعة وتصحيح", vq_per:"لكل دقيقة فيديو",
+ vq_d1:"قائمة بكل الأخطاء العربية مع توقيتها، جاهزة لفريق المونتاج.", vq_d2:"كل ما في المراجعة، مع نص وملف ترجمة مصححين.",
+ vq_note:"الحد الأدنى 25$ لكل فيديو. التسليم المستعجل خلال 24 ساعة: +50%.", vq_b:"اطلب مراجعة فيديو", fo6:"تدقيق فيديو عربي بالذكاء الاصطناعي",
  pl_inc:"ماذا تشمل التجربة", sm_b2:"اطّلع على تجربة 490$", dim_h:"يقيّم متحدثون أصليون كل إجابة وفق 6 معايير",
  dim_list:["فهم العربية","الدقة","الالتزام بالتعليمات","التعامل مع اللهجة","طبيعية اللغة","عدم اختلاق المعلومات"],
  pl_list:["منتج ذكاء اصطناعي أو مجموعة بيانات واحدة، ونطاق لهجات متفق عليه","من 20 إلى 50 تفاعلاً واقعياً، يُقيَّم كل منها وفق 6 معايير للجودة","سيناريوهات اختبار من متحدثين أصليين مبنية على مستخدميك الحقيقيين","ملخص تنفيذي للتقييم","نتائج مرتبة حسب الأولوية مع أمثلة من التفاعلات","توصيات جاهزة للمطورين","خطة إعادة اختبار للإصدار التالي"]
@@ -1791,6 +1837,11 @@ Object.assign(T.es,{
  pl_p:"Un primer proyecto de precio fijo para ver qué encuentra la evaluación humana independiente en tu producto, antes de comprometerte a más.",
  pl_per:"pago único · precio fijo", pl_b:"Reservar el piloto",
  pl_note:"El alcance se acuerda por escrito antes de empezar. Los proyectos mayores o continuos se cotizan aparte.",
+ vq_k:"Nuevo servicio", vq_h:"QA de vídeo con IA en árabe", vq_p:"La IA produce vídeo en árabe rápido, pero el árabe suele salir con errores. Hablantes nativos revisan tu vídeo antes de que lo vea tu cliente o tu audiencia.",
+ vq_ch:"Qué revisamos", vq_list:["Guiones y subtítulos: gramática, ortografía, sentido y naturalidad","Locución y doblaje con IA: pronunciación, acento, nombres y términos","Coherencia del dialecto en todo el vídeo","Texto árabe en pantalla: unión de letras, dirección de derecha a izquierda, números y puntuación","Adecuación cultural y de tono para la audiencia"],
+ vq_t1:"Revisión", vq_t2:"Revisión + Corrección", vq_per:"por minuto de vídeo",
+ vq_d1:"Una lista con marcas de tiempo de cada error en árabe, lista para tus editores.", vq_d2:"Todo lo de Revisión, más guion y archivo de subtítulos corregidos.",
+ vq_note:"Mínimo $25 por vídeo. Entrega urgente en 24 horas: +50%.", vq_b:"Solicitar revisión de vídeo", fo6:"QA de vídeo con IA en árabe",
  pl_inc:"Qué incluye el piloto", sm_b2:"Ver el piloto de $490", dim_h:"Hablantes nativos puntúan cada respuesta en 6 dimensiones",
  dim_list:["Comprensión del árabe","Exactitud","Seguimiento de instrucciones","Manejo del dialecto","Naturalidad","Sin información inventada"],
  pl_list:["Un producto de IA o conjunto de datos, con un alcance de dialectos acordado","De 20 a 50 interacciones reales, cada una puntuada en 6 dimensiones de calidad","Escenarios de prueba de hablantes nativos basados en tus usuarios reales","Resumen ejecutivo de QA","Hallazgos priorizados con evidencia de interacciones","Recomendaciones listas para desarrolladores","Un plan de nueva prueba para tu próxima versión"]
@@ -1850,7 +1901,7 @@ T.en.px_more="Explore all tools →"; T.ar.px_more="استكشف كل الأدو
   }
   window.addEventListener('hashchange',function(){
     var h=location.hash.slice(1);
-    if(h==='products'||h==='pilot'||h==='shop'){var tgt=h; if(h==='shop'){location.replace('#education'); route(true); setTimeout(function(){var s=document.getElementById('shop'); if(s) s.scrollIntoView({behavior:'smooth'});},250); return;} var p=document.getElementById(h); if(p){p.scrollIntoView({behavior:'smooth'}); history.replaceState(null,'','#home');} return;}
+    if(h==='products'||h==='pilot'||h==='video'||h==='shop'){var tgt=h; if(h==='shop'){location.replace('#education'); route(true); setTimeout(function(){var s=document.getElementById('shop'); if(s) s.scrollIntoView({behavior:'smooth'});},250); return;} var p=document.getElementById(h); if(p){p.scrollIntoView({behavior:'smooth'}); history.replaceState(null,'','#home');} return;}
     route(false)});
   document.querySelectorAll('.dd .ddb').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation(); var d=b.parentNode, o=d.classList.contains('open'); document.querySelectorAll('.dd').forEach(function(x){x.classList.remove('open')}); if(!o) d.classList.add('open');});});
   document.addEventListener('click',function(){document.querySelectorAll('.dd').forEach(function(x){x.classList.remove('open')});});
