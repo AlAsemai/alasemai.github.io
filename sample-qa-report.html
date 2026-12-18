@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF8F2">
+<title>Sample Arabic AI QA Evaluation Report | Al Asem</title>
+<meta name="description" content="See what an Arabic chatbot evaluation report contains: summary, ranked findings, evidence, recommended fixes and a re-test plan.">
+<link rel="canonical" href="https://alasemai.com/sample-qa-report.html">
+<link rel="alternate" hreflang="en" href="https://alasemai.com/sample-qa-report.html">
+<link rel="alternate" hreflang="ar" href="https://alasemai.com/ar/sample-qa-report.html">
+<link rel="alternate" hreflang="x-default" href="https://alasemai.com/sample-qa-report.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Al Asem">
+<meta property="og:title" content="Sample Arabic AI QA Evaluation Report | Al Asem">
+<meta property="og:description" content="See what an Arabic chatbot evaluation report contains: summary, ranked findings, evidence, recommended fixes and a re-test plan.">
+<meta property="og:url" content="https://alasemai.com/sample-qa-report.html">
+<meta property="og:image" content="https://alasemai.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Serif+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://alasemai.com/#org","name":"Al Asem AI Quality Lab","alternateName":["Al Asem","مختبر العاصم لجودة الذكاء الاصطناعي"],"url":"https://alasemai.com/","logo":"https://alasemai.com/favicon-192.png","email":"sales@alasemai.com","description":"Independent human evaluation of Arabic AI: chatbots, voice assistants, training data, translation and AI-made video.","areaServed":[{"@type":"Country","name":"Oman"},{"@type":"Country","name":"Saudi Arabia"},{"@type":"Country","name":"United Arab Emirates"},{"@type":"Country","name":"Qatar"},{"@type":"Country","name":"Kuwait"},{"@type":"Country","name":"Bahrain"}],"knowsLanguage":["ar","en"],"sameAs":["https://www.linkedin.com/company/alasemai","https://www.instagram.com/alasem.ai","https://github.com/AlAsemai"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://alasemai.com/"},{"@type":"ListItem","position":2,"name":"Sample QA Report","item":"https://alasemai.com/sample-qa-report.html"}]},{"@type":"FAQPage","@id":"https://alasemai.com/sample-qa-report.html#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is this a real client report?","acceptedAnswer":{"@type":"Answer","text":"No. It is an illustrative, anonymized example of the format."}},{"@type":"Question","name":"Do you share your scoring framework?","acceptedAnswer":{"@type":"Answer","text":"No. Clients receive the evidence and recommendations they need. The test bank, weights and evaluator guidance stay confidential."}}]}]}</script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="./"><svg viewBox="0 0 48 40" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f80ed"/><stop offset="1" stop-color="#0b2a5b"/></linearGradient></defs><path d="M20 2 L28 2 L46 38 L36 38 L24 13 L12 38 L2 38 Z" fill="url(#lgA)"/><path d="M15 38 L24 21 L28 29 L24 29 L21 38 Z" fill="#2f80ed" opacity=".85"/></svg><span><span>Al Asem</span><small>AI Quality Lab</small></span></a>
+<div class="lk"><a class="hide" href="./">Home</a><a href="ar/sample-qa-report.html" hreflang="ar" lang="ar">العربية</a><a class="btn btn-navy" style="padding:9px 16px" href="./#contact">Contact Us</a></div>
+</div></header>
+<main>
+<div class="hero page-hero"><div class="wrap">
+<nav class="crumb"><a href="./">Home</a> / Sample QA Report</nav>
+<h1 class="serif">Sample Arabic AI QA Report</h1>
+<p class="lead">This page shows what a client receives from an Al Asem evaluation. The content is illustrative and does not represent a live client engagement.</p>
+<div class="cta"><a class="btn btn-primary" href="./#contact">Discuss a QA Pilot</a></div>
+</div></div>
+<section><div class="wrap dp"><div class="panel"><h2>Executive summary</h2><p>Status: <b>Amber</b>. Targeted improvement is recommended before wider deployment. The system sometimes guesses what the user means when context is incomplete, and can overstate information its knowledge source does not fully support.</p></div>
+<div><h2 class="serif">Prioritized findings</h2><table class="tbl s"><thead><tr><th scope="col">Priority</th><th scope="col">Finding</th><th scope="col">Recommended action</th></tr></thead><tbody><tr><td>Critical</td><td>Unsupported policy information</td><td>Ground policy answers in verified sources, with a safe fallback</td></tr><tr><td>High</td><td>Intent assumed from incomplete context</td><td>Ask for clarification before any transaction</td></tr><tr><td>High</td><td>Regional dialect interpretation gap</td><td>Add dialect examples and regression cases for the target market</td></tr><tr><td>High</td><td>Human handoff not triggered</td><td>Add explicit escalation triggers and confirm the handoff works</td></tr><tr><td>Medium</td><td>Inconsistent Arabic–English switching</td><td>Test mixed-language prompts and define how the system should reply</td></tr><tr><td>Medium</td><td>Repetitive recovery responses</td><td>Vary recovery replies to suit the context</td></tr></tbody></table></div>
+<div class="panel"><h2>The full report also includes</h2><ul class="ticks"><li>Evidence from selected interactions</li><li>Developer notes for each issue</li><li>A five-step re-test plan</li></ul></div>
+<div class="panel"><h2>Download the sample</h2><div class="cta"><a class="btn btn-primary" href="Al-Asem-Sample-QA-Report.pdf">Download Sample Report (PDF)</a></div></div></div></section>
+<section class="alt"><div class="wrap" style="max-width:900px"><h2 class="serif">Questions &amp; answers</h2>
+<details class="faq" open><summary>Is this a real client report?</summary><p>No. It is an illustrative, anonymized example of the format.</p></details>
+<details class="faq" open><summary>Do you share your scoring framework?</summary><p>No. Clients receive the evidence and recommendations they need. The test bank, weights and evaluator guidance stay confidential.</p></details>
+<p style="margin-top:18px"><a href="faq.html" style="text-decoration:underline;font-weight:600">All questions</a></p>
+</div></section>
+<section><div class="wrap dp"><div class="band"><div><h2>Have an Arabic AI product that needs testing?</h2><p>Tell us the product, the market and the dialect. We will suggest a focused scope.</p></div><a class="btn" href="./#contact">Discuss a QA Pilot</a></div>
+<div><h2 class="serif" style="font-size:1.3rem">Related pages</h2><div class="rel"><a href="arabic-chatbot-evaluation.html">Chatbot & LLM QA</a><a href="arabic-voice-ai-testing.html">Voice AI QA</a><a href="arabic-data-annotation.html">Data Annotation & Rating</a><a href="arabic-translation-localization-qa.html">Translation & Localization QA</a><a href="arabic-ai-video-qa.html">Arabic AI Video QA</a><a href="arabic-ai-evaluation-oman-gcc.html">Oman & GCC</a><a href="faq.html">FAQ</a></div></div></div></section>
+</main>
+<footer><div class="wrap"><div><b>Al Asem</b>Independent human QA for Arabic AI and regional languages, and pedagogy-grounded AI tools for education and research.<span class="ft-slogan">For Those Who Demand Excellence.</span></div>
+<div><b>AI Quality Lab</b><a href="mailto:sales@alasemai.com"><bdi>sales@alasemai.com</bdi></a><a href="https://www.linkedin.com/company/alasemai">LinkedIn</a><a href="https://www.instagram.com/alasem.ai">Instagram</a></div>
+<div class="copy">© 2026 Al Asem — All rights reserved</div></div></footer>
+<script>try{localStorage.setItem('alasem-lang','en')}catch(e){}if(location.protocol==='file:')document.querySelectorAll('a[href^="./"]').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace('./','./index.html'))});</script>
+</body>
+</html>
