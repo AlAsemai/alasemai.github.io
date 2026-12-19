@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF8F2">
+<title>Update your listing | Al Asem directory</title>
+<meta name="description" content="Private page for listed companies to update their entry in the Al Asem Arabic AI companies directory.">
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Serif+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="./"><svg viewBox="0 0 48 40" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f80ed"/><stop offset="1" stop-color="#0b2a5b"/></linearGradient></defs><path d="M20 2 L28 2 L46 38 L36 38 L24 13 L12 38 L2 38 Z" fill="url(#lgA)"/><path d="M15 38 L24 21 L28 29 L24 29 L21 38 Z" fill="#2f80ed" opacity=".85"/></svg><span><span>Al Asem</span><small>AI Quality Lab</small></span></a>
+<div class="lk"><a class="hide" href="./">Home</a><a class="btn btn-navy" style="padding:9px 16px" href="./#contact">Contact Us</a></div>
+</div></header>
+<main>
+<div class="hero page-hero"><div class="wrap">
+<nav class="crumb"><a href="./">Home</a> / <a href="arabic-ai-companies-directory.html">Directory</a> / <span>Update your listing</span></nav>
+<h1 class="serif">Update your directory listing</h1>
+<p class="lead">Check your entry in the <a href="arabic-ai-companies-directory.html">Arabic AI, Data &amp; Evaluation Companies Directory</a> and send us any changes. Listing is free.</p>
+</div></div>
+<section><div class="wrap" style="max-width:860px">
+<div class="jq" id="nolink" hidden><h2 class="serif">Please use your private link</h2><p>This page only works with the private link we emailed to your company. If you did not receive it, or your company is not listed yet, write to <a href="mailto:hello@alasemai.com"><bdi>hello@alasemai.com</bdi></a> from your company email address.</p></div>
+<form id="f" novalidate hidden>
+<div class="jq">
+<h2 class="serif">1. Your listing</h2>
+<label>Company name *<input name="company" required></label>
+<label>Website *<input name="website" required type="url" placeholder="https://"></label>
+<label>Category *<select name="category" required><option>Arabic AI products</option><option>Arabic localization</option><option>Evaluation & data</option></select></label>
+<label>Based in *<input name="based" required></label>
+<label>Description * <small>(up to 300 characters, factual, no superlatives)</small><textarea name="description" required maxlength="300" rows="3"></textarea></label>
+<p style="margin:-8px 0 14px;font-size:.85rem;color:var(--ink-soft)"><span id="cnt">0</span>/300</p>
+<label>Services <small>(comma-separated, optional)</small><input name="services" placeholder="e.g. speech data, annotation, LLM evaluation"></label>
+<label>Arabic dialects or languages covered <small>(optional)</small><input name="languages" placeholder="e.g. Gulf, Levantine, Egyptian, MSA"></label>
+<label>Logo link <small>(optional, a public image URL)</small><input name="logo" type="url" placeholder="https://"></label>
+</div>
+<div class="jq">
+<h2 class="serif">2. Who is sending this</h2>
+<label>Your name *<input name="name" required autocomplete="name"></label>
+<label>Your role *<input name="role" required placeholder="e.g. Marketing Manager"></label>
+<label>Your work email *<input name="email" type="email" required autocomplete="email"></label>
+<p style="margin:-8px 0 14px;font-size:.85rem;color:var(--ink-soft)">Please use an email address on your company's domain. We check every update before publishing it.</p>
+<label class="ck"><input type="checkbox" name="auth" required> <span>I work for this company and I am authorised to update its listing.</span></label>
+</div>
+<p class="err" id="err"></p>
+<button class="btn btn-leaf" id="go" type="submit">Send update</button>
+</form>
+<div class="jq" id="done" hidden><h2 class="serif">Thank you</h2><p>We received your update. We will check it and publish it within a few working days, and we will email you when it is live.</p></div>
+<div class="jq" id="fail" hidden><h2 class="serif">The form could not be sent</h2><p>Please <a id="mail" href="#">send your update by email</a> instead.</p></div>
+</div></section>
+</main>
+<style>
+[hidden]{display:none!important}
+.jq input[type=checkbox],.jq input[type=radio]{width:auto!important;height:auto;padding:0!important;margin:0;flex:none;display:inline-block}
+.jq .ck span{flex:1}
+.jq{background:#fff;border:1px solid rgba(120,90,40,.25);border-radius:10px;padding:26px 26px 20px;margin:0 0 22px}
+.jq h2{margin:0 0 14px;font-size:1.5rem}
+.jq label{display:block;margin:0 0 14px;font-weight:600;font-size:.95rem}
+.jq input:not([type=checkbox]):not([type=radio]),.jq select,.jq textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid #cdbf9f;border-radius:6px;font:inherit;font-weight:400;background:#fffdf8;box-sizing:border-box}
+.jq fieldset{border:0;padding:0;margin:0 0 14px}.jq legend{font-weight:600;margin-bottom:6px;font-size:.95rem}
+.jq .ck{display:flex;gap:10px;align-items:flex-start;font-weight:400}.jq .ck input{margin-top:4px}
+.q{border-top:1px solid #eee3cc;padding:14px 0}.q p{margin:0 0 8px;font-weight:600}.q .s{font-size:1.15rem;font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{display:inline-flex;gap:6px;align-items:center;margin:0;padding:7px 12px;border:1px solid #d9ccb0;border-radius:20px;font-weight:400;cursor:pointer}
+.opts input{margin:0}.err{color:#a33;min-height:1.2em;font-weight:600}
+</style>
+<script>
+(function(){
+var E={"cntxt-ai": {"n": "CNTXT AI", "c": "Arabic AI products", "b": "UAE", "d": "Data and AI company behind the Munsit Arabic speech recognition and voice platform.", "u": "https://cntxt.tech"}, "humain": {"n": "HUMAIN", "c": "Arabic AI products", "b": "Saudi Arabia", "d": "Full-stack AI company owned by PIF; launched the Arabic-first HUMAIN Voice speech platform.", "u": "https://www.humain.com"}, "inception": {"n": "Inception (G42)", "c": "Arabic AI products", "b": "UAE", "d": "Developer of the Jais Arabic–English language models and Jais Speech.", "u": ""}, "technology-innovation-institute": {"n": "Technology Innovation Institute", "c": "Arabic AI products", "b": "UAE", "d": "Abu Dhabi research centre behind the Falcon family of language models.", "u": "https://www.tii.ae"}, "arabic-ai": {"n": "Arabic.AI (Tarjama)", "c": "Arabic AI products", "b": "UAE", "d": "Arabic-first AI and language technology arm of the Tarjama group.", "u": "https://arabic.ai"}, "hamsa": {"n": "Hamsa", "c": "Arabic AI products", "b": "Saudi Arabia", "d": "Arabic voice AI platform: speech-to-text, text-to-speech and voice agents across dialects.", "u": "https://tryhamsa.com"}, "hams-ai": {"n": "Hams.AI", "c": "Arabic AI products", "b": "Saudi Arabia", "d": "Riyadh company building Arabic voice and chat agents for customer experience, including Saudi and Gulf dialects.", "u": "https://www.hams.ai"}, "maqsam": {"n": "Maqsam", "c": "Arabic AI products", "b": "Jordan & Saudi Arabia", "d": "Arabic-first contact-centre software with call transcription, analytics and an AI agent.", "u": "https://maqsam.com"}, "intella": {"n": "Intella", "c": "Arabic AI products", "b": "Egypt & Saudi Arabia", "d": "Dialect-focused Arabic speech recognition and speech analytics for contact centres and media.", "u": "https://intella.me/en"}, "lucidya": {"n": "Lucidya", "c": "Arabic AI products", "b": "Saudi Arabia", "d": "AI customer-experience platform with Arabic sentiment analysis across many dialects.", "u": "https://lucidya.com"}, "widebot": {"n": "WideBot", "c": "Arabic AI products", "b": "UAE", "d": "Arabic chatbot platform built to understand dialects and slang.", "u": "https://widebot.ai"}, "kanari-ai": {"n": "Kanari AI", "c": "Arabic AI products", "b": "USA, Qatar & UAE", "d": "Arabic speech recognition for enterprises, media and government.", "u": "https://www.kanari.ai"}, "mozn": {"n": "Mozn", "c": "Arabic AI products", "b": "Saudi Arabia", "d": "Riyadh AI company working on Arabic language intelligence and analytics.", "u": "https://www.mozn.ai"}, "aralects": {"n": "Aralects", "c": "Evaluation & data", "b": "UAE", "d": "Arabic dialect annotation, dialect-aware analytics and a dialect learning app.", "u": "https://aralects.com"}, "bayanat-labs": {"n": "Bayanat Labs", "c": "Evaluation & data", "b": "Saudi Arabia", "d": "Riyadh Arabic AI data company: speech and text datasets, collection, annotation and evaluation.", "u": "https://bayanatlabs.com"}, "annota8": {"n": "Annota8", "c": "Evaluation & data", "b": "Saudi Arabia", "d": "Data annotation platform and services company built in Saudi Arabia.", "u": "https://annota8.ai"}, "appen": {"n": "Appen", "c": "Evaluation & data", "b": "Australia", "d": "Global AI training data company with a large multilingual crowd.", "u": "https://www.appen.com"}, "telus-digital": {"n": "TELUS Digital", "c": "Evaluation & data", "b": "Canada", "d": "AI data solutions and annotation across hundreds of languages.", "u": "https://www.telusdigital.com"}, "welo-data": {"n": "Welo Data (Welocalize)", "c": "Evaluation & data", "b": "USA", "d": "AI data division of the Welocalize localization group.", "u": "https://welodata.ai"}, "trainai-by-rws": {"n": "TrainAI by RWS", "c": "Evaluation & data", "b": "UK", "d": "AI data services arm of RWS: collection, annotation and evaluation.", "u": "https://www.rws.com"}, "dataforce": {"n": "DataForce (TransPerfect)", "c": "Evaluation & data", "b": "USA", "d": "TransPerfect's AI data platform for collection, annotation and transcription.", "u": "https://www.dataforce.ai"}, "defined-ai": {"n": "Defined.ai", "c": "Evaluation & data", "b": "USA", "d": "Marketplace and services for AI training data, including speech.", "u": "https://defined.ai"}, "lxt": {"n": "LXT", "c": "Evaluation & data", "b": "Canada", "d": "AI training data and evaluation in many languages.", "u": "https://www.lxt.ai"}, "oneforma": {"n": "OneForma (Centific)", "c": "Evaluation & data", "b": "USA", "d": "Crowd platform for multilingual AI data and language work.", "u": "https://www.oneforma.com"}, "thoth-ai": {"n": "Thoth AI", "c": "Evaluation & data", "b": "Singapore", "d": "AI data company: collection, annotation, RLHF, model evaluation and content moderation in 200+ languages.", "u": "https://www.aithoth.com"}, "shaip": {"n": "Shaip", "c": "Evaluation & data", "b": "USA", "d": "Training data and data collection services, including conversational and speech data.", "u": "https://www.shaip.com"}, "sigma-ai": {"n": "Sigma AI", "c": "Evaluation & data", "b": "Spain", "d": "Human data annotation and evaluation for AI, with multilingual teams.", "u": "https://sigma.ai"}, "imerit": {"n": "iMerit", "c": "Evaluation & data", "b": "India & USA", "d": "Expert annotation and human-in-the-loop services for AI.", "u": "https://imerit.ai"}, "pangeanic": {"n": "Pangeanic", "c": "Evaluation & data", "b": "Spain", "d": "Translation technology and AI data company with Arabic and Gulf dialect data programs.", "u": "https://pangeanic.com"}, "haidata": {"n": "HaiData", "c": "Evaluation & data", "b": "India", "d": "AI data annotation, dataset creation and LLM validation services.", "u": "https://haidata.ai"}, "sadigroup": {"n": "SadiGroup", "c": "Evaluation & data", "b": "USA", "d": "AI data collection, annotation, RLHF and speech datasets in many languages.", "u": ""}, "geopoll": {"n": "GeoPoll", "c": "Evaluation & data", "b": "Global", "d": "Real-world Arabic voice datasets for training speech and language AI.", "u": "https://www.geopoll.com"}, "andovar": {"n": "Andovar", "c": "Evaluation & data", "b": "Global", "d": "Language services and Arabic voice and text data for AI.", "u": "https://andovar.com/languages/arabic-data-services-for-ai/"}, "tarjama": {"n": "Tarjama", "c": "Arabic localization", "b": "UAE", "d": "Language and content services for MENA, covering many Arabic dialects.", "u": "https://tarjama.com"}, "e-arabization": {"n": "e-Arabization", "c": "Arabic localization", "b": "MENA", "d": "Language service provider for the Middle East and North Africa, with a Riyadh office.", "u": "https://www.e-arabization.com"}, "localization-station": {"n": "Localization Station", "c": "Arabic localization", "b": "Egypt", "d": "Cairo translation and localization company working in 40+ languages.", "u": ""}, "arabize": {"n": "Arabize", "c": "Arabic localization", "b": "Egypt", "d": "Egyptian localization company: translation, MTPE, audiovisual and AI integration.", "u": ""}, "words-tie": {"n": "Words Tie", "c": "Arabic localization", "b": "MENA", "d": "ISO-certified translation and localization company focused on Arabic and MENA markets.", "u": ""}, "industry-arabic": {"n": "Industry Arabic", "c": "Arabic localization", "b": "USA", "d": "US Arabic translation agency with Arabic-fluent project management.", "u": "https://industryarabic.com"}};
+var p=new URLSearchParams(location.search),c=p.get('c')||'',k=p.get('k')||'';
+var f=document.getElementById('f');
+if(!E[c]||!/^[0-9a-f]{8}$/.test(k)){document.getElementById('nolink').hidden=false;return}
+f.hidden=false;var e=E[c];
+f.company.value=e.n;f.website.value=e.u;f.based.value=e.b;f.description.value=e.d;
+[].forEach.call(f.category.options,function(o){if(o.text===e.c)o.selected=true});
+var cnt=document.getElementById('cnt');function cc(){cnt.textContent=f.description.value.length}f.description.oninput=cc;cc();
+f.addEventListener('submit',function(ev){ev.preventDefault();var err=document.getElementById('err');
+var ok=[].every.call(f.querySelectorAll('[required]'),function(x){return x.type==='checkbox'?x.checked:x.value.trim()});
+var em=f.email.value.trim();if(!ok||!/^\S+@\S+\.\S+$/.test(em)){err.textContent='Please fill in every field marked * and tick the box.';return}
+err.textContent='';
+var dom=em.split('@')[1].toLowerCase(),site=(f.website.value||'').toLowerCase();
+var match=site.indexOf(dom.replace(/^www\./,''))>=0;
+var data={_subject:'Directory update: '+e.n+' ['+c+']',_template:'table',_captcha:'false',
+'Listing':c,'Code':k,'Email domain matches website':match?'Yes':'NO, check',
+'Company':f.company.value.trim(),'Website':f.website.value.trim(),'Category':f.category.value,'Based in':f.based.value.trim(),'Description':f.description.value.trim(),
+'Services':f.services.value.trim(),'Languages':f.languages.value.trim(),'Logo':f.logo.value.trim(),
+'Sender':f.name.value.trim(),'Role':f.role.value.trim(),'Email':em,'Authorised':'Yes',
+'Old description':e.d,'Old website':e.u};
+var go=document.getElementById('go');go.disabled=true;
+var body=Object.keys(data).filter(function(x){return x[0]!=='_'}).map(function(x){return x+': '+data[x]}).join('\n');
+fetch('https://formsubmit.co/ajax/hello@alasemai.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+.then(function(r){return r.json()}).then(function(j){if(j&&String(j.success)==='true'){f.hidden=true;document.getElementById('done').hidden=false;scrollTo(0,0)}else throw 0})
+.catch(function(){go.disabled=false;var m=document.getElementById('mail');m.href='mailto:hello@alasemai.com?subject='+encodeURIComponent(data._subject)+'&body='+encodeURIComponent(body);document.getElementById('fail').hidden=false});
+});
+})();
+</script>
+</body>
+</html>
