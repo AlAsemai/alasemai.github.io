@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF8F2">
+<title>برنامج الإحالة | Al Asem Referral Programme</title>
+<meta name="description" content="Introduce a company that needs Arabic AI evaluation, data annotation, speech data or localization, and earn a finder's fee when it becomes an Al Asem client.">
+<link rel="canonical" href="https://alasemai.com/referral.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+[hidden]{display:none!important}
+.card{background:#fff;border:1px solid rgba(120,90,40,.25);border-radius:10px;padding:24px;margin:0 0 20px}
+.card h2{margin:0 0 12px;font-size:1.45rem}
+.card label{display:block;margin:0 0 14px;font-weight:600;font-size:.95rem}
+.card input:not([type=checkbox]),.card select,.card textarea{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid #cdbf9f;border-radius:6px;font:inherit;font-weight:400;background:#fffdf8;box-sizing:border-box}
+.card input[type=checkbox]{width:auto;margin:4px 0 0;flex:none}
+.ck{display:flex!important;gap:10px;align-items:flex-start;font-weight:400!important}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:640px){.row2{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:700px){.steps{grid-template-columns:1fr}}
+.steps div{background:#fffdf8;border:1px solid #eadfc6;border-radius:8px;padding:14px}.steps b{display:block;font-size:1.6rem;color:#0b2a5b}
+.terms li{margin-bottom:6px}.msg{font-weight:600;min-height:1.2em}.msg.err{color:#a33}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="./"><svg viewBox="0 0 48 40" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f80ed"/><stop offset="1" stop-color="#0b2a5b"/></linearGradient></defs><path d="M20 2 L28 2 L46 38 L36 38 L24 13 L12 38 L2 38 Z" fill="url(#lgA)"/><path d="M15 38 L24 21 L28 29 L24 29 L21 38 Z" fill="#2f80ed" opacity=".85"/></svg><span><span>Al Asem</span><small>AI Quality Lab</small></span></a>
+<div class="lk"><a class="hide" href="./" data-t="home"></a><button type="button" class="btn btn-ghost" id="lang" style="padding:9px 16px"></button></div>
+</div></header>
+<main>
+<div class="hero page-hero"><div class="wrap">
+<h1 class="serif" data-t="h1"></h1>
+<p class="lead" id="lead"></p>
+</div></div>
+<section><div class="wrap" style="max-width:860px">
+
+<div class="card"><h2 class="serif" data-t="howH"></h2>
+<div class="steps">
+<div><b>1</b><span data-t="s1"></span></div>
+<div><b>2</b><span data-t="s2"></span></div>
+<div><b>3</b><span id="s3"></span></div>
+</div>
+<p style="margin:14px 0 0" data-t="who"></p></div>
+
+<form class="card" id="f" novalidate>
+<h2 class="serif" data-t="formH"></h2>
+<div class="row2">
+<label><span data-t="rName"></span> *<input name="referrer_name" required autocomplete="name"></label>
+<label><span data-t="rEmail"></span> *<input name="referrer_email" type="email" required autocomplete="email" dir="ltr"></label>
+<label><span data-t="rWa"></span><input name="referrer_whatsapp" dir="ltr" placeholder="+20 …"></label>
+<label><span data-t="cName"></span> *<input name="company" required></label>
+<label><span data-t="cSite"></span><input name="company_website" dir="ltr" placeholder="https://"></label>
+<label><span data-t="cCountry"></span><input name="company_country"></label>
+<label><span data-t="pName"></span> *<input name="contact_name" required></label>
+<label><span data-t="pRole"></span><input name="contact_role"></label>
+</div>
+<label><span data-t="pEmail"></span><input name="contact_email" type="email" dir="ltr"></label>
+<label><span data-t="need"></span> *<textarea name="need" rows="3" required></textarea></label>
+<label><span data-t="rel"></span> *<textarea name="relationship" rows="2" required></textarea></label>
+<label class="ck"><input type="checkbox" name="contact_ok" required><span data-t="ok1"></span></label>
+<label class="ck"><input type="checkbox" name="terms_ok" required><span data-t="ok2"></span></label>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0;margin:0">
+<p class="msg" id="err" role="alert"></p>
+<button class="btn btn-primary" type="submit" id="go" data-t="send"></button>
+</form>
+<div class="card" id="done" hidden><h2 class="serif" data-t="thx"></h2><p data-t="thxP"></p></div>
+
+<div class="card"><h2 class="serif" data-t="termsH"></h2><ol class="terms" id="terms"></ol></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div><b>Al Asem</b>Independent human QA for Arabic AI and regional languages.</div>
+<div><b>AI Quality Lab</b><a href="mailto:hello@alasemai.com"><bdi>hello@alasemai.com</bdi></a><a href="https://www.linkedin.com/company/alasemai" style="display:inline-block;width:max-content;background:#0a66c2;color:#fff;padding:6px 14px;border-radius:18px;font-weight:700;text-decoration:none;margin-top:4px">Follow us on LinkedIn</a></div>
+<div class="copy">© 2026 Al Asem — All rights reserved</div></div></footer>
+<script>
+(function(){
+var RATE=10, CAP=1000; // finder's fee: percent of the first project, maximum in USD
+var L=(function(){try{return localStorage.getItem('alasem-join-lang')}catch(e){return null}})()||'en';
+var T={
+ home:['الرئيسية','Home'],h1:['برنامج الإحالة من العاصم','Al Asem referral programme'],
+ lead:['هل تعرف شركة تحتاج إلى تقييم ذكاء اصطناعي باللغة العربية أو وسم بيانات أو جمع بيانات صوتية أو ترجمة وتوطين؟ عرّفنا بها، وإذا أصبحت عميلاً ودفعت، تحصل على مكافأة إحالة قدرها {R}% من قيمة أول مشروع.','Do you know a company that needs Arabic AI evaluation, data annotation, speech data or localization? Introduce us, and if it becomes a paying client, you receive a finder\'s fee of {R}% of the first project.'],
+ howH:['كيف يعمل البرنامج','How it works'],
+ s1:['أرسل لنا اسم الشركة والشخص المسؤول عبر النموذج أدناه.','Send us the company and the right contact person using the form below.'],
+ s2:['نتواصل معهم باسمك ونقدّم عرضنا. نخبرك بكل تطور.','We contact them, mentioning you, and present our services. We keep you updated.'],
+ s3:['عندما يوقّعون ويدفعون قيمة أول مشروع، نحوّل لك {R}% منها عبر PayPal خلال 14 يوماً (بحد أقصى {C} دولار).','When they sign and pay for their first project, we send you {R}% of it by PayPal within 14 days (up to US${C}).'],
+ who:['يمكن لأي شخص المشاركة: فرق الترجمة، قادة الفرق، الوسطاء، المترجمون المستقلون، وكل من يعمل في مجال اللغة أو الذكاء الاصطناعي.','Anyone can take part: translation teams, team leads, brokers, freelance linguists and anyone working in language or AI.'],
+ formH:['أرسل إحالة','Submit a referral'],rName:['اسمك','Your name'],rEmail:['بريدك الإلكتروني','Your email'],rWa:['رقم واتساب (اختياري)','WhatsApp (optional)'],
+ cName:['اسم الشركة','Company name'],cSite:['موقع الشركة','Company website'],cCountry:['بلد الشركة','Company country'],
+ pName:['اسم الشخص المسؤول','Contact person'],pRole:['منصبه (اختياري)','Their role (optional)'],pEmail:['بريده الإلكتروني (اختياري)','Their email (optional)'],
+ need:['ما الذي تحتاجه الشركة؟ (مثلاً: تقييم روبوت محادثة باللهجة السعودية، نسخ صوتي، ترجمة)','What does the company need? (e.g. Saudi-dialect chatbot evaluation, transcription, translation)'],
+ rel:['كيف تعرفهم؟','How do you know them?'],
+ ok1:['أؤكد أن هذا الشخص يعرفني أو يتوقع تواصلكم، ولا مانع لديه من أن تذكروا اسمي.','I confirm this person knows me or expects your contact, and you may mention my name.'],
+ ok2:['قرأت شروط البرنامج أدناه وأوافق عليها.','I have read and agree to the programme terms below.'],
+ send:['أرسل الإحالة','Send referral'],req:['يرجى تعبئة كل حقل عليه * والموافقة على الشرطين.','Please fill in every field marked * and tick both boxes.'],
+ thx:['شكراً، وصلتنا إحالتك','Thank you, your referral has arrived'],thxP:['سنراجعها ونرد عليك بالبريد خلال يومي عمل. إذا كانت الشركة على تواصل معنا مسبقاً سنخبرك بذلك.','We will review it and reply by email within two working days. If we are already in touch with the company, we will tell you.'],
+ fail:['تعذر الإرسال. اكتب لنا على hello@alasemai.com','Sending failed. Please email hello@alasemai.com'],
+ termsH:['شروط البرنامج','Programme terms'],
+ terms:[[
+  'المكافأة {R}% من المبلغ المدفوع فعلياً عن أول مشروع للشركة المُحالة (بدون الضرائب ورسوم التحويل)، بحد أقصى {C} دولار أمريكي.',
+  'تُدفع المكافأة عبر PayPal خلال 14 يوماً من استلامنا دفعة العميل. لا مكافأة إذا لم يدفع العميل.',
+  'الإحالة صالحة لمدة 12 شهراً من تاريخ إرسالها. إذا وقّعت الشركة خلال هذه المدة، تستحق المكافأة.',
+  'الإحالة الأولى المسجّلة لشركة ما هي التي تُحتسب. لا تُحتسب الشركات التي نتواصل معها مسبقاً، وسنخبرك بذلك عند الرد.',
+  'يجب أن تكون الإحالة حقيقية: شخص تعرفه أو يتوقع تواصلنا. لا نقبل الرسائل الجماعية أو الإحالات الوهمية.',
+  'لا يمكنك إحالة شركة تعمل لديها في قرار الشراء نفسه.',
+  'يحق للعاصم قبول المشاريع أو رفضها، وتعديل هذه الشروط مستقبلاً دون أن يؤثر ذلك على الإحالات المرسلة سابقاً.',
+  'أنت مسؤول عن أي ضرائب تتعلق بالمكافأة في بلدك.'],[
+  'The fee is {R}% of the amount actually paid for the referred company\'s first project (excluding taxes and transfer fees), up to US${C}.',
+  'We pay by PayPal within 14 days of receiving the client\'s payment. No payment is due if the client does not pay.',
+  'A referral is valid for 12 months from the date you submit it. If the company signs within that time, you earn the fee.',
+  'The first registered referral for a company counts. Companies we are already in touch with do not count, and we will tell you when we reply.',
+  'Referrals must be genuine: someone you know or who expects our contact. Mass messages and fake referrals are not accepted.',
+  'You cannot refer a company where you yourself make the buying decision.',
+  'Al Asem may accept or decline any project, and may update these terms in future without affecting referrals already submitted.',
+  'You are responsible for any taxes on the fee in your country.']]
+};
+function t(k){var v=T[k];return (v[L==='ar'?0:1]||'').replace(/\{R\}/g,RATE).replace(/\{C\}/g,CAP.toLocaleString('en-US'))}
+function paint(){document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t(e.dataset.t)});
+ document.getElementById('lead').textContent=t('lead');document.getElementById('s3').textContent=t('s3');
+ document.getElementById('lang').textContent=L==='ar'?'English':'العربية';
+ var ol=document.getElementById('terms');ol.innerHTML='';T.terms[L==='ar'?0:1].forEach(function(x){var li=document.createElement('li');li.textContent=x.replace(/\{R\}/g,RATE).replace(/\{C\}/g,CAP.toLocaleString('en-US'));ol.appendChild(li)})}
+document.getElementById('lang').onclick=function(){L=L==='ar'?'en':'ar';try{localStorage.setItem('alasem-join-lang',L)}catch(e){}paint()};
+paint();
+var f=document.getElementById('f');
+f.addEventListener('submit',function(ev){ev.preventDefault();var err=document.getElementById('err');
+ var ok=[].every.call(f.querySelectorAll('[required]'),function(x){return x.type==='checkbox'?x.checked:x.value.trim()});
+ if(!ok||!/^\S+@\S+\.\S+$/.test(f.referrer_email.value.trim())){err.textContent=t('req');return}
+ if(f.website.value){f.hidden=true;document.getElementById('done').hidden=false;return}
+ err.textContent='';var go=document.getElementById('go');go.disabled=true;
+ var d={_subject:'Referral: '+f.company.value.trim()+' (from '+f.referrer_name.value.trim()+')',_template:'table',_captcha:'false',_replyto:f.referrer_email.value.trim(),
+  'Referrer':f.referrer_name.value.trim(),'Referrer email':f.referrer_email.value.trim(),'Referrer WhatsApp':f.referrer_whatsapp.value.trim(),
+  'Company':f.company.value.trim(),'Website':f.company_website.value.trim(),'Country':f.company_country.value.trim(),
+  'Contact':f.contact_name.value.trim(),'Contact role':f.contact_role.value.trim(),'Contact email':f.contact_email.value.trim(),
+  'Need':f.need.value.trim(),'Relationship':f.relationship.value.trim(),'Terms':'Agreed ('+RATE+'%, cap US$'+CAP+')','Submitted':new Date().toISOString(),'Language':L};
+ fetch('https://formsubmit.co/ajax/hello@alasemai.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+ .then(function(r){return r.json()}).then(function(j){if(j&&String(j.success)==='true'){f.hidden=true;document.getElementById('done').hidden=false;window.scrollTo(0,0)}else throw 0})
+ .catch(function(){go.disabled=false;err.textContent=t('fail')})});
+})();
+</script>
+</body>
+</html>
