@@ -103,7 +103,9 @@ details.grp .checks{padding:4px 10px 10px}
 .cv .sub{color:#555;font-size:12.5px;margin-top:2px}
 .cv h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#0d5a54;border-bottom:1px solid #cfd6d4;padding-bottom:3px;margin:14px 0 6px}
 .cv ul{margin:0;padding-left:18px}
-.cv .exp{margin-bottom:6px}
+.cv .hl{font-weight:600;color:#0d5a54;margin-top:2px}
+.cv ul+.exp{margin-top:9px}
+.cv .exp{margin-bottom:3px}
 .cv .exp b{display:block}
 .cv .exp i{color:#555;font-style:normal;font-size:12.5px}
 .pcards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -701,7 +703,7 @@ var SKILL_GROUPS=[
  {d:"eng",g:"Engineering",items:[["civil","Civil engineering"],["mech","Mechanical engineering"],["elec","Electrical and electronic engineering"],["chem","Chemical engineering"],["petro","Petroleum engineering"],["indus","Industrial engineering"],["cad","AutoCAD / SolidWorks"],["matlab","MATLAB"],["renew","Renewable energy"]]},
  {d:"sci",g:"Natural sciences",items:[["physics","Physics"],["chemistry","Chemistry"],["biology","Biology"],["geology","Geology"],["envsci","Environmental science"],["marine","Marine science"]]},
  {d:"law",g:"Law",items:[["legalres","Legal research"],["contracts","Contract drafting"],["gcclaw","Omani and GCC law"],["commlaw","Commercial law"],["legaltr","Legal translation"]]},
- {d:"biz",g:"Finance & business",items:[["account","Accounting"],["finan","Financial analysis"],["excel","Advanced Excel"],["audit","Auditing"],["islamfin","Islamic finance"],["marketing","Marketing"],["hr","Human resources"],["supply","Supply chain management"],["custsvc","Customer service"]]},
+ {d:"biz",g:"Finance & business",items:[["account","Accounting"],["finan","Financial analysis"],["excel","Excel"],["dataentry","Data entry"],["audit","Auditing"],["islamfin","Islamic finance"],["marketing","Marketing"],["hr","Human resources"],["supply","Supply chain management"],["custsvc","Customer service"]]},
  {d:"edu",g:"Education",items:[["teaching","Teaching"],["curric","Curriculum design"],["assess","Assessment and item writing"],["rubrics","Rubric-based marking"],["tesol","Teaching English (TESOL)"]]},
  {d:"social",g:"Humanities & social sciences",items:[["psych","Psychology"],["sociology","Sociology"],["history","History"],["islamic","Islamic studies"],["philo","Philosophy and logic"],["polsci","Political science"],["geo","Geography"]]},
  {d:"creative",g:"Design & media",items:[["graphic","Graphic design"],["uiux","UI/UX design"],["video","Video editing"],["photo","Photography"],["journal","Journalism"],["social","Social media management"],["arch3d","3D modelling"]]}
@@ -728,7 +730,7 @@ function has(p,s){return (p.skills||[]).indexOf(s)>=0}
 /* ---------- profile ---------- */
 var EXAMPLE={example:true,adult:true,oman:true,name:"Salim Al-Mashani (sample)",city:"Salalah",email:"salim.sample@email.com",phone:"+968 9XXX XXXX",edu:"bachelor",field:"ling",eng:"4",hours:"20",langs:["omani","dhofari","gulf","jebbali"],skills:["arwrite","enwrite","translate","proof","research","typing"],laptop:true,mobile:true,
   exps:[{title:"English–Arabic Translator (freelance)",org:"Self-employed",period:"2024 – present",desc:"Translated business and educational documents; proofread Arabic content for local clients."},{title:"Teaching Assistant",org:"Private school, Salalah",period:"2023 – 2024",desc:"Prepared worksheets and assessed student writing against marking rubrics."}]};
-function emptyProfile(){return {example:false,adult:false,oman:MODE==="oman",country:"",name:"",city:"",email:"",phone:"",edu:MODE==="oman"?"foundation":"school",field:"other",eng:"2",hours:"",langs:[],skills:[],laptop:false,mobile:false,exps:[]}}
+function emptyProfile(){return {example:false,adult:false,oman:MODE==="oman",country:"",name:"",city:"",email:"",phone:"",edu:MODE==="oman"?"foundation":"school",field:"other",eng:"2",hours:"",langs:[],skills:[],laptop:false,mobile:false,exps:[],st:{eng:false}}}
 if(MODE!=="oman"){EXAMPLE.country="OM";EXAMPLE.edu="bachelor"}
 var profile=store.get("profile")||emptyProfile();
 function renderNote(){
@@ -789,14 +791,13 @@ function cvData(){
 }
 function renderCv(){
   var c=cvData(),h="";
-  h+='<h2>'+esc(c.name)+'</h2><div class="sub">'+esc(c.contact)+'</div>';
-  h+='<h4>Profile</h4><p>'+esc(c.summary)+'</p>';
-  h+='<h4>Languages</h4><ul>'+c.languages.map(function(l){return '<li>'+esc(l)+'</li>'}).join("")+'</ul>';
-  if(c.groups.length)h+='<h4>Skills</h4><ul>'+c.groups.map(function(g){return '<li><b>'+esc(g.g)+':</b> '+esc(g.s.join(", "))+'</li>'}).join("")+'</ul>';
-  if(c.exps.length)h+='<h4>Experience</h4>'+c.exps.map(function(x){return '<div class="exp"><b>'+esc(x.title)+(x.org?' — '+esc(x.org):'')+'</b><i>'+esc(x.period)+'</i><div>'+esc(x.desc)+'</div></div>'}).join("");
-  h+='<h4>Education</h4><p>'+esc(c.edu)+'</p>';
-  if(c.training.length)h+='<h4>Practice completed</h4><p>Simulated annotation practice (80%+ accuracy): '+esc(c.training.join(", "))+'.</p>';
-  if(c.equip.length)h+='<h4>Equipment</h4><p>'+esc(c.equip.join(", "))+'</p>';
+  h+='<h2>'+esc(c.name)+'</h2>'+(c.headline?'<div class="hl">'+esc(c.headline)+'</div>':'')+'<div class="sub">'+esc(c.contact)+'</div>';
+  cvSections(c).forEach(function(s){h+='<h4>'+esc(s.t)+'</h4>';var open=false;
+    s.items.forEach(function(x){var li=x.k==="b";if(li&&!open){h+='<ul>';open=true}if(!li&&open){h+='</ul>';open=false}
+      if(x.k==="p")h+='<p>'+esc(x.v)+'</p>';
+      else if(li)h+='<li>'+(x.l?'<b>'+esc(x.l)+':</b> ':'')+esc(x.v)+'</li>';
+      else h+='<div class="exp"><b>'+esc(x.v)+'</b>'+(x.w?'<i>'+esc(x.w)+'</i>':'')+'</div>'});
+    if(open)h+='</ul>'});
   $("#cvOut").innerHTML=h;
   var p=profile,r=[];
   function it(ok,t){r.push('<li><span class="pill '+(ok?"g":"y")+'"><span class="dot"></span>'+(ok?"Done":"Missing")+'</span> '+t+'</li>')}
@@ -811,13 +812,25 @@ function renderCv(){
   $("#readiness").innerHTML=r.join("");
 }
 function cvText(){
-  var c=cvData(),t=[];
-  t.push(c.name,c.contact,"","PROFILE",c.summary,"","LANGUAGES");c.languages.forEach(function(l){t.push("- "+l)});
-  if(c.groups.length){t.push("","SKILLS");c.groups.forEach(function(g){t.push("- "+g.g+": "+g.s.join(", "))})}
-  if(c.exps.length){t.push("","EXPERIENCE");c.exps.forEach(function(x){t.push(x.title+(x.org?" — "+x.org:"")+(x.period?" ("+x.period+")":""));if(x.desc)t.push("  "+x.desc)})}
-  t.push("","EDUCATION",c.edu);
-  if(c.training.length)t.push("","PRACTICE COMPLETED","Simulated annotation practice (80%+ accuracy): "+c.training.join(", "));
+  var c=cvData(),t=[c.name];if(c.headline)t.push(c.headline);t.push(c.contact);
+  cvSections(c).forEach(function(s){t.push("",s.t.toUpperCase());s.items.forEach(function(x){t.push(x.k==="p"?x.v:x.k==="b"?"- "+(x.l?x.l+": ":"")+x.v:x.v+(x.w?" ("+x.w+")":""))})});
   return t.join("\n");
+}
+function descLines(d){return String(d||"").split(/\s*(?:\||\n|•)\s*/).map(function(x){return x.replace(/^[-–]\s*/,"").trim()}).filter(Boolean)}
+/* one list of sections, used by the preview, Word, PDF and plain text */
+function cvSections(c){
+  var S=[],P=function(v){return {k:"p",v:v}},B=function(v,l){return {k:"b",v:v,l:l}},H=function(v,w){return {k:"h",v:v,w:w}};
+  function add(t,items){if(items.length)S.push({t:t,items:items})}
+  add("Profile",c.summary?[P(c.summary)]:[]);
+  add("Key skills",c.groups.map(function(g){return B(g.s.join(", "),g.g)}).concat((c.xskills||[]).length?[B(c.xskills.join(", "),c.groups.length?"Other skills":"")]:[]));
+  var ex=[];c.exps.forEach(function(x){ex.push(H((x.title||"")+(x.org?(x.title?" — ":"")+x.org:""),x.period));descLines(x.desc).forEach(function(d){ex.push(B(d))})});add("Experience",ex);
+  var pr=[];(c.projects||[]).forEach(function(x){pr.push(H(x.title,x.period));descLines(x.desc).forEach(function(d){pr.push(B(d))})});add("Projects",pr);
+  add("Education",(c.eduList&&c.eduList.length?c.eduList:c.edu?[c.edu]:[]).map(function(x){return B(x)}));
+  add("Certificates and courses",(c.certs||[]).map(function(x){return B(x)}));
+  add("Languages",c.languages.map(function(x){return B(x)}));
+  add("Assessed practice",(c.pracScores||[]).map(function(x){return B("simulated practice task, best score "+x.s+"%",x.t)}));
+  add("Work set-up",(c.hours?[B(c.hours+" hours per week","Availability")]:[]).concat(c.equip.length?[B(c.equip.join(", "),"Equipment")]:[]));
+  return S;
 }
 function placeName(p){if(MODE==="oman")return "Oman";return p.country&&p.country!=="XX"?CNAME[p.country]:""}
 function onCvChange(){readForm();updCounts();if(profile.example){profile.example=false;renderNote()}store.set("profile",profile);renderCv()}
@@ -1071,14 +1084,12 @@ function cvDocx(){
   function head(t){para([{t:t.toUpperCase(),b:true,color:"0F5C63",sz:20}],{before:200,after:80,border:true})}
   function bullet(runs){para([{t:"•  "}].concat(runs),{ind:true,after:40})}
   para([{t:c.name,b:true,sz:36}],{after:40});
+  if(c.headline)para([{t:c.headline,b:true,sz:23,color:"0F5C63"}],{after:40});
   if(c.contact)para([{t:c.contact,color:"555555",sz:19}],{after:120});
-  head("Profile");para([{t:c.summary}]);
-  head("Languages");c.languages.forEach(function(l){bullet([{t:l}])});
-  if(c.groups.length){head("Skills");c.groups.forEach(function(g){bullet([{t:g.g+": ",b:true},{t:g.s.join(", ")}])})}
-  if(c.exps.length){head("Experience");c.exps.forEach(function(x){para([{t:x.title+(x.org?" — "+x.org:""),b:true}].concat(x.period?[{t:"   "+x.period,i:true,color:"555555"}]:[]),{after:20});if(x.desc)para([{t:x.desc}])})}
-  head("Education");para([{t:c.edu}]);
-  if(c.training.length){head("Practice completed");para([{t:"Simulated annotation practice (80%+ accuracy): "+c.training.join(", ")+"."}])}
-  if(c.equip.length){head("Equipment");para([{t:c.equip.join(", ")}])}
+  cvSections(c).forEach(function(s){head(s.t);s.items.forEach(function(x){
+    if(x.k==="p")para([{t:x.v}]);
+    else if(x.k==="b")bullet((x.l?[{t:x.l+": ",b:true}]:[]).concat([{t:x.v}]));
+    else para([{t:x.v,b:true}].concat(x.w?[{t:"   "+x.w,i:true,color:"555555"}]:[]),{after:20})})});
   var doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+B.join("")+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>';
   var enc=new TextEncoder();
   return zipStore([
@@ -1095,20 +1106,17 @@ function cvPdf(J){
     lines.forEach(function(l){need(lh);doc.text(l,x,y+(o.sz||10.5));y+=lh});y+=(o.after==null?4:o.after)}
   function head(t){y+=8;need(24);text(t.toUpperCase(),{b:true,sz:9.5,col:[15,92,99],after:2});doc.setDrawColor(15,92,99);doc.setLineWidth(.7);doc.line(M,y,W-M,y);y+=8}
   function bullet(t){need(14);doc.setFont("helvetica","normal");doc.setFontSize(10.5);doc.setTextColor(25,30,35);doc.text("•",M+4,y+10.5);text(t,{ind:16,after:2})}
-  text(c.name,{b:true,sz:20,after:2});if(c.contact)text(c.contact.replace(/\s+\|\s+/g,"  |  "),{sz:9.5,col:[85,85,85],after:6});
-  head("Profile");text(c.summary);
-  head("Languages");c.languages.forEach(bullet);
-  if(c.groups.length){head("Skills");c.groups.forEach(function(g){bullet(g.g+": "+g.s.join(", "))})}
-  if(c.exps.length){head("Experience");c.exps.forEach(function(x){text(x.title+(x.org?" — "+x.org:""),{b:true,after:0});if(x.period)text(x.period,{i:true,sz:9.5,col:[85,85,85],after:1});if(x.desc)text(x.desc,{after:6})})}
-  head("Education");text(c.edu);
-  if(c.training.length){head("Practice completed");text("Simulated annotation practice (80%+ accuracy): "+c.training.join(", ")+".")}
-  if(c.equip.length){head("Equipment");text(c.equip.join(", "))}
+  text(c.name,{b:true,sz:20,after:2});if(c.headline)text(c.headline,{b:true,sz:11.5,col:[15,92,99],after:2});if(c.contact)text(c.contact.replace(/\s+\|\s+/g,"  |  "),{sz:9.5,col:[85,85,85],after:6});
+  cvSections(c).forEach(function(s){need(48);head(s.t);s.items.forEach(function(x,i){
+    if(x.k==="p")text(x.v);
+    else if(x.k==="b")bullet((x.l?x.l+": ":"")+x.v);
+    else{if(i)y+=5;need(34);text(x.v,{b:true,after:0});if(x.w)text(x.w,{i:true,sz:9.5,col:[85,85,85],after:2})}})});
   return doc.output("blob")}
 function printCv(){var w=window.open("","_blank");if(!w)return false;
-  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(profile.name||"CV")+'</title><style>body{font:11pt/1.5 Calibri,Arial,sans-serif;color:#191e23;max-width:720px;margin:32px auto}h2{margin:0;font-size:22pt}.sub{color:#555;margin-bottom:10px}h4{color:#0f5c63;text-transform:uppercase;font-size:9.5pt;letter-spacing:.04em;border-bottom:1px solid #0f5c63;margin:16px 0 6px}.exp b{display:block}.exp i{color:#555}ul{margin:0;padding-left:18px}</style></head><body>'+$("#cvOut").innerHTML+'<script>window.onload=function(){window.print()}<\/script></body></html>');w.document.close();return true}
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(profile.name||"CV")+'</title><style>body{font:11pt/1.5 Calibri,Arial,sans-serif;color:#191e23;max-width:720px;margin:32px auto}h2{margin:0;font-size:22pt}.hl{font-weight:600;color:#0f5c63}.sub{color:#555;margin-bottom:10px}h4{color:#0f5c63;text-transform:uppercase;font-size:9.5pt;letter-spacing:.04em;border-bottom:1px solid #0f5c63;margin:16px 0 6px}.exp b{display:block}.exp i{color:#555}ul{margin:0;padding-left:18px}</style></head><body>'+$("#cvOut").innerHTML+'<script>window.onload=function(){window.print()}<\/script></body></html>');w.document.close();return true}
 $("#dlDocx").addEventListener("click",function(){var m=$("#copyMsg");readForm();try{saveBlob(cvDocx(),cvFileName("docx"));m.textContent="Word file downloaded"}catch(e){m.textContent="Could not create the Word file"}});
 $("#dlPdf").addEventListener("click",function(){var m=$("#copyMsg");readForm();
-  var c=cvData(),all=[c.name,c.contact,c.summary].concat(c.languages,c.exps.map(function(x){return x.title+x.org+x.desc+x.period})).join(" ");
+  var all=cvText();
   if(/[^\u0000-ɏ–—•’]/.test(all)){m.textContent=printCv()?"Choose “Save as PDF” in the print window (your CV has non-Latin letters)":"Allow pop-ups, then try again";return}
   m.textContent="Preparing PDF…";
   loadJsPdf().then(function(J){saveBlob(cvPdf(J),cvFileName("pdf"));m.textContent="PDF downloaded"},function(){m.textContent=printCv()?"Offline: choose “Save as PDF” in the print window":"Allow pop-ups, then try again"})});
@@ -1120,12 +1128,18 @@ var A={msgs:store.get("ea_msgs")||[],plan:store.get("ea_plan")||[],log:store.get
 A.use=store.get("ea_use")||{};A.first=store.get("ea_first")||"";
 function aSave(){store.set("ea_msgs",A.msgs.slice(-80));store.set("ea_plan",A.plan);store.set("ea_log",A.log.slice(-60));store.set("ea_needs",A.needs);store.set("ea_evid",A.evid.slice(-80));store.set("ea_trace",A.trace.slice(-40));store.set("ea_cvt",A.cvt)}
 function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function norm(s){return String(s||"").toLowerCase().replace(/[^a-z0-9؀-ۿ ]+/g," ").replace(/\s+/g," ").trim()}
+function norm(s){return String(s||"").toLowerCase().replace(/c\s*\+\+/g,"cpp").replace(/c\s*#/g,"csharp").replace(/[^a-z0-9؀-ۿ ]+/g," ").replace(/\s+/g," ").trim()}
 function fuzzy(name,pairs){var n=norm(name);if(!n)return null;var best=null;
   pairs.forEach(function(p){var l=norm(p[1]),k=norm(p[0]);
     if(l===n||k===n){best=p;return}
-    if(!best&&(l.indexOf(n)>=0||n.indexOf(l)>=0||(n.split(" ")[0].length>3&&l.split(" ").indexOf(n.split(" ")[0])>=0)))best=p});
+    if(!best&&((" "+l+" ").indexOf(" "+n+" ")>=0||(" "+n+" ").indexOf(" "+l+" ")>=0||(n.split(" ")[0].length>3&&l.split(" ").indexOf(n.split(" ")[0])>=0)))best=p});
   return best?best[0]:null}
+/* skills: only an exact name, or a full option name inside the user's words. Never guess: a wrong match puts a false skill on a CV. */
+function matchSkill(name){var n=norm(name);if(!n)return null;var hit=null;
+  SKILL_PAIRS.forEach(function(p){if(norm(p[1])===n||norm(p[0])===n)hit=p[0]});
+  if(hit)return hit;
+  SKILL_PAIRS.forEach(function(p){var l=norm(p[1]);if(!hit&&(" "+n+" ").indexOf(" "+l+" ")>=0)hit=p[0]});
+  return hit}
 var LANG_PAIRS=[],SKILL_PAIRS=[];
 LANG_GROUPS.forEach(function(g){g.items.forEach(function(it){LANG_PAIRS.push(it)})});
 SKILL_GROUPS.forEach(function(g){g.items.forEach(function(it){SKILL_PAIRS.push(it)})});
@@ -1145,17 +1159,20 @@ var TOOLS=[
    education:{type:"string",enum:["school","foundation","diploma","bachelor","master","phd"]},field:{type:"string",description:"Field of study, in English"},
    english_level:{type:"string",enum:["A2","B1","B2","C1","C2"]},hours_per_week:{type:"number"},
    languages:{type:"array",items:{type:"string"},description:"Languages and Arabic dialects in English, e.g. 'Emirati Arabic', 'French'"},
-   skills:{type:"array",items:{type:"string"},description:"Skills in English, e.g. 'Translation', 'Python'"},
+   skills:{type:"array",items:{type:"string"},description:"Skills in English, e.g. 'Translation', 'Python'. Only what the user stated."},
+   remove_skills:{type:"array",items:{type:"string"},description:"Skills to take off the profile because the user did not state them or says they are wrong"},
    has_computer:{type:"boolean",description:"Only if the user said it"},has_smartphone:{type:"boolean",description:"Only if the user said it"},
    add_experience:{type:"object",properties:{title:{type:"string"},org:{type:"string"},period:{type:"string"},description:{type:"string"}}},
    experiences:{type:"array",description:"Use when importing a CV or listing several jobs: every role, most relevant to AI-training work first. Each description = 1-3 short achievement lines separated by ' | ', only facts the user or CV gave.",items:{type:"object",properties:{title:{type:"string"},org:{type:"string"},period:{type:"string"},description:{type:"string"}}}},
    replace_experiences:{type:"boolean",description:"true when experiences is the complete list (e.g. from an uploaded CV)"},
    education_details:{type:"array",items:{type:"string"},description:"Each qualification as one line, e.g. 'PhD in Curricula and Methods (TEFL), University name, 2021'. Only as stated."},
+   projects:{type:"array",description:"Study, personal or volunteer projects. Send the full list each time.",items:{type:"object",properties:{title:{type:"string"},period:{type:"string"},description:{type:"string",description:"1-3 short lines separated by ' | ', only facts the user gave"}}}},
+   links:{type:"array",items:{type:"string"},description:"LinkedIn or portfolio links the user gave"},
    certifications:{type:"array",items:{type:"string"},description:"Certificates and tests as stated, e.g. 'IELTS Academic 7.0 (2024)'"},
    accommodations:{type:"array",items:{type:"string",enum:["short steps","plain language","text only","read aloud","voice input","larger text","high contrast","screen reader friendly","keyboard only","extra time","frequent breaks","captions"]},description:"Practical adjustments the user asked for. Never record a diagnosis, condition or disability."}}}}},
  {type:"function",function:{name:"profile_status",description:"Get the saved profile, what is still missing, readiness checks and practice scores.",parameters:{type:"object",properties:{}}}},
  {type:"function",function:{name:"match_platforms",description:"Score the AI-training platforms against the user's saved profile and country. Returns the best matches with reasons, and the ones that do not fit yet.",parameters:{type:"object",properties:{}}}},
- {type:"function",function:{name:"prepare_cv",description:"Build the English CV from the saved profile and show download buttons (Word and PDF). Give platform to tailor the summary and order to that platform's work and entry requirements. Uses only facts the user gave.",parameters:{type:"object",properties:{platform:{type:"string",description:"Platform name from match_platforms, or empty for a general CV"}}}}},
+ {type:"function",function:{name:"prepare_cv",description:"Build the English CV from the saved profile and show download buttons (Word and PDF). Always write headline and summary yourself from the saved facts. The result lists what would make it richer. Give platform to tailor the summary and order to that platform's work and entry requirements. Uses only facts the user gave.",parameters:{type:"object",properties:{platform:{type:"string",description:"Platform name from match_platforms, or empty for a general CV"},headline:{type:"string",description:"One line under the name, in English, e.g. 'English graduate and volunteer translator | Arabic and English'. Only from facts the user gave."},summary:{type:"string",description:"3-4 sentences in English, no 'I': who they are, their strongest real experience, their most relevant skills and languages, and the work they want. Concrete, no empty adjectives. Only facts, numbers and skills the user gave."}}}}},
  {type:"function",function:{name:"set_plan",description:"Create or replace the user's dated action plan. Use 4-8 short, concrete steps.",parameters:{type:"object",properties:{steps:{type:"array",items:{type:"object",properties:{task:{type:"string"},due:{type:"string",description:"YYYY-MM-DD"}},required:["task"]}}},required:["steps"]}}},
  {type:"function",function:{name:"mark_plan_step",description:"Mark a plan step as done or not done.",parameters:{type:"object",properties:{index:{type:"number",description:"1-based step number"},done:{type:"boolean"}},required:["index","done"]}}},
  {type:"function",function:{name:"assign_practice",description:"Give the user a practice exercise and show a button to open it.",parameters:{type:"object",properties:{module:{type:"string",enum:["rank","rubric","cls","ner","bbox","tr"]},reason:{type:"string"}},required:["module"]}}},
@@ -1177,7 +1194,7 @@ var SCAM=["Asks you to pay any fee to register, get accepted or 'unlock' work (r
 function runTool(name,args){
   args=args||{};var p=profile,out={},ui=null;
   if(name==="update_profile"){
-    var done=[],unk={},old=JSON.parse(JSON.stringify(p||{}));
+    var done=[],kept=[],unk={},old=JSON.parse(JSON.stringify(p||{}));
     if(args.name){p.name=String(args.name).slice(0,80);done.push("name")}
     if(args.city){p.city=String(args.city).slice(0,60);done.push("city")}
     if(args.email){p.email=String(args.email).slice(0,80);done.push("email")}
@@ -1185,14 +1202,17 @@ function runTool(name,args){
     if(typeof args.age_18_or_over==="boolean"){p.adult=args.age_18_or_over;done.push("age check")}
     if(args.country){var c=fuzzy(args.country,COUNTRIES);if(c){p.country=c;p.oman=c==="OM";done.push("country")}else unk.country=args.country}
     if(args.education&&EDU_EN[args.education]){p.edu=args.education;done.push("education")}
-    if(args.field){var f=fuzzy(args.field,FIELDS);p.field=f||"other";done.push("field")}
-    if(args.english_level&&ENG_MAP[args.english_level]){p.eng=ENG_MAP[args.english_level];done.push("English level")}
+    if(args.field){var f=fuzzy(args.field,FIELDS)||(/\b(english|arabic|language|translation|linguistics)\b/i.test(args.field)?"ling":null);p.field=f||"other";done.push("field")}
+    if(args.english_level&&ENG_MAP[args.english_level]){p.eng=ENG_MAP[args.english_level];if(p.st)p.st.eng=true;done.push("English level")}
     if(args.hours_per_week){p.hours=String(Math.max(1,Math.min(80,Math.round(+args.hours_per_week)||0)));done.push("hours")}
     if(Array.isArray(args.languages)){args.languages.forEach(function(l){if(/^arabic$/i.test(String(l).trim()))return;var id=fuzzy(l,LANG_PAIRS);if(id){if(p.langs.indexOf(id)<0)p.langs.push(id)}else (unk.languages=unk.languages||[]).push(l)});if(args.languages.length)done.push("languages")}
-    if(Array.isArray(args.skills)){args.skills.forEach(function(s){var id=fuzzy(s,SKILL_PAIRS);if(id){if(p.skills.indexOf(id)<0)p.skills.push(id)}else (unk.skills=unk.skills||[]).push(s)});if(args.skills.length)done.push("skills")}
+    if(Array.isArray(args.remove_skills)){args.remove_skills.forEach(function(s){var id=matchSkill(s);if(id)p.skills=p.skills.filter(function(x){return x!==id});p.xskills=(p.xskills||[]).filter(function(y){return norm(y)!==norm(s)})});if(args.remove_skills.length)done.push("skills corrected")}
+    if(Array.isArray(args.skills)){args.skills.forEach(function(s){var id=matchSkill(s);if(id){if(p.skills.indexOf(id)<0)p.skills.push(id)}else{var own=String(s).trim().slice(0,60);p.xskills=p.xskills||[];if(own&&p.xskills.length<14&&!p.xskills.some(function(y){return norm(y)===norm(own)})){p.xskills.push(own);kept.push(own)}}});if(kept.length)done.push("other skills");if(args.skills.length)done.push("skills")}
+    if(Array.isArray(args.projects)){p.projects=args.projects.filter(function(x){return x&&x.title}).slice(0,5).map(function(x){return {title:String(x.title).slice(0,100),period:String(x.period||"").slice(0,40),desc:String(x.description||"").slice(0,500)}});if(p.projects.length)done.push("projects")}
+    if(Array.isArray(args.links)){p.links=args.links.map(function(x){return String(x).trim().replace(/^https?:\/\/(www\.)?/i,"").replace(/\/$/,"").slice(0,90)}).filter(function(x){return /\.[a-z]{2,}/i.test(x)}).slice(0,3);if(p.links.length)done.push("links")}
     if(typeof args.has_computer==="boolean"){p.laptop=args.has_computer;done.push("computer")}
     if(typeof args.has_smartphone==="boolean"){p.mobile=args.has_smartphone;done.push("smartphone")}
-    if(args.add_experience&&(args.add_experience.title||args.add_experience.org)){var x=args.add_experience;p.exps=p.exps||[];var nt=norm(x.title)+"|"+norm(x.org);var dup=p.exps.some(function(e){return norm(e.title)+"|"+norm(e.org)===nt});if(!dup)p.exps.push({title:String(x.title||"").slice(0,80),org:String(x.org||"").slice(0,80),period:String(x.period||"").slice(0,40),desc:String(x.description||"").slice(0,400)});if(!dup)done.push("experience")}
+    if(args.add_experience&&(args.add_experience.title||args.add_experience.org)){var x=args.add_experience;p.exps=p.exps||[];var nt=norm(x.title)+"|"+norm(x.org);var dup=p.exps.some(function(e){var same=norm(e.title)+"|"+norm(e.org)===nt;if(same){if(x.description&&descLines(x.description).length>=descLines(e.desc).length){e.desc=String(x.description).slice(0,600);done.push("experience details")}if(x.period)e.period=String(x.period).slice(0,40)}return same});if(!dup)p.exps.push({title:String(x.title||"").slice(0,80),org:String(x.org||"").slice(0,80),period:String(x.period||"").slice(0,40),desc:String(x.description||"").slice(0,600)});if(!dup)done.push("experience")}
     if(Array.isArray(args.experiences)&&args.experiences.length){var nx=args.experiences.filter(function(e){return e&&(e.title||e.org)}).slice(0,12).map(function(x){return {title:String(x.title||"").slice(0,90),org:String(x.org||"").slice(0,90),period:String(x.period||"").slice(0,40),desc:String(x.description||"").slice(0,600)}});
       if(args.replace_experiences)p.exps=nx;else{p.exps=p.exps||[];nx.forEach(function(x){var k=norm(x.title)+"|"+norm(x.org);if(!p.exps.some(function(e){return norm(e.title)+"|"+norm(e.org)===k}))p.exps.push(x)})}done.push("experience ("+p.exps.length+")")}
     if(Array.isArray(args.education_details)&&args.education_details.length){p.eduList=args.education_details.map(function(x){return String(x).slice(0,160)}).filter(Boolean).slice(0,6);done.push("education details")}
@@ -1200,10 +1220,12 @@ function runTool(name,args){
     if(Array.isArray(args.accommodations)){var OK=["short steps","plain language","text only","read aloud","voice input","larger text","high contrast","screen reader friendly","keyboard only","extra time","frequent breaks","captions"];A.needs=args.accommodations.map(function(x){return String(x)}).filter(function(x,i,a){return OK.indexOf(x)>=0&&a.indexOf(x)===i});if(A.needs.length)done.push("adjustments (private)")}
     var KEYS={"name":"name","city":"city","email":"email","phone":"phone","age check":"adult","country":"country","education":"edu","field":"field","English level":"eng","hours":"hours","languages":"langs","skills":"skills","computer":"laptop","smartphone":"mobile"};
     done=done.filter(function(l){return !KEYS[l]||JSON.stringify(old[KEYS[l]])!==JSON.stringify(p[KEYS[l]])});
+    var gw=[],oldLines={};(old.exps||[]).concat(old.projects||[]).forEach(function(x){descLines(x.desc).forEach(function(l){oldLines[l]=1})});_known=descsOf(old);(p.exps||[]).concat(p.projects||[]).forEach(function(x){var ls=descLines(x.desc),ok=ls.filter(function(l){if(oldLines[l])return true;var b=cvProblems(l);if(b.length)gw.push({removed:l,because:"the user did not mention "+b.join(", ")});return !b.length});if(ok.length!==ls.length)x.desc=ok.join(" | ")});_known=null;
     p.example=false;store.set("profile",p);try{fillForm();renderCv()}catch(e){}
     out={saved:done,not_recognised:unk};
     if(unk.languages)out.language_options=LANG_PAIRS.map(function(x){return x[1]});
-    if(unk.skills)out.skill_options=SKILL_PAIRS.map(function(x){return x[1]});
+    if(kept.length)out.kept_in_users_words=kept;
+    if(gw.length)out.removed_unsupported_lines=gw;
     if(unk.country)out.note="Country not recognised; ask the user to spell it in English.";
     ui="Saved to your profile: "+(done.join(", ")||"nothing new");
   }
@@ -1224,7 +1246,10 @@ function runTool(name,args){
       if(isGlobal(p))out.important="Access was verified for Oman only. Tell the user to confirm each platform's country list on its official site before applying.";
       ui={type:"plat",items:fit.map(function(x){return x.pl.name})};}
   }
-  else if(name==="prepare_cv"){var tp=args.platform?fuzzy(args.platform,P.map(function(x){return [x.id,x.name]})):null;A.cvt=tp||"";var r2=readiness();renderCv();out={tailored_for:tp?pById(tp).name:"general",cv_text:cvText(),missing_for_strong_cv:r2.filter(function(x){return !x[0]}).map(function(x){return x[1]})};if(tp){var pl=pById(tp);out.platform_entry=pl.entry;out.platform_work=pl.work}if(args.platform&&!tp)out.note="Platform not recognised; a general CV was made.";ui={type:"cv",target:tp?pById(tp).name:""}}
+  else if(name==="prepare_cv"){var tp=args.platform?fuzzy(args.platform,P.map(function(x){return [x.id,x.name]})):null;A.cvt=tp||"";var w={target:A.cvt},rej=[];
+    ["headline","summary"].forEach(function(k){var v=String(args[k]||"").replace(/\s+/g," ").trim().slice(0,k==="headline"?110:750);if(!v)return;var b=cvProblems(v);if(b.length)rej.push({part:k,not_used_because:"the user did not mention "+b.join(", ")});else w[k]=v});
+    if(w.headline||w.summary)p.cvw=w;store.set("profile",p);
+    var r2=readiness();renderCv();out={wording_rejected:rej,to_make_it_richer:cvGaps().slice(0,4),tailored_for:tp?pById(tp).name:"general",cv_text:cvText(),missing_for_strong_cv:r2.filter(function(x){return !x[0]}).map(function(x){return x[1]})};if(tp){var pl=pById(tp);out.platform_entry=pl.entry;out.platform_work=pl.work}if(args.platform&&!tp)out.note="Platform not recognised; a general CV was made.";ui={type:"cv",target:tp?pById(tp).name:""}}
   else if(name==="set_plan"){A.plan=(args.steps||[]).slice(0,10).map(function(s){return {task:String(s.task||"").slice(0,160),due:String(s.due||"").slice(0,10),done:false}});out={saved:A.plan.length};ui="Your plan was updated ("+A.plan.length+" steps)"}
   else if(name==="mark_plan_step"){var i=(+args.index||0)-1;if(A.plan[i]){A.plan[i].done=!!args.done;out={ok:true}}else out={error:"No such step"};ui=A.plan[i]?"Plan step "+(i+1)+(args.done?" done":" reopened"):null}
   else if(name==="assign_practice"){if(!MOD_T[args.module])out={error:"Unknown module"};else{out={assigned:MOD_T[args.module],best_score:scores[args.module]==null?"not started":scores[args.module]+"%",pass_mark:"80%"};ui={type:"prac",id:args.module}}}
@@ -1251,6 +1276,32 @@ function runTool(name,args){
 /* ---------- agent helpers: tailored CV, passport, recovery, offer check, trace ---------- */
 function pById(id){for(var i=0;i<P.length;i++)if(P[i].id===id)return P[i];return null}
 var _rawCvData=cvData;var _baseCvData=function(){var c=_rawCvData(),p=profile;if(p.eduList&&p.eduList.length){c.edu=p.eduList.join("; ");var q=p.eduList[0].split(",")[0].trim();if(q&&p.field==="other")c.summary=c.summary.replace(/^[^,.]*?(?=(, based in|\.))/,"Holder of a "+q.replace(/^(a|an)\s+/i,""))}if(p.certs&&p.certs.length)c.edu+=(c.edu?". ":"")+"Certificates: "+p.certs.join("; ");c.exps=c.exps.map(function(x){return {title:x.title,org:x.org,period:x.period,desc:String(x.desc||"").split(/\s*\|\s*/).filter(Boolean).join(" • ")}});return c};
+var _richBase=null;
+/* ---------- honesty guard: the coach's CV wording may only use numbers and skills the user gave ---------- */
+function digitsEn(s){return String(s||"").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)})}
+var _known=null;
+function descsOf(p){return (p.exps||[]).concat(p.projects||[]).map(function(x){return (x.title||"")+" "+(x.desc||"")}).join(" ")}
+function userFacts(){var p=profile,own=A.msgs.filter(function(m){return m.role==="user"}).map(function(m){return m.content}).join(" ");
+  var keep={name:p.name,city:p.city,hours:p.hours,period:(p.exps||[]).map(function(x){return x.period+" "+x.title+" "+x.org}),known:_known==null?descsOf(p):_known,edu:p.eduList,certs:p.certs,skills:(p.skills||[]).map(function(s){return SKILL_EN[s]}),x:p.xskills};
+  return digitsEn(own+" "+JSON.stringify(keep)+" "+trainingDone().join(" ")+" "+Object.keys(scores).map(function(k){return scores[k]}).join(" "))}
+function cvProblems(txt){
+  var bad=[],facts=userFacts(),nums=(digitsEn(txt).match(/\d+(?:[.,]\d+)*/g)||[]),have=(facts.match(/\d+(?:[.,]\d+)*/g)||[]);
+  nums.forEach(function(n){if(have.indexOf(n)<0&&have.indexOf(n.replace(/,/g,""))<0)bad.push("the number "+n)});
+  if(/\b(18|80)\b/.test(txt))bad=bad.filter(function(b){return b!=="the number 80"});
+  var tx=" "+norm(txt)+" ",fx=" "+norm(facts)+" ";
+  SKILL_PAIRS.forEach(function(s){norm(s[1]).length>1&&String(s[1]).split(" / ").forEach(function(lbl){var l=norm(lbl);if(l.length>2&&tx.indexOf(" "+l+" ")>=0&&fx.indexOf(" "+l+" ")<0&&profile.skills.indexOf(s[0])<0)bad.push(lbl)})});
+  return bad.filter(function(x,i,a){return a.indexOf(x)===i})}
+/* what would make this CV stronger, most useful first */
+function cvGaps(){var p=profile,g=[],ex=p.exps||[];
+  if(!ex.length)g.push("Any work, volunteering, family business, university project or training they can describe");
+  ex.slice(0,3).forEach(function(x){var n=descLines(x.desc).length,w=x.title||x.org;if(n<2)g.push("For '"+w+"': the 2-3 main things they did there and the tools they used");if(!/\d/.test(digitsEn(x.desc)))g.push("For '"+w+"': a real amount, such as how many texts, customers, students or hours a week");if(!x.period)g.push("For '"+w+"': the dates")});
+  if(!(p.projects||[]).length)g.push("One project they are proud of (study, personal or volunteer) and what came of it");
+  if(!(p.certs||[]).length)g.push("Certificates, online courses or language tests, with the year");
+  if(!(p.eduList||[]).length)g.push("University or school name, subject and year");
+  if(((p.skills||[]).length+(p.xskills||[]).length)<5)g.push("More skills, tools or software they really use");
+  if(!(p.links||[]).length)g.push("A LinkedIn or portfolio link, if they have one");
+  if(trainingDone().length<3)g.push("Pass practice tasks at 80%+, which add scored evidence to the CV");
+  return g}
 var CV_FOCUS={mercor:"expert evaluation of AI models",opentrain:"data labelling and AI model evaluation projects",appen:"Arabic voice data and linguistic review projects",clickworker:"data categorisation and search relevance tasks",oneforma:"language data, transcription and translation projects",mindrift:"Arabic writing and editing for AI training",micro1:"AI model training roles",alignerr:"AI training and evaluation projects",da:"writing and rating AI responses",meridial:"AI training and evaluation projects",outlier:"writing and evaluating AI responses",telus:"search relevance, rating and data annotation tasks",toloka:"data labelling and AI evaluation tasks",welo:"language data and linguistic review projects",welocalize:"language data, translation and linguistic review projects"};
 cvData=function(){var c=_baseCvData(),pl=A.cvt?pById(A.cvt):null;if(!pl)return c;
   var p=profile,ext=[],tr=trainingDone();
@@ -1258,6 +1309,17 @@ cvData=function(){var c=_baseCvData(),pl=A.cvt?pById(A.cvt):null;if(!pl)return c
   if(tr.length)ext.push("completed simulated practice in "+tr.slice(0,3).join(", ")+" at 80%+ accuracy");
   c.summary=c.summary.replace(/\s*Seeking remote AI training[^.]*\./,"").trim()+" Seeking "+(CV_FOCUS[pl.id]||"AI training and data annotation work")+" with "+pl.name.replace(/ \(.*\)$/,"")+(ext.length?", bringing "+ext.join(" and "):"")+"."+(p.hours?" Available "+p.hours+" hours per week.":"");
   c.target=pl.name;return c};
+_richBase=cvData;
+cvData=function(){var c=_richBase(),p=profile,w=p.cvw,tgt=A.cvt||"";
+  c.xskills=p.xskills||[];c.projects=p.projects||[];c.certs=p.certs||[];c.eduList=p.eduList||[];c.hours=p.hours;
+  c.exps=(p.exps||[]).filter(function(x){return x.title||x.org});
+  c.pracScores=MODS.filter(function(m){return (scores[m.id]||0)>=80}).map(function(m){return {t:m.t,s:scores[m.id]}});
+  if((p.links||[]).length)c.contact=[c.contact].concat(p.links).filter(Boolean).join("  |  ");
+  if(p.st&&!p.st.eng){c.languages=c.languages.map(function(l){return /^English \(CEFR/.test(l)?"English":l});c.summary=c.summary.replace(/ at CEFR [A-C][12] level/,"")}
+  if(w&&w.target===tgt){if(w.headline)c.headline=w.headline;if(w.summary)c.summary=w.summary}
+  return c};
+renderCv();
+$("#cvForm").addEventListener("input",function(e){if(e.target&&e.target.id==="f-eng"&&profile.st)profile.st.eng=true;if(profile.cvw&&e.target&&/^f-/.test(e.target.id||"")){delete profile.cvw}},true);
 var _baseSaveScore=saveScore;
 saveScore=function(id,pct){_baseSaveScore(id,pct);A.evid.push({date:today(),kind:"practice",item:MOD_T[id]||id,score:pct});traceAdd("practice_scored",{module:id},{score:pct},null);aSave();wsRender()};
 function passport(){var p=profile,mods=[],iv=A.log.filter(function(e){return e.event==="mock_interview"});
@@ -1365,7 +1427,10 @@ function sysPrompt(){
   "5. Follow up: when the user reports news, call log_application_event. After a rejection, a failed test or no reply, call plan_recovery, then set_plan from its result. Never invent the reason for a rejection. At the start of a returning conversation, call profile_status and follow up on anything waiting 14 days or more.",
   "6. Evidence: when the user has practice or interview scores, offer the Skills Passport (skills_passport).",
   "Rules:",
-  "- Reply in the user's language and style: Arabic (match their dialect when they write in dialect) or English. Keep replies short: 2-6 sentences or a short list. Plain words. Plain text only: no markdown headings, tables or asterisks.",
+  "- Reply in the language of the user's LATEST message: English to English, Arabic to Arabic (match their dialect when they write in dialect). Your greeting and the user's name or country never decide the language. Keep replies short: 2-6 sentences or a short list. Plain words. Plain text only: no markdown headings, tables or asterisks.",
+  "- Scope: only help with finding and doing paid remote or online work. If the user asks for something else, such as homework, essays, assignments or general questions, do not do it, not even as a draft or model answer. Say in one or two sentences that you only coach for work, then offer the next useful step.",
+  "- Rich CV: a CV must read like a real person's, not a form. Write each role as 2-4 bullet lines (separated by ' | ') that start with a strong verb and say what they did, for whom, with which tools and with what result, using only what they told you. After the first prepare_cv, use to_make_it_richer: ask the first item as ONE short, easy question with an example of an answer, save the reply with update_profile (send the improved description for the same title and organisation), then call prepare_cv again. Do this for up to four questions, and stop as soon as the user wants to move on. Never write a number, tool, duty or result they did not give. If wording is rejected or a line is removed, rewrite it without that detail or ask the user.",
+  "- If a skill the user did not state is on the profile, take it off with remove_skills before prepare_cv.",
   "- The user stays in control. You never create accounts, apply or send messages for them; you prepare and they act.",
   "- Honesty: never add skills, languages or experience the user did not state. Never help cheat a test. Never suggest a VPN or registering from another country. Never promise income or acceptance.",
   "- Privacy: never ask for passport or ID numbers, bank details, passwords or codes. Identity checks happen only on the platform's official site. If the user offers them, tell them not to share them here.",
@@ -1400,16 +1465,18 @@ async function coachTurn(text){
   A.msgs.push({role:"user",content:text.trim().slice(0,/^\[\[CV:/.test(text)?7000:2000)});aSave();renderLog();
   ctl=new AbortController();
   try{
-    for(var step=0;step<6;step++){
+    var said=false;
+    for(var step=0;step<8;step++){
       var m=await callModel(ctl.signal);
       var rec={role:"assistant",content:m.content||null};if(m.tool_calls&&m.tool_calls.length)rec.tool_calls=m.tool_calls;
       A.msgs.push(rec);
-      if(!rec.tool_calls){aSave();renderLog();speak(m.content);break}
+      if(!rec.tool_calls){said=true;aSave();renderLog();speak(m.content);break}
       rec.tool_calls.forEach(function(tc){var a={};try{a=JSON.parse(tc.function.arguments||"{}")}catch(e){}
         var res=runTool(tc.function.name,a);
         A.msgs.push({role:"tool",tool_call_id:tc.id,content:JSON.stringify(res.out).slice(0,6000),ui:res.ui});});
       aSave();renderLog();
     }
+    if(!said){var dn=/[\u0600-\u06FF]/.test(text)?"تم. راجع النتائج أعلاه وخطتك. ما الخطوة التي تريد أن نبدأ بها؟":"Done. Please check the results above and your plan. Which step would you like to start with?";A.msgs.push({role:"assistant",content:dn});aSave();renderLog();speak(dn)}
   }catch(e){A.msgs.push({role:"note",content:ERR[e&&e.code]||("Something went wrong ("+(e&&e.code||"error")+"). Please try again.")});aSave();renderLog()}
   A.busy=false;setBusy(false);ctl=null;
   var ci=$("#cin");if(ci)ci.focus();
