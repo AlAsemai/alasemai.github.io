@@ -703,7 +703,7 @@ var SKILL_GROUPS=[
  {d:"eng",g:"Engineering",items:[["civil","Civil engineering"],["mech","Mechanical engineering"],["elec","Electrical and electronic engineering"],["chem","Chemical engineering"],["petro","Petroleum engineering"],["indus","Industrial engineering"],["cad","AutoCAD / SolidWorks"],["matlab","MATLAB"],["renew","Renewable energy"]]},
  {d:"sci",g:"Natural sciences",items:[["physics","Physics"],["chemistry","Chemistry"],["biology","Biology"],["geology","Geology"],["envsci","Environmental science"],["marine","Marine science"]]},
  {d:"law",g:"Law",items:[["legalres","Legal research"],["contracts","Contract drafting"],["gcclaw","Omani and GCC law"],["commlaw","Commercial law"],["legaltr","Legal translation"]]},
- {d:"biz",g:"Finance & business",items:[["account","Accounting"],["finan","Financial analysis"],["excel","Excel"],["dataentry","Data entry"],["audit","Auditing"],["islamfin","Islamic finance"],["marketing","Marketing"],["hr","Human resources"],["supply","Supply chain management"],["custsvc","Customer service"]]},
+ {d:"biz",g:"Business & office",items:[["account","Accounting"],["finan","Financial analysis"],["excel","Excel"],["dataentry","Data entry"],["audit","Auditing"],["islamfin","Islamic finance"],["marketing","Marketing"],["hr","Human resources"],["supply","Supply chain management"],["custsvc","Customer service"]]},
  {d:"edu",g:"Education",items:[["teaching","Teaching"],["curric","Curriculum design"],["assess","Assessment and item writing"],["rubrics","Rubric-based marking"],["tesol","Teaching English (TESOL)"]]},
  {d:"social",g:"Humanities & social sciences",items:[["psych","Psychology"],["sociology","Sociology"],["history","History"],["islamic","Islamic studies"],["philo","Philosophy and logic"],["polsci","Political science"],["geo","Geography"]]},
  {d:"creative",g:"Design & media",items:[["graphic","Graphic design"],["uiux","UI/UX design"],["video","Video editing"],["photo","Photography"],["journal","Journalism"],["social","Social media management"],["arch3d","3D modelling"]]}
@@ -1148,7 +1148,7 @@ var ENG_MAP={A2:"1",B1:"2",B2:"3",C1:"4",C2:"5"};
 /* ---------- readiness (shared with the CV page) ---------- */
 function readiness(){var p=profile;return [
   [!!p.adult,"Aged 18 or over"],[!!(p.name&&/[a-z]/i.test(p.name)),"Name in English as in passport"],[!!p.email,"Email address"],
-  [+p.eng>=3,"English B2 or above"],[(p.langs||[]).length>0,"Languages and dialects listed"],[(p.skills||[]).length>=3,"At least 3 skills"],
+  [+p.eng>=3,"English B2 or above"],[(p.langs||[]).length>0,"Languages and dialects listed"],[(p.skills||[]).length+(p.xskills||[]).length>=3,"At least 3 skills"],
   [(p.exps||[]).length>0,"At least one experience"],[!!p.laptop,"A computer"],[trainingDone().length>=3,"3 practice tasks passed (80%+)"]]}
 
 /* ---------- tools the agent can call ---------- */
@@ -1169,6 +1169,7 @@ var TOOLS=[
    projects:{type:"array",description:"Study, personal or volunteer projects. Send the full list each time.",items:{type:"object",properties:{title:{type:"string"},period:{type:"string"},description:{type:"string",description:"1-3 short lines separated by ' | ', only facts the user gave"}}}},
    links:{type:"array",items:{type:"string"},description:"LinkedIn or portfolio links the user gave"},
    certifications:{type:"array",items:{type:"string"},description:"Certificates and tests as stated, e.g. 'IELTS Academic 7.0 (2024)'"},
+   show_disability_on_cv:{type:"boolean",description:"true ONLY if the user clearly asks to mention their disability or assistive tool on the CV"},
    accommodations:{type:"array",items:{type:"string",enum:["short steps","plain language","text only","read aloud","voice input","larger text","high contrast","screen reader friendly","keyboard only","extra time","frequent breaks","captions"]},description:"Practical adjustments the user asked for. Never record a diagnosis, condition or disability."}}}}},
  {type:"function",function:{name:"profile_status",description:"Get the saved profile, what is still missing, readiness checks and practice scores.",parameters:{type:"object",properties:{}}}},
  {type:"function",function:{name:"match_platforms",description:"Score the AI-training platforms against the user's saved profile and country. Returns the best matches with reasons, and the ones that do not fit yet.",parameters:{type:"object",properties:{}}}},
@@ -1207,7 +1208,7 @@ function runTool(name,args){
     if(args.hours_per_week){p.hours=String(Math.max(1,Math.min(80,Math.round(+args.hours_per_week)||0)));done.push("hours")}
     if(Array.isArray(args.languages)){args.languages.forEach(function(l){if(/^arabic$/i.test(String(l).trim()))return;var id=fuzzy(l,LANG_PAIRS);if(id){if(p.langs.indexOf(id)<0)p.langs.push(id)}else (unk.languages=unk.languages||[]).push(l)});if(args.languages.length)done.push("languages")}
     if(Array.isArray(args.remove_skills)){args.remove_skills.forEach(function(s){var id=matchSkill(s);if(id)p.skills=p.skills.filter(function(x){return x!==id});p.xskills=(p.xskills||[]).filter(function(y){return norm(y)!==norm(s)})});if(args.remove_skills.length)done.push("skills corrected")}
-    if(Array.isArray(args.skills)){args.skills.forEach(function(s){var id=matchSkill(s);if(id){if(p.skills.indexOf(id)<0)p.skills.push(id)}else{var own=String(s).trim().slice(0,60);p.xskills=p.xskills||[];if(own&&p.xskills.length<14&&!p.xskills.some(function(y){return norm(y)===norm(own)})){p.xskills.push(own);kept.push(own)}}});if(kept.length)done.push("other skills");if(args.skills.length)done.push("skills")}
+    if(Array.isArray(args.skills)){args.skills.forEach(function(s){var id=matchSkill(s);if(id){if(p.skills.indexOf(id)<0)p.skills.push(id)}else if(PRIV.test(s)&&!p.disclose){(unk.left_off_cv_as_private=unk.left_off_cv_as_private||[]).push(s)}else{var own=String(s).trim().slice(0,60);p.xskills=p.xskills||[];if(own&&p.xskills.length<14&&!p.xskills.some(function(y){return norm(y)===norm(own)})){p.xskills.push(own);kept.push(own)}}});if(kept.length)done.push("other skills");if(args.skills.length)done.push("skills")}
     if(Array.isArray(args.projects)){p.projects=args.projects.filter(function(x){return x&&x.title}).slice(0,5).map(function(x){return {title:String(x.title).slice(0,100),period:String(x.period||"").slice(0,40),desc:String(x.description||"").slice(0,500)}});if(p.projects.length)done.push("projects")}
     if(Array.isArray(args.links)){p.links=args.links.map(function(x){return String(x).trim().replace(/^https?:\/\/(www\.)?/i,"").replace(/\/$/,"").slice(0,90)}).filter(function(x){return /\.[a-z]{2,}/i.test(x)}).slice(0,3);if(p.links.length)done.push("links")}
     if(typeof args.has_computer==="boolean"){p.laptop=args.has_computer;done.push("computer")}
@@ -1220,6 +1221,7 @@ function runTool(name,args){
     if(Array.isArray(args.accommodations)){var OK=["short steps","plain language","text only","read aloud","voice input","larger text","high contrast","screen reader friendly","keyboard only","extra time","frequent breaks","captions"];A.needs=args.accommodations.map(function(x){return String(x)}).filter(function(x,i,a){return OK.indexOf(x)>=0&&a.indexOf(x)===i});if(A.needs.length)done.push("adjustments (private)")}
     var KEYS={"name":"name","city":"city","email":"email","phone":"phone","age check":"adult","country":"country","education":"edu","field":"field","English level":"eng","hours":"hours","languages":"langs","skills":"skills","computer":"laptop","smartphone":"mobile"};
     done=done.filter(function(l){return !KEYS[l]||JSON.stringify(old[KEYS[l]])!==JSON.stringify(p[KEYS[l]])});
+    if(typeof args.show_disability_on_cv==="boolean"){p.disclose=args.show_disability_on_cv;profile.disclose=p.disclose}
     var gw=[],oldLines={};(old.exps||[]).concat(old.projects||[]).forEach(function(x){descLines(x.desc).forEach(function(l){oldLines[l]=1})});_known=descsOf(old);(p.exps||[]).concat(p.projects||[]).forEach(function(x){var ls=descLines(x.desc),ok=ls.filter(function(l){if(oldLines[l])return true;var b=cvProblems(l);if(b.length)gw.push({removed:l,because:"the user did not mention "+b.join(", ")});return !b.length});if(ok.length!==ls.length)x.desc=ok.join(" | ")});_known=null;
     p.example=false;store.set("profile",p);try{fillForm();renderCv()}catch(e){}
     out={saved:done,not_recognised:unk};
@@ -1284,7 +1286,10 @@ function descsOf(p){return (p.exps||[]).concat(p.projects||[]).map(function(x){r
 function userFacts(){var p=profile,own=A.msgs.filter(function(m){return m.role==="user"}).map(function(m){return m.content}).join(" ");
   var keep={name:p.name,city:p.city,hours:p.hours,period:(p.exps||[]).map(function(x){return x.period+" "+x.title+" "+x.org}),known:_known==null?descsOf(p):_known,edu:p.eduList,certs:p.certs,skills:(p.skills||[]).map(function(s){return SKILL_EN[s]}),x:p.xskills};
   return digitsEn(own+" "+JSON.stringify(keep)+" "+trainingDone().join(" ")+" "+Object.keys(scores).map(function(k){return scores[k]}).join(" "))}
+/* a CV never reveals a disability, condition or assistive tool unless the user clearly asks for it */
+var PRIV=/\b(blind(ness)?|low vision|visual(ly)? impair\w*|sight loss|deaf(ness)?|hard of hearing|hearing (loss|impair\w*)|disab\w*|impairment|wheelchair|screen[- ]?reader\w*|assistive|special needs|autis\w*|dyslexi\w*|adhd|epilep\w*|cerebral palsy|chronic (illness|condition|pain|disease)|mental health condition|health condition|medical condition)\b/i;
 function cvProblems(txt){
+  if(PRIV.test(txt)&&!profile.disclose)return ["permission to show private information about health, disability or assistive tools on the CV (write it without that)"];
   var bad=[],facts=userFacts(),nums=(digitsEn(txt).match(/\d+(?:[.,]\d+)*/g)||[]),have=(facts.match(/\d+(?:[.,]\d+)*/g)||[]);
   nums.forEach(function(n){if(have.indexOf(n)<0&&have.indexOf(n.replace(/,/g,""))<0)bad.push("the number "+n)});
   if(/\b(18|80)\b/.test(txt))bad=bad.filter(function(b){return b!=="the number 80"});
@@ -1316,6 +1321,8 @@ cvData=function(){var c=_richBase(),p=profile,w=p.cvw,tgt=A.cvt||"";
   c.pracScores=MODS.filter(function(m){return (scores[m.id]||0)>=80}).map(function(m){return {t:m.t,s:scores[m.id]}});
   if((p.links||[]).length)c.contact=[c.contact].concat(p.links).filter(Boolean).join("  |  ");
   if(p.st&&!p.st.eng){c.languages=c.languages.map(function(l){return /^English \(CEFR/.test(l)?"English":l});c.summary=c.summary.replace(/ at CEFR [A-C][12] level/,"")}
+  if(w&&!p.disclose){if(PRIV.test(w.headline||""))delete w.headline;if(PRIV.test(w.summary||""))delete w.summary}
+  if(!p.disclose)c.xskills=c.xskills.filter(function(x){return !PRIV.test(x)});
   if(w&&w.target===tgt){if(w.headline)c.headline=w.headline;if(w.summary)c.summary=w.summary}
   return c};
 renderCv();
@@ -1433,6 +1440,7 @@ function sysPrompt(){
   "- If a skill the user did not state is on the profile, take it off with remove_skills before prepare_cv.",
   "- The user stays in control. You never create accounts, apply or send messages for them; you prepare and they act.",
   "- Honesty: never add skills, languages or experience the user did not state. Never help cheat a test. Never suggest a VPN or registering from another country. Never promise income or acceptance.",
+  "- Never mention a disability, condition or assistive tool (such as a screen reader) in the CV, headline or summary unless the user clearly asks for it; if they do, set show_disability_on_cv first.",
   "- Privacy: never ask for passport or ID numbers, bank details, passwords or codes. Identity checks happen only on the platform's official site. If the user offers them, tell them not to share them here.",
   "- Accessibility: ask once, gently and optionally, which adjustments would help (e.g. short steps, text only, read aloud, extra time). Never ask about a diagnosis, condition or disability. If the user mentions one, do not repeat or record it: save only the practical adjustments they want, using update_profile accommodations. Match on demonstrated skills and real platform requirements, never on stereotypes. Help draft a request for reasonable adjustments only if the user asks; the user decides what to disclose to any platform.",
   "- If the user pastes a job message or offer, always call check_offer with the text, then explain the signs found.",
